@@ -1,0 +1,618 @@
+{
+  "version": 1,
+  "id": "a61b7b6a-cba7-4b46-a744-99cb4dae761c",
+  "name": "Tim and the Lost Sword",
+  "description": "Tim discovers a mysterious sword in a sunlit forest.",
+  "duration": 30,
+  "fps": 30,
+  "world": {
+    "preset": "forest",
+    "seed": 4821,
+    "size": 38,
+    "terrain": 1,
+    "trees": 1,
+    "grass": 1,
+    "rocks": 1,
+    "water": -0.3,
+    "buildings": 1,
+    "time": "sunset",
+    "weather": "clear",
+    "light": 1,
+    "wind": 1
+  },
+  "entities": [
+    {
+      "id": "807be912-02e4-4c25-92f8-6c3bbd94ecf5",
+      "name": "Tim",
+      "kind": "character",
+      "asset": "tim",
+      "pos": [
+        -1.25,
+        0,
+        12.25
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "visible": true,
+      "look": {
+        "skin": "#eba469",
+        "hair": "#593023",
+        "eyes": "#203349",
+        "shirt": "#11b3ae",
+        "pants": "#304563",
+        "boots": "#78412c",
+        "style": "Tousled",
+        "accessory": "Backpack",
+        "width": 1,
+        "height": 1,
+        "expression": "neutral"
+      },
+      "group": "",
+      "ground": true,
+      "solid": false,
+      "fov": 42,
+      "volume": 1
+    },
+    {
+      "id": "f8b49f9a-e1d3-49a1-96c0-479c435e067b",
+      "name": "AncientSword",
+      "kind": "object",
+      "asset": "sword",
+      "pos": [
+        1.13,
+        1.98,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "visible": true,
+      "group": "",
+      "ground": true,
+      "solid": false,
+      "fov": 42,
+      "volume": 1
+    },
+    {
+      "id": "5503c93e-3008-470a-97ad-320d66e84107",
+      "name": "RuneStone",
+      "kind": "object",
+      "asset": "stone",
+      "pos": [
+        1.13,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "visible": true,
+      "group": "",
+      "ground": true,
+      "solid": false,
+      "fov": 42,
+      "volume": 1
+    },
+    {
+      "id": "ac8c4625-8cb0-4248-952c-db64197f239f",
+      "name": "Forest",
+      "kind": "audio",
+      "asset": "forest_audio",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "visible": true,
+      "group": "",
+      "ground": true,
+      "solid": false,
+      "fov": 42,
+      "volume": 1
+    }
+  ],
+  "clips": [
+    {
+      "id": "2a0a1764-306c-4967-a937-e9549040a87a",
+      "track": "camera",
+      "action": "wide_shot",
+      "start": 0,
+      "duration": 4,
+      "target": "807be912-02e4-4c25-92f8-6c3bbd94ecf5",
+      "ease": "linear",
+      "params": {
+        "height": 2.55,
+        "distance": 6.8,
+        "angle": 28
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "280891a2-2306-4336-97bd-fa8fe7a825f6",
+      "track": "807be912-02e4-4c25-92f8-6c3bbd94ecf5",
+      "action": "walk",
+      "start": 0,
+      "duration": 4,
+      "to": [
+        0,
+        0,
+        -6
+      ],
+      "ease": "linear",
+      "params": {
+        "relative": 1,
+        "yaw": -180
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "72646445-d3fa-436b-9780-1f1aecbc7938",
+      "track": "ac8c4625-8cb0-4248-952c-db64197f239f",
+      "action": "audio",
+      "start": 0,
+      "duration": 30,
+      "ease": "linear",
+      "params": {
+        "fade": 1,
+        "volume": 0.5
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "2ba90e16-9a37-4652-ac71-cce3574fa049",
+      "track": "effects",
+      "action": "floating_particles",
+      "start": 0,
+      "duration": 28,
+      "target": "807be912-02e4-4c25-92f8-6c3bbd94ecf5",
+      "ease": "linear",
+      "color": "#ffba31",
+      "params": {
+        "density": 64
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "2659f8d2-538a-45bc-96f9-cb3c3c19199e",
+      "track": "camera",
+      "action": "follow",
+      "start": 4,
+      "duration": 4,
+      "target": "807be912-02e4-4c25-92f8-6c3bbd94ecf5",
+      "ease": "linear",
+      "params": {
+        "height": 1.95,
+        "distance": 4.4,
+        "angle": 17
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "862e2b0d-4fb1-4742-a7c3-7b5da8d28aec",
+      "track": "807be912-02e4-4c25-92f8-6c3bbd94ecf5",
+      "action": "walk",
+      "start": 4,
+      "duration": 4,
+      "to": [
+        -7.347880794884119e-16,
+        0,
+        -6
+      ],
+      "ease": "linear",
+      "params": {
+        "relative": 1,
+        "yaw": -180
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "53eb6159-367f-42da-a3e4-0df85e09ea6b",
+      "track": "camera",
+      "action": "medium_shot",
+      "start": 8,
+      "duration": 3,
+      "target": "807be912-02e4-4c25-92f8-6c3bbd94ecf5",
+      "ease": "linear",
+      "params": {
+        "angle": 35
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "84405821-8ba6-4ed3-972f-828a72028013",
+      "track": "807be912-02e4-4c25-92f8-6c3bbd94ecf5",
+      "action": "rotate",
+      "start": 8,
+      "duration": 1.1,
+      "to": [
+        0,
+        33,
+        0
+      ],
+      "ease": "smooth",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "c3df7d74-924d-41ab-939a-4683ac6150de",
+      "track": "807be912-02e4-4c25-92f8-6c3bbd94ecf5",
+      "action": "curious",
+      "start": 8,
+      "duration": 7,
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "189d948b-091f-4b51-81b0-ed68c39322de",
+      "track": "807be912-02e4-4c25-92f8-6c3bbd94ecf5",
+      "action": "look_at",
+      "start": 8,
+      "duration": 6,
+      "target": "f8b49f9a-e1d3-49a1-96c0-479c435e067b",
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "8a6a77e2-e06f-4734-9e40-1c4115ff3a2e",
+      "track": "f8b49f9a-e1d3-49a1-96c0-479c435e067b",
+      "action": "glow",
+      "start": 8,
+      "duration": 8,
+      "ease": "linear",
+      "color": "#19cfff",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "e23706f0-6962-4815-a9f6-557a2d34cf8b",
+      "track": "effects",
+      "action": "sparks",
+      "start": 8,
+      "duration": 11,
+      "target": "f8b49f9a-e1d3-49a1-96c0-479c435e067b",
+      "ease": "linear",
+      "color": "#30edff",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "ba350562-c392-43e2-80fa-0a6b87cf8e4e",
+      "track": "camera",
+      "action": "dramatic_reveal",
+      "start": 11,
+      "duration": 4,
+      "target": "f8b49f9a-e1d3-49a1-96c0-479c435e067b",
+      "ease": "linear",
+      "params": {
+        "distance": 4.8
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "8dcb4454-5198-4148-b5e2-d76367768732",
+      "track": "807be912-02e4-4c25-92f8-6c3bbd94ecf5",
+      "action": "walk",
+      "start": 12,
+      "duration": 3,
+      "target": "f8b49f9a-e1d3-49a1-96c0-479c435e067b",
+      "to": [
+        1.474979223279046,
+        0,
+        -0.15493479236124427
+      ],
+      "ease": "smooth",
+      "params": {
+        "relative": 1,
+        "yaw": 95.99647407241154
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "a70884a7-4b06-4650-b832-ccef15a1a97a",
+      "track": "camera",
+      "action": "close_up",
+      "start": 15,
+      "duration": 4,
+      "target": "f8b49f9a-e1d3-49a1-96c0-479c435e067b",
+      "ease": "linear",
+      "params": {
+        "distance": 3.6,
+        "angle": 11
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "af219206-9bec-4515-a789-49e9ebc25440",
+      "track": "807be912-02e4-4c25-92f8-6c3bbd94ecf5",
+      "action": "reach",
+      "start": 15,
+      "duration": 3,
+      "target": "f8b49f9a-e1d3-49a1-96c0-479c435e067b",
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "0f1952d0-9def-4e33-84fe-7fb7750e4946",
+      "track": "f8b49f9a-e1d3-49a1-96c0-479c435e067b",
+      "action": "glow",
+      "start": 16,
+      "duration": 12,
+      "ease": "linear",
+      "color": "#30edff",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "a55da9a4-3bd9-407e-86df-823649396b5e",
+      "track": "807be912-02e4-4c25-92f8-6c3bbd94ecf5",
+      "action": "pickup",
+      "start": 18,
+      "duration": 1.6,
+      "target": "f8b49f9a-e1d3-49a1-96c0-479c435e067b",
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "e9c319c3-25ac-4ed3-80af-c1d27ed1eff1",
+      "track": "camera",
+      "action": "hero_shot",
+      "start": 19,
+      "duration": 4,
+      "target": "807be912-02e4-4c25-92f8-6c3bbd94ecf5",
+      "ease": "linear",
+      "params": {
+        "distance": 5.7
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "a62eab37-c2d0-456d-8aba-717f9bd9837d",
+      "track": "camera",
+      "action": "shake",
+      "start": 19,
+      "duration": 0.65,
+      "target": "807be912-02e4-4c25-92f8-6c3bbd94ecf5",
+      "ease": "linear",
+      "params": {
+        "intensity": 0.09
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "8006355f-3e44-4b11-b2d8-3cc596e3b93b",
+      "track": "effects",
+      "action": "shockwave",
+      "start": 19,
+      "duration": 1.5,
+      "target": "807be912-02e4-4c25-92f8-6c3bbd94ecf5",
+      "ease": "linear",
+      "color": "#19cfff",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "5d36adb9-281f-4572-89a9-3dd49ed5613a",
+      "track": "effects",
+      "action": "energy_burst",
+      "start": 19,
+      "duration": 3,
+      "target": "807be912-02e4-4c25-92f8-6c3bbd94ecf5",
+      "ease": "linear",
+      "color": "#30edff",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "cad55463-f9b1-4969-a6b6-e76422f9f130",
+      "track": "effects",
+      "action": "falling_leaves",
+      "start": 19,
+      "duration": 4,
+      "target": "807be912-02e4-4c25-92f8-6c3bbd94ecf5",
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "7b5c8d0a-4b5b-4c21-89d2-ba6a647218c9",
+      "track": "807be912-02e4-4c25-92f8-6c3bbd94ecf5",
+      "action": "hero",
+      "start": 19.6,
+      "duration": 3.4,
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "cea9ebaa-ee8c-4b41-9292-4da661abc35a",
+      "track": "807be912-02e4-4c25-92f8-6c3bbd94ecf5",
+      "action": "rotate",
+      "start": 19.6,
+      "duration": 2,
+      "to": [
+        0,
+        22,
+        0
+      ],
+      "ease": "smooth",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "fb3e2c8f-1f37-479b-9d86-81febef91dea",
+      "track": "807be912-02e4-4c25-92f8-6c3bbd94ecf5",
+      "action": "levitate",
+      "start": 23,
+      "duration": 4,
+      "ease": "linear",
+      "params": {
+        "height": 1.6
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "6c727b14-3616-45c2-b910-6ee27e19c2be",
+      "track": "effects",
+      "action": "blue_aura",
+      "start": 23,
+      "duration": 4,
+      "target": "807be912-02e4-4c25-92f8-6c3bbd94ecf5",
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "42f63481-6c5f-4783-b311-999d65d8bb5b",
+      "track": "camera",
+      "action": "orbit",
+      "start": 23,
+      "duration": 4,
+      "target": "807be912-02e4-4c25-92f8-6c3bbd94ecf5",
+      "ease": "linear",
+      "params": {
+        "height": 1,
+        "distance": 4.8,
+        "angle": 44
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "81a8ada7-05ba-497b-89d3-d7b924f90257",
+      "track": "807be912-02e4-4c25-92f8-6c3bbd94ecf5",
+      "action": "hero",
+      "start": 27,
+      "duration": 3,
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "cd3da4a8-4fc1-4551-9cf8-d1f9ec841f0f",
+      "track": "camera",
+      "action": "dolly",
+      "start": 27,
+      "duration": 3,
+      "target": "807be912-02e4-4c25-92f8-6c3bbd94ecf5",
+      "ease": "linear",
+      "params": {
+        "height": 1.45,
+        "distance": 5.8
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "0faf893a-dca8-4dc3-a93f-453b541de6ab",
+      "track": "title",
+      "action": "fade",
+      "start": 28,
+      "duration": 1,
+      "ease": "linear",
+      "color": "#000000",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "27b957f0-3ea0-4d62-ac1d-68ee0ff6778f",
+      "track": "title",
+      "action": "title",
+      "start": 28.8,
+      "duration": 1.2,
+      "text": "TIM AND THE LOST SWORD",
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    }
+  ],
+  "muted": [],
+  "locked": [],
+  "extensions": [],
+  "script": "SCENE \"Tim and the Lost Sword\"\nWORLD forest SEED 4821\nTIME sunset\nWEATHER clear\nSPAWN Tim AT -1.25 0 12.25\nSPAWN AncientSword AT 1.13 1.98 0\nSPAWN RuneStone AT 1.13 0 0\n\nAT 0s\n  CAMERA wide_shot Tim DISTANCE 6.8 HEIGHT 2.55 ANGLE 28 DURATION 4s\n  Tim walk forward -6 DURATION 4s\n  AUDIO play Forest DURATION 30s VOLUME 0.5 FADE 1\n  EFFECT floating_particles AT Tim DURATION 28s COLOR gold DENSITY 64\nAT 4s\n  CAMERA follow Tim DISTANCE 4.4 HEIGHT 1.95 ANGLE 17 DURATION 4s\n  Tim walk forward 6 DURATION 4s\nAT 8s\n  CAMERA medium_shot Tim ANGLE 35 DURATION 3s\n  Tim rotate TO 0 33 0 DURATION 1.1s EASE smooth\n  Tim emotion curious DURATION 7s\n  Tim look_at AncientSword DURATION 6s\n  AncientSword glow blue DURATION 8s\n  EFFECT sparks AT AncientSword DURATION 11s COLOR cyan\nAT 11s\n  CAMERA dramatic_reveal AncientSword DISTANCE 4.8 DURATION 4s\nAT 12s\n  Tim walk toward AncientSword DURATION 3s EASE smooth\nAT 15s\n  CAMERA close_up AncientSword DISTANCE 3.6 ANGLE 11 DURATION 4s\n  Tim reach AncientSword DURATION 3s\nAT 16s\n  AncientSword glow cyan DURATION 12s\nAT 18s\n  Tim pickup AncientSword DURATION 1.6s\nAT 19s\n  CAMERA hero_shot Tim DISTANCE 5.7 DURATION 4s\n  CAMERA shake DURATION 0.65s INTENSITY 0.09\n  EFFECT shockwave AT Tim DURATION 1.5s COLOR blue\n  EFFECT energy_burst AT Tim DURATION 3s COLOR cyan\n  EFFECT falling_leaves AT Tim DURATION 4s\nAT 19.6s\n  Tim hero DURATION 3.4s\n  Tim rotate TO 0 22 0 DURATION 2s EASE smooth\nAT 23s\n  Tim levitate HEIGHT 1.6 DURATION 4s\n  EFFECT blue_aura AT Tim DURATION 4s\n  CAMERA orbit Tim DISTANCE 4.8 ANGLE 44 HEIGHT 1 DURATION 4s\nAT 27s\n  Tim hero DURATION 3s\n  CAMERA dolly Tim DISTANCE 5.8 HEIGHT 1.45 DURATION 3s\nAT 28s\n  FADE black DURATION 1s\nAT 28.8s\n  TITLE \"TIM AND THE LOST SWORD\" DURATION 1.2s\nEND 30s\n",
+  "memory": {
+    "history": [],
+    "inventory": {},
+    "locations": {},
+    "relationships": [],
+    "events": [],
+    "worldChanges": [],
+    "states": {}
+  },
+  "settings": {
+    "bloom": true,
+    "vignette": true,
+    "saturation": 1,
+    "quality": "Standard",
+    "subtitles": true,
+    "bubbles": false,
+    "lipSync": true,
+    "dof": false,
+    "ao": true
+  }
+}

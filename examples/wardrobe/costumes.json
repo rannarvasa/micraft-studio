@@ -1,0 +1,523 @@
+{
+  "version": 1,
+  "id": "d24c7161-e3e3-4891-a618-d1c1fd11d11a",
+  "name": "Tim's Costume Changes",
+  "description": "",
+  "duration": 12,
+  "fps": 30,
+  "world": {
+    "preset": "rooftop",
+    "seed": 25,
+    "size": 38,
+    "terrain": 1,
+    "trees": 1,
+    "grass": 1,
+    "rocks": 1,
+    "water": -0.3,
+    "buildings": 1,
+    "time": "sunset",
+    "weather": "clear",
+    "light": 1,
+    "wind": 1
+  },
+  "entities": [
+    {
+      "id": "0fc26615-46a9-41a4-b726-6734ee705d66",
+      "name": "Tim",
+      "kind": "character",
+      "asset": "tim",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "visible": true,
+      "look": {
+        "rig": "Pixel",
+        "skin": "#eba469",
+        "hair": "#593023",
+        "eyes": "#203349",
+        "shirt": "#11b3ae",
+        "pants": "#304563",
+        "boots": "#78412c",
+        "style": "Tousled",
+        "accessory": "Backpack",
+        "width": 1,
+        "height": 1,
+        "expression": "neutral"
+      },
+      "group": "",
+      "ground": true,
+      "solid": false,
+      "fov": 42,
+      "volume": 1
+    },
+    {
+      "id": "02f05bd3-0c67-4a24-8ef3-aa84aa45966e",
+      "name": "Groove",
+      "kind": "audio",
+      "asset": "groove_audio",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "visible": true,
+      "group": "",
+      "ground": true,
+      "solid": false,
+      "fov": 42,
+      "volume": 1
+    }
+  ],
+  "clips": [
+    {
+      "id": "9fc8e6e0-e5e6-4035-9b13-87e8a98abdd5",
+      "track": "camera",
+      "action": "wide_shot",
+      "start": 0,
+      "duration": 4,
+      "target": "0fc26615-46a9-41a4-b726-6734ee705d66",
+      "ease": "linear",
+      "params": {
+        "height": 1.62,
+        "distance": 5.4,
+        "angle": -9
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "2bb9157f-4e10-42fc-a1ba-ac248244231e",
+      "track": "0fc26615-46a9-41a4-b726-6734ee705d66",
+      "action": "dance",
+      "start": 0,
+      "duration": 4,
+      "ease": "linear",
+      "params": {
+        "bpm": 120,
+        "style": 1
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "b2b1e753-4ae8-4631-b5e4-bd03bf27d2b0",
+      "track": "0fc26615-46a9-41a4-b726-6734ee705d66",
+      "action": "happy",
+      "start": 0,
+      "duration": 12,
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "384fd6e0-39db-482c-981a-137566a84c28",
+      "track": "02f05bd3-0c67-4a24-8ef3-aa84aa45966e",
+      "action": "audio",
+      "start": 0,
+      "duration": 12,
+      "ease": "linear",
+      "params": {
+        "fade": 0.25,
+        "volume": 0.78
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "c2eb3d78-aa4f-494c-878e-2c8527236b22",
+      "track": "effects",
+      "action": "confetti",
+      "start": 0,
+      "duration": 12,
+      "target": "0fc26615-46a9-41a4-b726-6734ee705d66",
+      "ease": "linear",
+      "params": {
+        "density": 108,
+        "rate": 0.29
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "e44c51e9-768c-4692-905d-0f5cfacb3ea6",
+      "track": "camera",
+      "action": "orbit",
+      "start": 4,
+      "duration": 4,
+      "target": "0fc26615-46a9-41a4-b726-6734ee705d66",
+      "ease": "linear",
+      "params": {
+        "height": 1.35,
+        "distance": 5,
+        "angle": 48
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "2156d712-2881-4bac-9b1a-86e6c35011b5",
+      "track": "0fc26615-46a9-41a4-b726-6734ee705d66",
+      "action": "dance",
+      "start": 4,
+      "duration": 4,
+      "ease": "linear",
+      "params": {
+        "bpm": 120,
+        "style": 2
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "a5b33419-eaf5-4861-aaaa-fa468dc3dc01",
+      "track": "effects",
+      "action": "sparks",
+      "start": 4,
+      "duration": 2,
+      "to": [
+        1.6,
+        1.2,
+        -0.4
+      ],
+      "ease": "linear",
+      "color": "#ffba31",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "29259ca1-3e01-4b1d-a691-9543f3bcf52c",
+      "track": "effects",
+      "action": "sparks",
+      "start": 6,
+      "duration": 2,
+      "to": [
+        -1.6,
+        1.2,
+        -0.4
+      ],
+      "ease": "linear",
+      "color": "#30edff",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "11d42daa-9f0f-4e63-bb13-0770da06d315",
+      "track": "camera",
+      "action": "dolly",
+      "start": 8,
+      "duration": 4,
+      "target": "0fc26615-46a9-41a4-b726-6734ee705d66",
+      "ease": "linear",
+      "params": {
+        "height": 1.6,
+        "distance": 6
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "3772bb58-fea3-4beb-b116-7623d5ba13a2",
+      "track": "0fc26615-46a9-41a4-b726-6734ee705d66",
+      "action": "dance",
+      "start": 8,
+      "duration": 2,
+      "ease": "linear",
+      "params": {
+        "bpm": 120,
+        "style": 3
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "9d280451-660f-406e-8d28-46042f45105f",
+      "track": "effects",
+      "action": "energy_burst",
+      "start": 8,
+      "duration": 1,
+      "target": "0fc26615-46a9-41a4-b726-6734ee705d66",
+      "ease": "linear",
+      "color": "#30edff",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "646cf2b2-7433-4450-9d37-585e93feee10",
+      "track": "0fc26615-46a9-41a4-b726-6734ee705d66",
+      "action": "dance",
+      "start": 10,
+      "duration": 2,
+      "ease": "linear",
+      "params": {
+        "bpm": 120,
+        "style": 4
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "ca55eb60-c08f-4e4b-878f-363d5f49d2e3",
+      "track": "effects",
+      "action": "confetti",
+      "start": 10,
+      "duration": 2,
+      "target": "0fc26615-46a9-41a4-b726-6734ee705d66",
+      "ease": "linear",
+      "params": {
+        "density": 90,
+        "rate": 0.45
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "wardrobe": {
+        "top": {
+          "item": "hoodie",
+          "color": "#c9314c"
+        },
+        "outer": null,
+        "waist": null,
+        "bottom": {
+          "item": "pants",
+          "color": "#202339"
+        },
+        "feet": {
+          "item": "boots",
+          "color": "#633824"
+        },
+        "hands": null,
+        "head": null,
+        "face": null,
+        "back": {
+          "item": "backpack",
+          "color": "#975734"
+        },
+        "weapon": null,
+        "guard": null
+      },
+      "id": "5a7e12a8-f4a9-43a6-b5b7-6a609a37dccc",
+      "track": "0fc26615-46a9-41a4-b726-6734ee705d66",
+      "action": "wardrobe",
+      "start": 0,
+      "duration": 0.15,
+      "text": "civilian outfit",
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "wardrobe": {
+        "top": {
+          "item": "shirt",
+          "color": "#189572"
+        },
+        "outer": null,
+        "waist": {
+          "item": "belt",
+          "color": "#693d29"
+        },
+        "bottom": {
+          "item": "pants",
+          "color": "#202339"
+        },
+        "feet": null,
+        "hands": null,
+        "head": {
+          "item": "hat",
+          "color": "#ba3d39"
+        },
+        "face": null,
+        "back": {
+          "item": "backpack",
+          "color": "#975734"
+        },
+        "weapon": {
+          "item": "bow",
+          "color": "#aa612d"
+        },
+        "guard": null
+      },
+      "id": "5b1136a7-0236-49ce-9c9a-9e3eb88160ac",
+      "track": "0fc26615-46a9-41a4-b726-6734ee705d66",
+      "action": "wardrobe",
+      "start": 2,
+      "duration": 0.15,
+      "text": "scout outfit",
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "wardrobe": {
+        "top": null,
+        "outer": {
+          "item": "armor",
+          "color": "#6a829e"
+        },
+        "waist": null,
+        "bottom": {
+          "item": "pants",
+          "color": "#202339"
+        },
+        "feet": {
+          "item": "boots",
+          "color": "#633824"
+        },
+        "hands": {
+          "item": "gloves",
+          "color": "#354158"
+        },
+        "head": {
+          "item": "helmet",
+          "color": "#7188a7"
+        },
+        "face": null,
+        "back": null,
+        "weapon": {
+          "item": "sword",
+          "color": "#70e3ff"
+        },
+        "guard": {
+          "item": "shield",
+          "color": "#995228"
+        }
+      },
+      "id": "61303483-15ad-4487-9a96-912e2b6aa3c5",
+      "track": "0fc26615-46a9-41a4-b726-6734ee705d66",
+      "action": "wardrobe",
+      "start": 4,
+      "duration": 0.15,
+      "text": "knight outfit",
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "wardrobe": {
+        "head": null
+      },
+      "id": "4eb3ee0f-0b77-4abc-a208-a234a92bee2c",
+      "track": "0fc26615-46a9-41a4-b726-6734ee705d66",
+      "action": "wardrobe",
+      "start": 6,
+      "duration": 0.15,
+      "text": "helmet",
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "wardrobe": {
+        "top": {
+          "item": "jacket",
+          "color": "#265cb3"
+        },
+        "outer": null,
+        "waist": {
+          "item": "belt",
+          "color": "#693d29"
+        },
+        "bottom": null,
+        "feet": {
+          "item": "boots",
+          "color": "#633824"
+        },
+        "hands": null,
+        "head": {
+          "item": "crown",
+          "color": "#ffb428"
+        },
+        "face": null,
+        "back": {
+          "item": "cape",
+          "color": "#b02045"
+        },
+        "weapon": null,
+        "guard": null
+      },
+      "id": "70e234f8-6957-4081-852a-0fba567a7126",
+      "track": "0fc26615-46a9-41a4-b726-6734ee705d66",
+      "action": "wardrobe",
+      "start": 8,
+      "duration": 0.15,
+      "text": "royal outfit",
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "wardrobe": {
+        "back": {
+          "item": "wings",
+          "color": "#c2ddff"
+        }
+      },
+      "id": "931e653a-d917-46e8-a4fb-f345c45d26ee",
+      "track": "0fc26615-46a9-41a4-b726-6734ee705d66",
+      "action": "wardrobe",
+      "start": 10,
+      "duration": 0.15,
+      "text": "wings",
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    }
+  ],
+  "muted": [],
+  "locked": [],
+  "extensions": [],
+  "script": "SCENE \"Tim's Costume Changes\"\nWORLD rooftop SEED 25\nTIME sunset\nSPAWN Tim AT 0 0 0\nSET Tim rig Pixel\nAT 0s\n  CAMERA wide_shot Tim DISTANCE 5.4 ANGLE -9 HEIGHT 1.62 DURATION 4s\n  Tim dance BPM 120 STYLE 1 DURATION 4s\n  Tim emotion happy DURATION 12s\n  AUDIO play Groove DURATION 12s VOLUME 0.78 FADE 0.25\n  EFFECT confetti AT Tim RATE 0.29 DENSITY 108 DURATION 12s\nAT 4s\n  CAMERA orbit Tim ANGLE 48 DISTANCE 5 HEIGHT 1.35 DURATION 4s\n  Tim dance BPM 120 STYLE 2 DURATION 4s\n  EFFECT sparks AT 1.6 1.2 -0.4 COLOR gold DURATION 2s\nAT 6s\n  EFFECT sparks AT -1.6 1.2 -0.4 COLOR cyan DURATION 2s\nAT 8s\n  CAMERA dolly Tim DISTANCE 6 HEIGHT 1.6 DURATION 4s\n  Tim dance BPM 120 STYLE 3 DURATION 2s\n  EFFECT energy_burst AT Tim COLOR cyan DURATION 1s\nAT 10s\n  Tim dance BPM 120 STYLE 4 DURATION 2s\n  EFFECT confetti AT Tim RATE 0.45 DENSITY 90 DURATION 2s\nAT 0s Tim wear civilian outfit\nAT 2s Tim wear scout outfit\nAT 4s Tim wear knight outfit\nAT 6s Tim remove helmet\nAT 8s Tim wear royal outfit\nAT 10s Tim equip wings\nEND 12s\n",
+  "memory": {
+    "history": [],
+    "inventory": {},
+    "locations": {},
+    "relationships": [],
+    "events": [],
+    "worldChanges": [],
+    "states": {}
+  },
+  "settings": {
+    "bloom": true,
+    "vignette": true,
+    "saturation": 1,
+    "quality": "Standard",
+    "subtitles": true,
+    "bubbles": false,
+    "lipSync": true,
+    "dof": false,
+    "ao": true
+  }
+}

@@ -1,0 +1,68 @@
+# Blockstory Studio 2.1 development status
+
+The release includes the prebuilt offline client, source, editable movie projects and scripts, 14 original Blockbench models, the optional desktop bridge, model generation scripts and tests. [Windows startup](README.md) uses Node 24 with a current Chromium browser. [The first milestone](docs/RELEASE_1.md) documents the previous version.
+
+## Completed
+
+- The new 12-second Rooftop Dance project uses four dance moves, original synthesized music, lighting, confetti and camera cuts. The earlier forest story and smaller examples remain available.
+- Instruct and the Offline director in AI chat convert supported cues and sequences to editable clips. Undo, range looping, expanded tracks, pan, ducking and continuity checks are available. The optional local Ollama connector accepts chat and offers validated script previews with Keep and Discard.
+- The Blockbench collection covers Tim and all 13 built-in library props. Tim has a removable second skin layer in the native project, six bones, a 64 × 64 original skin and an editable two-second dance loop. The studio drives his Pixel rig from timeline clips. The previous articulated rig remains available for saved productions.
+- The Blockbench panel provides native downloads, skin changes, static cube imports, animated GLB import and local desktop pulls. The bundled [BlockBenchMCP companion](docs/BLOCKBENCH.md) also powers the standalone authoring scripts. Only the status and two explicit pull actions are exposed to the local web UI.
+- The engine includes deterministic seeking, procedural worlds, camera moves, pickup and transfer, obstacle routing, analytic bounces and a two-link leg solver for the articulated rig.
+- Project JSON and ZIP, local session storage, WebM, supported MP4 encoders and PNG sequences remain available. A render job can keep running while editing the scene in the same tab. Split exports and the separate HyperFrames and experimental AndrewFrames project are documented in [Directing](docs/DIRECTOR.md).
+
+## Verified for this release
+
+- Node.js 24 on Linux, Chromium with software WebGL 2. The production build passed with npm run build. All 23 unit tests passed with npm test.
+- All seven browser tests passed with BB_LIVE=1 npm run test:e2e. The last case requires a running Blockbench desktop with the plugin installed and a model open. Tests covered scene edits, local recovery, discarded previews, ZIP exchange, script and command workflows, decoded WebM, a mocked Ollama reply, background and segmented rendering, offline model downloads, PNG skin application, static import, and live desktop cube and animated glTF pulls.
+- Blockbench Desktop 5.2.4 with BlockBenchMCP 1.11.2 generated 14 native files containing 261 cuboids. A second, clean run of node scripts/model-source/create.mjs all matched the shipped geometry coordinates, pivots, inflation, face data, embedded texture sources and PNG skin. The desktop also returned Tim's animation via glTF.
+- Inspected the model collection, editor, dance frames, 15 camera samples from the sword story including the approach, pickup and orbit, and a separately composited title frame. HyperFrames CLI 0.10.58 lint passed and rendered the final 12-second dance. FFprobe reported 288 frames at 24 fps, 1280 × 720 H.264 and AAC audio.
+- The extracted production ZIP started without node_modules, reloaded while offline and exported a three-frame PNG archive with stereo WAV and FFmpeg batch file. The browser made no external requests in that check.
+
+## Partial features and known limitations
+
+- Offline language support is rule-based. A new action may require an animation and compiler changes. An asset alone does not add a behavior. An Ollama model must be installed separately. Live inference was not tested.
+- The hosted preview uses file exchange. Live Blockbench sync needs the locally launched studio and desktop plugin. Native file import supports cubes and embedded PNG faces. Arbitrary rigs are not retargeted. Animated glTF uses the first embedded animation. A prop color override uses its procedural version. The terrain, weather and background detail remain procedural.
+- Asset generation opens new desktop tabs. Save work and start with an empty Blockbench window. The isolated Linux desktop logged startup warnings during headless testing, but generated the full collection and passed the live import checks.
+- Collision, foot placement, occlusion and object handling use simplified constraints. Some action names share gestures. Fully dynamic rigid-body simulation, full-body IK and phoneme-based lip sync remain open. Script text and timeline edits are stored separately.
+- Large images and long movies can exceed browser memory. Export shorter ranges. Preview speed and MP4 availability vary by GPU and browser. Closing the tab stops an unfinished render. Native Windows launch, specific laptop GPUs and 4K exports were not tested.
+- HyperFrames finishing is separate from the 3D engine. The experimental scene.af targets AndrewFrames on Linux. The Rattle toolchain was not built or tested here.
+
+## Next priorities
+
+1. Verify the launcher, installed local model and hardware encoders on a clean Windows laptop.
+2. Extend animation import, retargeting, prop interaction and shot obstruction checks.
+3. Improve timeline curve editing and script round trips, stream long renders to disk, and validate the AndrewFrames export on a machine with the native toolchain.
+
+## 2.1.1 browser update
+
+Online navigations check the server first with cached fallback. The versioned launcher URL uses a separate autosave key. Verified a production build and 23 unit tests. A Chromium upgrade test started with the earlier worker and a sword session, loaded the new rooftop URL, reloaded offline and recovered the sword session at the root. The seven full browser tests above apply to 2.1.
+
+## 2.2.0 Pixel performance
+
+The runtime subdivides both clothing layers, deforms them around joint pivots, uses the existing two-link solver and carries the grip on the wrist. Tim's default face now animates pupils, brows, blinks, expressions and speech timing. Custom PNG skins keep their own painted features. Extreme bends may pinch. Native .bbmodel exports retain six bones. The new studio-2.2.html address keeps its own autosave.
+Reviewed GitHub candidates bs-community/skinview3d for skin previews, pixiv/three-vrm for humanoid expressions and jsantell/THREE.IK for joint solving. No additional dependencies or downloaded character art. Tested production build, 25 unit tests, focused offline model and skin Playwright case, and nine dance samples including staged facial closeups. Rendering the same frame after a seek produced identical pixels. The full desktop suite was last run on 2.1.
+
+## 2.3.0 Wardrobe
+
+The shirt tab includes 18 colorable pieces, four presets, a character picker, equipped layers, drag-to-equip, named browser outfits and Blockbench imports on three mounts. Wardrobe clips persist per slot from their start time. They respect disabled cues, track muting and reverse seeks. New URLs use studio-2.3.html and a separate autosave. Earlier URLs retain their own sessions. Compact AI context strips embedded accessory models. The costume example uses the public compiler.
+
+The production build and 26 unit tests passed. Focused Chromium checks covered the offline model library, skin and prop imports, preset and individual changes, command input, saved outfits, a wearable Blockbench sword and offline recovery. Inspected nine dance frames and rendered a 12-second draft H.264 and AAC example at 640 × 360 and 15 fps. The original desktop bridge was unchanged. The full desktop suite and native Windows were not retested for this release.
+
+The Pixel rig is the primary fit. The underlying skin remains visible where a layer leaves it exposed. Extreme poses and the older articulated rig can show clipping. Accessories use fixed mounting positions. Cape motion is procedural. Named outfits are browser-local. See docs/WARDROBE.md.
+
+## 2.3.1 MCP wardrobe
+
+Blockbench 5.2.4 and BlockBenchMCP 1.11.2 created 18 native wearables with 134 cuboids from the wardrobe recipes. Confirmed all 18 files match the MCP output byte for byte. The studio now uses their geometry, texture and joint groups directly. Wardrobe provides model downloads, native import and a local live pull. The preview is file-only. The 2.3.1 link shares the 2.3 autosave. No changes to procedural world generation.
+
+Production build, TypeScript and 27 unit tests passed. Three focused browser tests passed with WEAR_LIVE=1, covering the offline library and skin, wardrobe recovery, the native ZIP, hoodie import and live shield pull from an isolated desktop instance. Inspected nine timeline frames and the Wardrobe panel. The previous limitations on fit, procedural motion and Windows testing still apply.
+
+## 2.4.0 Knight armor
+
+Replaced the original 13-cube armor through Blockbench Desktop 5.2.4 and BlockBenchMCP 1.11.2. Verified the shipped native file against the MCP return. The updated armor has 98 cubes with five independent chest, arm and forearm mounts. Added material batching per joint, trim tint, metalness and roughness settings, and a ten-second example. The helmet and other wearables keep their earlier designs. Only stock armor has the new finish controls. Extreme poses can cause intersections.
+
+Production build, 27 unit tests and three focused Chromium checks passed, including armor metalness recovery after offline reload, outfit persistence, native file import and wardrobe download. The optional live pull branch was not rerun. Visually reviewed four comparison shots and nine shots from the new example. The 2.4 launcher shares the 2.3 autosave.
+
+## 2.4.1 Hand equipment
+
+Added independent sword and shield toggles and combined equip and unequip commands. Production build, 27 unit tests and the targeted browser check passed.

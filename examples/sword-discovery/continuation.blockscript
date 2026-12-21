@@ -1,0 +1,10 @@
+SCENE "The promise"
+REQUIRE Tim HAS AncientSword
+AT 0s
+ CAMERA medium_shot Tim DURATION 4s
+ Tim say "I'll keep it safe." DURATION 2s
+ Tim hero DURATION 4s
+AT 4s
+ EFFECT sparks AT AncientSword COLOR cyan DURATION 2s
+ CAMERA orbit Tim ANGLE 48 DURATION 2s
+END 6s

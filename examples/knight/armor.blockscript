@@ -1,0 +1,19 @@
+SCENE "Tim's Knight Armor"
+WORLD rooftop SEED 25
+TIME sunset
+SPAWN Tim AT 0 0 0
+SET Tim rig Pixel
+AT 0s
+  Tim equip armor
+  CAMERA medium_shot Tim DISTANCE 2.36 ANGLE -14 HEIGHT 1.48 DURATION 3s
+  Tim emotion happy DURATION 3s
+AT 3s
+  CAMERA orbit Tim DISTANCE 3.45 ANGLE 94 HEIGHT 1.44 DURATION 4s
+  Tim wave DURATION 2s
+AT 7s
+  Tim equip helmet
+  Tim equip sword
+  Tim equip shield
+  CAMERA hero_shot Tim DISTANCE 4.86 HEIGHT 0.94 ANGLE -15 DURATION 3s
+  Tim hero DURATION 3s
+END 10s

@@ -1,0 +1,55 @@
+SCENE "Tim and the Lost Sword"
+WORLD forest SEED 4821
+TIME sunset
+WEATHER clear
+SPAWN Tim AT -1.25 0 12.25
+SPAWN AncientSword AT 1.13 1.98 0
+SPAWN RuneStone AT 1.13 0 0
+
+AT 0s
+  CAMERA wide_shot Tim DISTANCE 6.8 HEIGHT 2.55 ANGLE 28 DURATION 4s
+  Tim walk forward -6 DURATION 4s
+  AUDIO play Forest DURATION 30s VOLUME 0.5 FADE 1
+  EFFECT floating_particles AT Tim DURATION 28s COLOR gold DENSITY 64
+AT 4s
+  CAMERA follow Tim DISTANCE 4.4 HEIGHT 1.95 ANGLE 17 DURATION 4s
+  Tim walk forward 6 DURATION 4s
+AT 8s
+  CAMERA medium_shot Tim ANGLE 35 DURATION 3s
+  Tim rotate TO 0 33 0 DURATION 1.1s EASE smooth
+  Tim emotion curious DURATION 7s
+  Tim look_at AncientSword DURATION 6s
+  AncientSword glow blue DURATION 8s
+  EFFECT sparks AT AncientSword DURATION 11s COLOR cyan
+AT 11s
+  CAMERA dramatic_reveal AncientSword DISTANCE 4.8 DURATION 4s
+AT 12s
+  Tim walk toward AncientSword DURATION 3s EASE smooth
+AT 15s
+  CAMERA close_up AncientSword DISTANCE 3.6 ANGLE 11 DURATION 4s
+  Tim reach AncientSword DURATION 3s
+AT 16s
+  AncientSword glow cyan DURATION 12s
+AT 18s
+  Tim pickup AncientSword DURATION 1.6s
+AT 19s
+  CAMERA hero_shot Tim DISTANCE 5.7 DURATION 4s
+  CAMERA shake DURATION 0.65s INTENSITY 0.09
+  EFFECT shockwave AT Tim DURATION 1.5s COLOR blue
+  EFFECT energy_burst AT Tim DURATION 3s COLOR cyan
+  EFFECT falling_leaves AT Tim DURATION 4s
+AT 19.6s
+  Tim hero DURATION 3.4s
+  Tim rotate TO 0 22 0 DURATION 2s EASE smooth
+AT 23s
+  Tim levitate HEIGHT 1.6 DURATION 4s
+  EFFECT blue_aura AT Tim DURATION 4s
+  CAMERA orbit Tim DISTANCE 4.8 ANGLE 44 HEIGHT 1 DURATION 4s
+AT 27s
+  Tim hero DURATION 3s
+  CAMERA dolly Tim DISTANCE 5.8 HEIGHT 1.45 DURATION 3s
+AT 28s
+  FADE black DURATION 1s
+AT 28.8s
+  TITLE "TIM AND THE LOST SWORD" DURATION 1.2s
+END 30s

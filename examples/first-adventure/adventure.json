@@ -1,0 +1,225 @@
+{
+  "version": 1,
+  "id": "5681a6ec-3c4a-4464-a27b-dd4b4900b25b",
+  "name": "First Adventure",
+  "description": "",
+  "duration": 6,
+  "fps": 30,
+  "world": {
+    "preset": "river",
+    "seed": 42,
+    "size": 38,
+    "terrain": 1,
+    "trees": 1,
+    "grass": 1,
+    "rocks": 1,
+    "water": -0.3,
+    "buildings": 1,
+    "time": "sunset",
+    "weather": "clear",
+    "light": 1,
+    "wind": 1
+  },
+  "entities": [
+    {
+      "id": "cefd6a38-96e9-4d1a-bb43-945d38a49fb2",
+      "name": "Tim",
+      "kind": "character",
+      "asset": "tim",
+      "pos": [
+        0,
+        0,
+        -3
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "visible": true,
+      "look": {
+        "skin": "#eba469",
+        "hair": "#593023",
+        "eyes": "#203349",
+        "shirt": "#11b3ae",
+        "pants": "#304563",
+        "boots": "#78412c",
+        "style": "Tousled",
+        "accessory": "Backpack",
+        "width": 1,
+        "height": 1,
+        "expression": "neutral"
+      },
+      "group": "",
+      "ground": true,
+      "solid": false,
+      "fov": 42,
+      "volume": 1
+    },
+    {
+      "id": "b735cc3c-b825-4782-bdea-bef9f3df597e",
+      "name": "Chest",
+      "kind": "object",
+      "asset": "chest",
+      "pos": [
+        0,
+        0,
+        2
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "visible": true,
+      "group": "",
+      "ground": true,
+      "solid": false,
+      "fov": 42,
+      "volume": 1
+    },
+    {
+      "id": "db05e937-3ae9-4856-bd77-41296e63dafa",
+      "name": "Bridge",
+      "kind": "object",
+      "asset": "bridge",
+      "pos": [
+        4,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "visible": true,
+      "group": "",
+      "ground": true,
+      "solid": false,
+      "fov": 42,
+      "volume": 1
+    }
+  ],
+  "clips": [
+    {
+      "id": "f698ff79-43d9-4ecf-8e87-aea58c2e273d",
+      "track": "cefd6a38-96e9-4d1a-bb43-945d38a49fb2",
+      "action": "run",
+      "start": 0,
+      "duration": 3,
+      "target": "b735cc3c-b825-4782-bdea-bef9f3df597e",
+      "to": [
+        0,
+        0,
+        4.09
+      ],
+      "ease": "linear",
+      "params": {
+        "relative": 1,
+        "yaw": 0
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "5899e60c-d45f-41cf-b350-244dbbb2a783",
+      "track": "camera",
+      "action": "wide_shot",
+      "start": 0,
+      "duration": 30,
+      "target": "cefd6a38-96e9-4d1a-bb43-945d38a49fb2",
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "14e83185-b50b-43eb-9bb0-f44a68935e42",
+      "track": "cefd6a38-96e9-4d1a-bb43-945d38a49fb2",
+      "action": "say",
+      "start": 3,
+      "duration": 2,
+      "text": "I found it!",
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "06f6df49-d45a-4809-b862-0e3e18f9549d",
+      "track": "cefd6a38-96e9-4d1a-bb43-945d38a49fb2",
+      "action": "wave",
+      "start": 3,
+      "duration": 2,
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "92d3110f-ab41-4267-84db-636b71c26d5e",
+      "track": "effects",
+      "action": "sparks",
+      "start": 3,
+      "duration": 2,
+      "target": "b735cc3c-b825-4782-bdea-bef9f3df597e",
+      "ease": "linear",
+      "color": "#ffba31",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "afa54dbf-8ac1-4fc4-a47e-367f35d50314",
+      "track": "camera",
+      "action": "close_up",
+      "start": 3,
+      "duration": 27,
+      "target": "cefd6a38-96e9-4d1a-bb43-945d38a49fb2",
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    }
+  ],
+  "muted": [],
+  "locked": [],
+  "extensions": [],
+  "script": "SCENE \"First Adventure\"\nWORLD river SEED 42\nSPAWN Tim AT 0 0 -3\nSPAWN Chest AT 0 0 2\nSPAWN Bridge AT 4 0 0\nAT 0s\n Tim run toward Chest DURATION 3s\n CAMERA wide_shot Tim\nAT 3s\n Tim say \"I found it!\" DURATION 2s\n Tim wave\n EFFECT sparks AT Chest COLOR gold\n CAMERA close_up Tim\nEND 6s\n",
+  "memory": {
+    "history": [],
+    "inventory": {},
+    "locations": {},
+    "relationships": [],
+    "events": [],
+    "worldChanges": [],
+    "states": {}
+  },
+  "settings": {
+    "bloom": true,
+    "vignette": true,
+    "saturation": 1,
+    "quality": "Standard",
+    "subtitles": true,
+    "bubbles": false,
+    "lipSync": true,
+    "dof": false,
+    "ao": true
+  }
+}

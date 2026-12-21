@@ -1,0 +1,88 @@
+import { finish } from './finish'
+import * as T from 'three'
+import { part } from '../engine/core/blocks'
+import type { Rig } from '../engine/characters/tim'
+import { parseModel, buildModel, builtin } from '../blockbench/models'
+import { items, type Wear, type Change } from './catalog'
+
+export function dress(r: Rig, inventory: Wear[], pixel: boolean) {
+  const ready = [r.root.userData.ready]
+  const layers = inventory.map((w) => {
+    const { item: n, color: c } = w
+    const nodes: T.Group[] = []
+    const mount = (parent: T.Group, x = 0, y = 0, z = 0) => {
+      const g = part(parent, 'Wear ' + n, x, y, z)
+      nodes.push(g)
+      return g
+    }
+    const head = () => mount(r.head, 0, pixel ? 0 : 0.085, 0)
+    const chest = () => mount(r.chest, 0, pixel ? 0 : -0.06, pixel ? 0 : 0.08)
+
+    let cape: T.Group | undefined
+    if (w.model && n.startsWith('custom_')) {
+      const model = buildModel(parseModel(w.model)).root
+      const bounds = new T.Box3().setFromObject(model),
+        size = bounds.getSize(new T.Vector3())
+      const scale =
+        (n === 'custom_hat' ? 0.67 : n === 'custom_pack' ? 0.62 : 0.9) /
+        Math.max(0.001, size.x, size.y, size.z)
+      model.scale.setScalar(scale)
+      model.position.copy(bounds.getCenter(new T.Vector3())).multiplyScalar(-scale)
+      const g =
+        n === 'custom_hat'
+          ? mount(head(), 0, 0.53 + (size.y * scale) / 2)
+          : n === 'custom_pack'
+            ? mount(chest(), 0, 0, -0.31 - (size.z * scale) / 2)
+            : mount(r.arms[0].grip, 0, 0.24)
+      g.add(model)
+      ready.push(model.userData.ready)
+    }
+    if (!n.startsWith('custom_')) {
+      const native = w.model ? parseModel(w.model) : builtin('wear_' + n)
+      const { root, joints } = buildModel(
+        native,
+        1 / 16,
+        undefined,
+        c === items[n][1] ? undefined : [items[n][1], c]
+      )
+      ready.push(root.userData.ready)
+      const anchors: Record<string, T.Group> = { head: r.head, chest: r.chest }
+      r.arms.forEach((a, i) => {
+        for (const [key, node] of Object.entries({ ...a, ...r.legs[i] })) anchors[key + i] = node
+      })
+      for (const [key, g] of joints) {
+        if (g.parent !== root || !Object.hasOwn(anchors, key)) continue
+        const socket = mount(anchors[key])
+        if (!pixel) {
+          if (key === 'head') {
+            socket.scale.setScalar(1.34)
+            socket.position.y = 0.085
+          } else if (key === 'chest') {
+            socket.position.set(0, -0.06, 0.08)
+            socket.scale.set(1.15, 1, 1.24)
+          } else socket.scale.z = 1.23
+        }
+        if (n === 'cape' && key === 'chest') {
+          cape = g
+          g.position.sub(new T.Vector3(0, 1.16, 0))
+        } else g.position.set(0, 0, 0)
+        if (n === 'armor' && !w.model) finish(g, w)
+        socket.add(g)
+      }
+    }
+    return (active: Change, t: number) => {
+      const current = active[items[n][0]]
+      for (const g of nodes)
+        g.visible =
+          current?.item === n &&
+          current.color === c &&
+          current.model === w.model &&
+          current.trim === w.trim &&
+          current.roughness === w.roughness &&
+          current.metalness === w.metalness
+      if (cape) cape.rotation.x = 0.36 + 0.1 * Math.sin(t * 4) + 0.14 * Math.abs(r.torso.rotation.y)
+    }
+  })
+  r.root.userData.ready = Promise.all(ready)
+  return (active: Change, t: number) => layers.forEach((update) => update(active, t))
+}

@@ -1,0 +1,324 @@
+{
+  "version": 1,
+  "id": "a65384c1-b309-4b0b-a995-87625c2d28b7",
+  "name": "Tim's Rooftop Dance",
+  "description": "",
+  "duration": 12,
+  "fps": 30,
+  "world": {
+    "preset": "rooftop",
+    "seed": 25,
+    "size": 38,
+    "terrain": 1,
+    "trees": 1,
+    "grass": 1,
+    "rocks": 1,
+    "water": -0.3,
+    "buildings": 1,
+    "time": "sunset",
+    "weather": "clear",
+    "light": 1,
+    "wind": 1
+  },
+  "entities": [
+    {
+      "id": "0fc26615-46a9-41a4-b726-6734ee705d66",
+      "name": "Tim",
+      "kind": "character",
+      "asset": "tim",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "visible": true,
+      "look": {
+        "rig": "Pixel",
+        "skin": "#eba469",
+        "hair": "#593023",
+        "eyes": "#203349",
+        "shirt": "#11b3ae",
+        "pants": "#304563",
+        "boots": "#78412c",
+        "style": "Tousled",
+        "accessory": "Backpack",
+        "width": 1,
+        "height": 1,
+        "expression": "neutral"
+      },
+      "group": "",
+      "ground": true,
+      "solid": false,
+      "fov": 42,
+      "volume": 1
+    },
+    {
+      "id": "02f05bd3-0c67-4a24-8ef3-aa84aa45966e",
+      "name": "Groove",
+      "kind": "audio",
+      "asset": "groove_audio",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "visible": true,
+      "group": "",
+      "ground": true,
+      "solid": false,
+      "fov": 42,
+      "volume": 1
+    }
+  ],
+  "clips": [
+    {
+      "id": "7916536c-0ab3-4166-8af3-5b0113dbb33c",
+      "track": "camera",
+      "action": "wide_shot",
+      "start": 0,
+      "duration": 4,
+      "target": "0fc26615-46a9-41a4-b726-6734ee705d66",
+      "ease": "linear",
+      "params": {
+        "height": 1.62,
+        "distance": 5.4,
+        "angle": -9
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "06c26f53-26f6-4812-b687-6b3f9fc2d571",
+      "track": "0fc26615-46a9-41a4-b726-6734ee705d66",
+      "action": "dance",
+      "start": 0,
+      "duration": 4,
+      "ease": "linear",
+      "params": {
+        "bpm": 120,
+        "style": 1
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "11e0f8ad-346a-42e8-8ec6-c6426b06533c",
+      "track": "0fc26615-46a9-41a4-b726-6734ee705d66",
+      "action": "happy",
+      "start": 0,
+      "duration": 12,
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "4b0c0832-20f9-4fc7-bfef-4dbcfc488f87",
+      "track": "02f05bd3-0c67-4a24-8ef3-aa84aa45966e",
+      "action": "audio",
+      "start": 0,
+      "duration": 12,
+      "ease": "linear",
+      "params": {
+        "fade": 0.25,
+        "volume": 0.78
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "90ac0934-8831-4bcf-b15f-5131871989f7",
+      "track": "effects",
+      "action": "confetti",
+      "start": 0,
+      "duration": 12,
+      "target": "0fc26615-46a9-41a4-b726-6734ee705d66",
+      "ease": "linear",
+      "params": {
+        "density": 108,
+        "rate": 0.29
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "e6017e0a-ca63-4445-94c9-4f5f90ddfbe0",
+      "track": "camera",
+      "action": "orbit",
+      "start": 4,
+      "duration": 4,
+      "target": "0fc26615-46a9-41a4-b726-6734ee705d66",
+      "ease": "linear",
+      "params": {
+        "height": 1.35,
+        "distance": 5,
+        "angle": 48
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "8d57e6a8-de3b-4c17-a568-375a22188cb1",
+      "track": "0fc26615-46a9-41a4-b726-6734ee705d66",
+      "action": "dance",
+      "start": 4,
+      "duration": 4,
+      "ease": "linear",
+      "params": {
+        "bpm": 120,
+        "style": 2
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "250f2bf2-0878-41ec-b5ee-eddd5ec36dd6",
+      "track": "effects",
+      "action": "sparks",
+      "start": 4,
+      "duration": 2,
+      "to": [
+        1.6,
+        1.2,
+        -0.4
+      ],
+      "ease": "linear",
+      "color": "#ffba31",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "056f66ef-f32c-49a1-ac51-99813e117835",
+      "track": "effects",
+      "action": "sparks",
+      "start": 6,
+      "duration": 2,
+      "to": [
+        -1.6,
+        1.2,
+        -0.4
+      ],
+      "ease": "linear",
+      "color": "#30edff",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "6d5457e0-4486-427c-85a6-914364705383",
+      "track": "camera",
+      "action": "dolly",
+      "start": 8,
+      "duration": 4,
+      "target": "0fc26615-46a9-41a4-b726-6734ee705d66",
+      "ease": "linear",
+      "params": {
+        "height": 1.6,
+        "distance": 6
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "2297a8ce-e3d0-4848-96c7-bfa15e741f9c",
+      "track": "0fc26615-46a9-41a4-b726-6734ee705d66",
+      "action": "dance",
+      "start": 8,
+      "duration": 2,
+      "ease": "linear",
+      "params": {
+        "bpm": 120,
+        "style": 3
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "70539732-f941-4947-97d6-6d0ae1c4a3e5",
+      "track": "effects",
+      "action": "energy_burst",
+      "start": 8,
+      "duration": 1,
+      "target": "0fc26615-46a9-41a4-b726-6734ee705d66",
+      "ease": "linear",
+      "color": "#30edff",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "1f504362-55a9-41d3-8697-3661f7d80941",
+      "track": "0fc26615-46a9-41a4-b726-6734ee705d66",
+      "action": "dance",
+      "start": 10,
+      "duration": 2,
+      "ease": "linear",
+      "params": {
+        "bpm": 120,
+        "style": 4
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "5fa557ec-2df1-491e-9cd7-915fdaf5a764",
+      "track": "effects",
+      "action": "confetti",
+      "start": 10,
+      "duration": 2,
+      "target": "0fc26615-46a9-41a4-b726-6734ee705d66",
+      "ease": "linear",
+      "params": {
+        "density": 90,
+        "rate": 0.45
+      },
+      "disabled": false,
+      "offset": 0
+    }
+  ],
+  "muted": [],
+  "locked": [],
+  "extensions": [],
+  "script": "SCENE \"Tim's Rooftop Dance\"\nWORLD rooftop SEED 25\nTIME sunset\nSPAWN Tim AT 0 0 0\nSET Tim rig Pixel\nAT 0s\n  CAMERA wide_shot Tim DISTANCE 5.4 ANGLE -9 HEIGHT 1.62 DURATION 4s\n  Tim dance BPM 120 STYLE 1 DURATION 4s\n  Tim emotion happy DURATION 12s\n  AUDIO play Groove DURATION 12s VOLUME 0.78 FADE 0.25\n  EFFECT confetti AT Tim RATE 0.29 DENSITY 108 DURATION 12s\nAT 4s\n  CAMERA orbit Tim ANGLE 48 DISTANCE 5 HEIGHT 1.35 DURATION 4s\n  Tim dance BPM 120 STYLE 2 DURATION 4s\n  EFFECT sparks AT 1.6 1.2 -0.4 COLOR gold DURATION 2s\nAT 6s\n  EFFECT sparks AT -1.6 1.2 -0.4 COLOR cyan DURATION 2s\nAT 8s\n  CAMERA dolly Tim DISTANCE 6 HEIGHT 1.6 DURATION 4s\n  Tim dance BPM 120 STYLE 3 DURATION 2s\n  EFFECT energy_burst AT Tim COLOR cyan DURATION 1s\nAT 10s\n  Tim dance BPM 120 STYLE 4 DURATION 2s\n  EFFECT confetti AT Tim RATE 0.45 DENSITY 90 DURATION 2s\nEND 12s\n",
+  "memory": {
+    "history": [],
+    "inventory": {},
+    "locations": {},
+    "relationships": [],
+    "events": [],
+    "worldChanges": [],
+    "states": {}
+  },
+  "settings": {
+    "bloom": true,
+    "vignette": true,
+    "saturation": 1,
+    "quality": "Standard",
+    "subtitles": true,
+    "bubbles": false,
+    "lipSync": true,
+    "dof": false,
+    "ao": true
+  }
+}

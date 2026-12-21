@@ -1,0 +1,42 @@
+[
+  {
+    "id":"character.fern","name":"Fern","engine":"1","version":"1.0.0","category":"character",
+    "description":"A river explorer with a red scarf and moss jacket",
+    "look":{"skin":"#ab653d","hair":"#291c1e","style":"Short","shirt":"#418252","accessory":"Scarf","eyes":"#204442","height":0.95}
+  },
+  {
+    "id":"animation.salute","name":"Salute","engine":"1","version":"1.0.0","category":"animation",
+    "description":"Raise the right forearm, hold, then lower it.",
+    "frames":[
+      {"at":0,"pose":{}},
+      {"at":0.3,"pose":{"Shoulder-1.x":-65,"Elbow-1.x":-92,"Shoulder-1.z":-16,"Head.x":8}},
+      {"at":0.75,"pose":{"Shoulder-1.x":-65,"Elbow-1.x":-92,"Shoulder-1.z":-16,"Head.x":8}},
+      {"at":1,"pose":{}}
+    ]
+  },
+  {
+    "id":"environment.twilight","name":"Twilight","engine":"1","version":"1.0.0","category":"environment",
+    "description":"Snowfall on a still morning","world":{"preset":"snowfield","time":"dawn","seed":7129,"weather":"snow","wind":0.2}
+  },
+  {
+    "id":"effect.embers","name":"Embers","engine":"1","version":"1.0.0","category":"effect",
+    "description":"Warm floating particles","base":"sparks","color":"#ff803b","parameters":{"size":1.3,"density":95,"rate":0.8}
+  },
+  {
+    "id":"camera.rise","name":"Rise","engine":"1","version":"1.0.0","category":"camera",
+    "description":"Rise and arc across the origin","points":[[-2,0.6,5],[0,1.8,4],[1.5,2.8,4.2]]
+  },
+  {
+    "id":"object.sunstone","name":"Sunstone","engine":"1","version":"1.0.0","category":"object",
+    "description":"A floating golden mineral","base":"crystal","color":"#ffd866"
+  },
+  {
+    "id":"material.rose","name":"Rose","engine":"1","version":"1.0.0","category":"material",
+    "description":"Warm rose tint","color":"#e35461"
+  },
+  {
+    "id":"scene.salutation","name":"Salutation","engine":"1","version":"1.0.0","category":"scene",
+    "description":"A six second greeting","requires":["animation.salute","effect.embers","character.fern","camera.rise","environment.twilight"],
+    "script":"SCENE \"Salutation\"\nWORLD twilight\nSPAWN Fern AT 0 0 0\nAT 0s\nCAMERA rise Fern DURATION 6s\nFern salute DURATION 3s\nEFFECT embers AT Fern DURATION 4s\nAT 3s\nFern say \"Welcome!\"\nEND 6s"
+  }
+]

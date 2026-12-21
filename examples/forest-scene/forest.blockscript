@@ -1,0 +1,12 @@
+SCENE "Forest walk"
+WORLD forest SEED 4817
+SPAWN Tim AT 0 0 -5
+AT 0s
+ CAMERA follow Tim
+ Tim walk forward 10 DURATION 7s
+AT 7s
+ Tim jump
+AT 8.4s
+ Tim wave
+ CAMERA orbit Tim DURATION 3s
+END 12s

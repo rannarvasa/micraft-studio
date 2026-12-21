@@ -1,0 +1,245 @@
+{
+  "version": 1,
+  "id": "3e04e37c-95d5-4617-8aa5-4c612c656372",
+  "name": "Tim's Knight Armor",
+  "description": "",
+  "duration": 10,
+  "fps": 30,
+  "world": {
+    "preset": "rooftop",
+    "seed": 25,
+    "size": 38,
+    "terrain": 1,
+    "trees": 1,
+    "grass": 1,
+    "rocks": 1,
+    "water": -0.3,
+    "buildings": 1,
+    "time": "sunset",
+    "weather": "clear",
+    "light": 1,
+    "wind": 1
+  },
+  "entities": [
+    {
+      "id": "192eb51c-cbe0-4d99-9494-29eacf910d03",
+      "name": "Tim",
+      "kind": "character",
+      "asset": "tim",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "visible": true,
+      "look": {
+        "rig": "Pixel",
+        "skin": "#eba469",
+        "hair": "#593023",
+        "eyes": "#203349",
+        "shirt": "#11b3ae",
+        "pants": "#304563",
+        "boots": "#78412c",
+        "style": "Tousled",
+        "accessory": "Backpack",
+        "width": 1,
+        "height": 1,
+        "expression": "neutral"
+      },
+      "group": "",
+      "ground": true,
+      "solid": false,
+      "fov": 42,
+      "volume": 1
+    }
+  ],
+  "clips": [
+    {
+      "wardrobe": {
+        "outer": {
+          "item": "armor",
+          "color": "#6a829e"
+        }
+      },
+      "id": "415e89dc-d3eb-4612-8f81-1f7d68a613e4",
+      "track": "192eb51c-cbe0-4d99-9494-29eacf910d03",
+      "action": "wardrobe",
+      "start": 0,
+      "duration": 0.15,
+      "text": "armor",
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "4f9e7134-e2f2-4815-8d05-c97442ecd856",
+      "track": "camera",
+      "action": "medium_shot",
+      "start": 0,
+      "duration": 3,
+      "target": "192eb51c-cbe0-4d99-9494-29eacf910d03",
+      "ease": "linear",
+      "params": {
+        "height": 1.48,
+        "distance": 2.36,
+        "angle": -14
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "dfab9e90-93f0-442a-a9c9-489dcc503bbe",
+      "track": "192eb51c-cbe0-4d99-9494-29eacf910d03",
+      "action": "happy",
+      "start": 0,
+      "duration": 3,
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "846a01fb-af25-4901-b107-670a52e6d19f",
+      "track": "camera",
+      "action": "orbit",
+      "start": 3,
+      "duration": 4,
+      "target": "192eb51c-cbe0-4d99-9494-29eacf910d03",
+      "ease": "linear",
+      "params": {
+        "height": 1.44,
+        "distance": 3.45,
+        "angle": 94
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "086a6949-82d6-47d3-b6d3-19c0182d7184",
+      "track": "192eb51c-cbe0-4d99-9494-29eacf910d03",
+      "action": "wave",
+      "start": 3,
+      "duration": 2,
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "wardrobe": {
+        "head": {
+          "item": "helmet",
+          "color": "#7188a7"
+        }
+      },
+      "id": "016ffa2b-a6a8-455e-940b-3e030b843e26",
+      "track": "192eb51c-cbe0-4d99-9494-29eacf910d03",
+      "action": "wardrobe",
+      "start": 7,
+      "duration": 0.15,
+      "text": "helmet",
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "wardrobe": {
+        "weapon": {
+          "item": "sword",
+          "color": "#70e3ff"
+        }
+      },
+      "id": "daf5064d-0b01-4a0a-b86e-b462dfdd2933",
+      "track": "192eb51c-cbe0-4d99-9494-29eacf910d03",
+      "action": "wardrobe",
+      "start": 7,
+      "duration": 0.15,
+      "text": "sword",
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "wardrobe": {
+        "guard": {
+          "item": "shield",
+          "color": "#995228"
+        }
+      },
+      "id": "508893cb-4248-449f-ab4e-0a8b28d7b103",
+      "track": "192eb51c-cbe0-4d99-9494-29eacf910d03",
+      "action": "wardrobe",
+      "start": 7,
+      "duration": 0.15,
+      "text": "shield",
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "771348d7-5d0a-4650-bbde-63e10077b866",
+      "track": "camera",
+      "action": "hero_shot",
+      "start": 7,
+      "duration": 3,
+      "target": "192eb51c-cbe0-4d99-9494-29eacf910d03",
+      "ease": "linear",
+      "params": {
+        "height": 0.94,
+        "distance": 4.86,
+        "angle": -15
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "74b87c2f-4ad1-4681-9f54-ca31168fdea9",
+      "track": "192eb51c-cbe0-4d99-9494-29eacf910d03",
+      "action": "hero",
+      "start": 7,
+      "duration": 3,
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    }
+  ],
+  "muted": [],
+  "locked": [],
+  "extensions": [],
+  "script": "SCENE \"Tim's Knight Armor\"\nWORLD rooftop SEED 25\nTIME sunset\nSPAWN Tim AT 0 0 0\nSET Tim rig Pixel\nAT 0s\n  Tim equip armor\n  CAMERA medium_shot Tim DISTANCE 2.36 ANGLE -14 HEIGHT 1.48 DURATION 3s\n  Tim emotion happy DURATION 3s\nAT 3s\n  CAMERA orbit Tim DISTANCE 3.45 ANGLE 94 HEIGHT 1.44 DURATION 4s\n  Tim wave DURATION 2s\nAT 7s\n  Tim equip helmet\n  Tim equip sword\n  Tim equip shield\n  CAMERA hero_shot Tim DISTANCE 4.86 HEIGHT 0.94 ANGLE -15 DURATION 3s\n  Tim hero DURATION 3s\nEND 10s\n",
+  "memory": {
+    "history": [],
+    "inventory": {},
+    "locations": {},
+    "relationships": [],
+    "events": [],
+    "worldChanges": [],
+    "states": {}
+  },
+  "settings": {
+    "bloom": true,
+    "vignette": true,
+    "saturation": 1,
+    "quality": "Standard",
+    "subtitles": true,
+    "bubbles": false,
+    "lipSync": true,
+    "dof": false,
+    "ao": true
+  }
+}

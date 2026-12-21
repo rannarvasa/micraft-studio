@@ -1,0 +1,14 @@
+SCENE "First Adventure"
+WORLD river SEED 42
+SPAWN Tim AT 0 0 -3
+SPAWN Chest AT 0 0 2
+SPAWN Bridge AT 4 0 0
+AT 0s
+ Tim run toward Chest DURATION 3s
+ CAMERA wide_shot Tim
+AT 3s
+ Tim say "I found it!" DURATION 2s
+ Tim wave
+ EFFECT sparks AT Chest COLOR gold
+ CAMERA close_up Tim
+END 6s

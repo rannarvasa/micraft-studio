@@ -1,0 +1,72 @@
+# Micraft Studio
+
+Micraft Studio contains the Blockstory Studio editor. For a source checkout, use Node 24 and run `npm ci`, `npm run build`, then `npm start`. The prebuilt ZIP includes dist.
+
+Open **File → Open project → Tim’s Knight Armor** to see the new layered armor and try its finish controls.
+
+Choose the **shirt icon** beside Inspector to open the [Wardrobe](docs/WARDROBE.md). For a demo open **File → Open project → Tim's Costume Changes**.
+
+A local 3D movie editor for modern Chromium browsers. Edit an articulated cast in a voxel world, animate by typing commands or moving timeline clips, and render without a sign-in or AI key. A fresh session opens Tim’s Rooftop Dance.
+
+## Start with a dance
+
+Press **Space** to play the 12-second movie. Type **Make Tim dance** in the **Instruct** bar below the stage and press **Enter**. For several actions, try **Make Tim wave then jump then dance for 4 seconds with confetti**. Use Ctrl+Z to undo.
+
+**AI chat** opens on the right. **Offline director** works immediately with the built-in commands. **Local AI · Ollama** connects to an optional local model. See [directing, AI setup and export](docs/DIRECTOR.md). The previous movie is available under **File → Open project → Tim and the Lost Sword**.
+
+## Blockbench models and skins
+
+Open **Blockbench** on the top bar for all 14 editable models, a skin template, offline import and the live desktop connection. Tim’s new **Pixel** rig is the default for new characters. His articulated appearance is still available under **Inspector → Appearance → Rig → Studio**. See [Blockbench setup and supported files](docs/BLOCKBENCH.md). The desktop app is optional. You can direct Tim and use the entire collection immediately.
+
+## Windows 10 and 11
+
+1. Install **Node.js 24 LTS** from [nodejs.org](https://nodejs.org) if it isn't installed. Use current Edge or Chrome with graphics acceleration enabled.
+2. Extract the entire ZIP to a normal writable folder. Keep the included **dist** directory alongside **scripts**.
+3. Double-click **START_BLOCKSTORY.bat**. Keep the console open. The browser opens at http://127.0.0.1:3000/studio-2.4.html. If Windows opens another browser, paste that address into Edge or Chrome.
+4. Click **Go to start** on the timeline and then **Play** or press Space. Click **Camera view** to switch between the editor camera and the shot.
+5. Use **File → Download ZIP** for a portable backup. To stop the local server, press Ctrl+C in its window.
+
+With Node installed, the included production build needs no internet or npm install. If the dist folder is missing, the batch file tries a dependency install and build, which requires an initial connection. The browser also caches the production app after a successful visit. Local storage is specific to the browser profile and URL. Keep using the same port and hostname.
+
+## Commands
+
+Run these in the folder containing package.json. To use the prebuilt release on Windows, macOS or Linux, run **npm start** and open http://127.0.0.1:3000/studio-2.4.html.
+
+For source development use Node 24 and npm.
+
+    npm ci
+    npm run dev
+    npm test
+    npm run build
+    npx playwright install chromium
+    npm run test:e2e
+
+Vite prints its development URL. The browser tests launch the production build on a separate port. Set CHROMIUM to an existing executable to skip the browser download. Use npm run examples to regenerate the three example JSON projects from their scripts. This creates new IDs. Preserve IDs in saved productions.
+
+## Your first project
+
+Use **File → New project**. In the command bar under the viewport enter these commands individually.
+
+    Create a forest
+    Spawn Tim
+    Tim walk forward 10 meters
+    Tim jump
+    Camera follow Tim
+
+The first follow command covers the existing shot. Press Space to pause. Drag on the ruler to seek. Click a clip to edit timing and easing. Ctrl+S saves a named copy in this browser. To open a script, select **BlockScript → Import**, then validate and run it.
+
+## Further reading
+
+- [User guide](docs/USER_GUIDE.md)
+- [BlockScript](docs/BLOCKSCRIPT.md)
+- [AI director instructions](docs/AI_DIRECTOR.md)
+- [Project format](docs/PROJECT_FORMAT.md)
+- [Extension SDK](docs/EXTENSION_SDK.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Implementation status, limitations and tests](DEVELOPMENT_STATUS.md)
+
+The [rooftop dance](examples/night-groove/) includes the complete choreography and beat cues. The [original demo](examples/sword-discovery/) includes both editable timeline JSON and BlockScript. There are smaller [forest](examples/forest-scene/) and [river](examples/first-adventure/) scenes and an [example asset package](examples/extensions/explorer-pack.json).
+
+## Browser upgrade 2.4
+
+Bookmark the launcher address ending in /studio-2.4.html. It shares the 2.3 autosave and opens the rooftop demo on first use. The original address ending in / still restores the previous session. Named saves are shared on the same browser profile, host and port. Avoid clearing site data as this can erase your projects.
