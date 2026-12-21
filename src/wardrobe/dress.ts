@@ -140,6 +140,11 @@ export function dress(r: Rig, inventory: Wear[], pixel: boolean) {
     }
   })
   r.root.userData.ready = Promise.all(ready)
-  return (outfit: Change, t: number, clips: Clip[], id: string) =>
+  const shirt = r.root.userData.hero
+    ? r.chest.getObjectByName('body')?.children.filter((m) => /^(shirt|skirt)/.test(m.name))
+    : undefined
+  return (outfit: Change, t: number, clips: Clip[], id: string) => {
+    shirt?.forEach((m) => (m.visible = !outfit.outer))
     layers.forEach((update) => update(outfit, t, clips, id))
+  }
 }

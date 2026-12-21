@@ -7,27 +7,7 @@ export function articulate(parent: T.Group, hinge: T.Group, end: T.Group) {
   const updates: (() => void)[] = []
   for (const mesh of parent.children) {
     if (!(mesh instanceof T.Mesh)) continue
-    const old = mesh.geometry as T.BoxGeometry
-    const { width, height, depth } = old.parameters
-    const g = new T.BoxGeometry(width, height, depth, 1, 20, 1)
-    const uv = g.attributes.uv,
-      src = old.attributes.uv
-    for (const [i, group] of g.groups.entries()) {
-      const ids = new Set<number>()
-      for (let j = group.start; j < group.start + group.count; j++) ids.add(g.index!.getX(j))
-      for (const j of ids) {
-        const x = uv.getX(j),
-          y = 1 - uv.getY(j),
-          b = i * 4
-        const sample = (k: number) =>
-          src.array[b * 2 + k] * (1 - x - y) +
-          src.array[(b + 1) * 2 + k] * x +
-          src.array[(b + 2) * 2 + k] * y
-        uv.setXY(j, sample(0), sample(1))
-      }
-    }
-    mesh.geometry = g
-    old.dispose()
+    const g = subdivide(mesh, 1, 20)
     const p = g.attributes.position,
       rest = p.clone(),
       v = new T.Vector3()
@@ -88,4 +68,29 @@ export function face(head: T.Group, eyes: T.Group, brows: T.Group[], mouth: T.Gr
       b.position.y = 0.317 + (b.position.y - 0.483) * 0.58 + 0.004 * Math.sin(t * 3 + i * 0.4)
     })
   }
+}
+
+export function subdivide(mesh: T.Mesh, across: number, rows: number) {
+  const old = mesh.geometry as T.BoxGeometry
+  const { width, height, depth } = old.parameters
+  const g = new T.BoxGeometry(width, height, depth, across, rows, 1)
+  const uv = g.attributes.uv,
+    src = old.attributes.uv
+  for (const [i, group] of g.groups.entries()) {
+    const ids = new Set<number>()
+    for (let j = group.start; j < group.start + group.count; j++) ids.add(g.index!.getX(j))
+    for (const j of ids) {
+      const x = uv.getX(j),
+        y = 1 - uv.getY(j),
+        b = i * 4
+      const sample = (k: number) =>
+        src.array[b * 2 + k] * (1 - x - y) +
+        src.array[(b + 1) * 2 + k] * x +
+        src.array[(b + 2) * 2 + k] * y
+      uv.setXY(j, sample(0), sample(1))
+    }
+  }
+  mesh.geometry = g
+  old.dispose()
+  return g
 }

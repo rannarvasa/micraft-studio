@@ -1,12 +1,51 @@
 import * as T from 'three'
+import { subdivide } from './performance'
 import { ramp } from '../engine/animation/wield'
 
 // These moving pieces are authored in the native model. Preserve their bind pose.
-export function acting(head: T.Group) {
+export function acting(head: T.Group, body: T.Group, chest: T.Group) {
   const nodes = new Map(head.children.map((child) => [child.name, child]))
   const node = (n: string) => nodes.get(n)!
   // Overlap the split bands slightly to seal subpixel gaps at grazing angles.
   for (const piece of head.children) if (piece.name.startsWith('skin_')) piece.scale.y = 1.009
+  const layers = [...head.children, ...body.children]
+    .filter((m): m is T.Mesh => m instanceof T.Mesh && /^(fringe|nape|shirt|skirt|temple)/.test(m.name))
+    .map((mesh) => {
+      const cloth = mesh.parent === body
+      const hem = mesh.name.startsWith('skirt')
+      const side = mesh.name.startsWith('temple')
+      const axis = side ? 'x' : 'z'
+      const sign = Math.sign(mesh.position[axis])
+      const geo = subdivide(mesh, cloth ? 8 : 1, 6)
+      const pos = geo.attributes.position,
+        rest = pos.clone()
+      const height = geo.parameters.height
+      geo.boundingSphere = new T.Sphere(new T.Vector3(), 0.6)
+      // The top row stays sewn to the cube. Recompute from bind coordinates
+      // so playback, reverse scrubs and export use exactly the same folds.
+      return (t: number, attack: number) => {
+        if (!mesh.visible) return
+        const motion = cloth ? chest.rotation.y : head.rotation.y
+        const force = 0.32 + Math.abs(motion) * 0.75 + attack * 0.68
+        for (let i = 0; i < pos.count; i++) {
+          const v = 0.5 - rest.getY(i) / height
+          const x = side ? rest.getZ(i) : rest.getX(i) + mesh.position.x
+          const wave = Math.sin(4.3 * t + x * 11 - v * 1.8 + sign)
+          const fold = cloth && !hem ? Math.sin(Math.PI * v) : v * v
+          const lift =
+            fold * (0.001 + force * (0.65 + 0.35 * wave) * (hem ? 0.049 : cloth ? 0.016 : 0.038))
+          pos.setXYZ(
+            i,
+            rest.getX(i) +
+              (side ? sign * lift : fold * (motion * 0.025 + wave * (cloth ? 0.002 : 0.006))),
+            rest.getY(i) + lift * 0.14,
+            rest.getZ(i) + (side ? 0 : sign * lift)
+          )
+        }
+        pos.needsUpdate = true
+        geo.computeVertexNormals()
+      }
+    })
   return (t: number, e: string, form: number | undefined, speaking: boolean) => {
     const blink = 1 - ramp(Math.abs(((t + 0.91) % 3.81) - 1.7), 0.008, 0.105)
     const glare = e === 'angry',
@@ -49,12 +88,6 @@ export function acting(head: T.Group) {
       node('lowerTeeth').position.y = 0.086 - 0.012 * open
       node('tongue').position.y = 0.09 - 0.01 * open + 0.003 * Math.sin(15 * t)
     }
-    for (let j = 0; j < 8; j++) {
-      const lock = node('fringe' + j)
-      lock.rotation.z =
-        ((j % 3) - 1) * 0.105 +
-        0.038 * Math.sin(4 * t + j * 0.51) +
-        0.16 * attack * Math.sin(12 * t - j * 0.31)
-    }
+    for (const layer of layers) layer(t, attack)
   }
 }

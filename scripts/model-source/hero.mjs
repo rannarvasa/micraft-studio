@@ -109,19 +109,31 @@ export function hero(armor = false) {
       b('skin', 0, 9.1 + s * 3.5, 25.4, 14.2, 6.2, 1, 0, 'jaw' + s)
       b('lip', s * 3.25, 9.1, 26, 6.8, 1.6, 0.7, 0, 'lip' + s)
       b('shade', s * 25.5, 19, -1, 3, 8, 7)
-      b('hair', s * 25, 37, -3, 4, 27, 45)
-      for (let j = 0; j < 5; j++)
-        b(j % 2 ? 'lock' : 'hair', s * 26.3, 34 + (j % 3) * 3, -20 + j * 9, 3, 19 + (j % 3) * 3, 10)
     }
-    b('hair', 0, 48, 0, 54, 9, 53)
-    b('hair', 0, 31, -25, 53, 36, 4)
+    // Eight columns across the head and tunic, with a thin outer skin.
+    const pixel = 51 / 8
+    const hair = ['281919', '362220', '402822', '301e1c', '4b3027']
+    const cloth = ['104e61', '115469', '12596b', '104b60', '145d6e']
+    for (let x = 0; x < 8; x++)
+      for (let y = 0; y < 8; y++) {
+        paint(x, 64 + y, 1, 1, hair[(x * 3 + y + Math.floor(y / 2) * x) % 5])
+        paint(x, 72 + y, 1, 1, cloth[(x * 3 + Math.floor(y / 2) + x * y) % 5])
+      }
+    function panel(name, x, y, z, w, h, d, u, v, cols, rows) {
+      b(v === 64 ? 'hair' : 'teal', x, y, z, w, h, d, 0, name)
+      for (const face of Object.values(cubes.at(-1).faces))
+        face.uv = [u + 0.01, v + 0.01, u + cols - 0.01, v + rows - 0.01]
+    }
+    panel('crown', 0, 50.6, 0, 53, 1.4, 53, 0, 64, 8, 8)
+    for (const side of sides) {
+      panel('temple' + side, side * 26.1, 38, 0, 1.1, 25.5, 51, 0, 64, 8, 4)
+    }
     for (let j = 0; j < 8; j++) {
-      const x = -23 + j * 6.5,
-        h = [19, 13, 10, 20, 15, 11, 9, 14][j]
-      b(j % 3 ? 'lock' : 'hair', x, 50 - h / 2, 26, 7, h, 5, ((j % 3) - 1) * 6, 'fringe' + j)
-      b(j % 2 ? 'hair' : 'lock', x, 51 + (j % 3), -2, 7, 5 + (j % 4), 50 - (j % 3) * 4)
-      b('lock', x, 25 + (j % 3) * 4, -27, 7, 17 + (j % 3) * 4, 3)
-      b('warm', x, 48 + (j % 3), 28.6, 4, 2, 0.6)
+      const x = (j - 3.5) * pixel
+      const rows = [4, 3, 2, 3, 2, 2, 3, 4][j]
+      panel('fringe' + j, x, 51 - (rows * pixel) / 2, 26.65, pixel, rows * pixel, 1.2, j, 64, 1, rows)
+      const back = j === 0 || j === 7 ? 5 : 6
+      panel('nape' + j, x, 51 - (back * pixel) / 2, -25.8, pixel, back * pixel, 1.2, j, 64, 1, back)
     }
     group('body', 0, 78)
     b('teal', 0, 36, 0, 51, 71, 25)
@@ -133,6 +145,10 @@ export function hero(armor = false) {
         b('skin', s * (1.6 + 3 * j), 66 + j * 1.7, 13, 3.25, 11 - j * 2, 1.5)
         b('hem', s * (3 + 3 * j), 59 + j * 2.8, 14, 4, 3, 1.5)
       }
+    }
+    for (const side of sides) {
+      panel('shirt' + side, 0, 34, side * 13.6, 51, 44, 0.8, 0, 72, 8, 7)
+      panel('skirt' + side, 0, 0, side * 14.1, 51, 10, 0.8, 0, 72, 8, 2)
     }
     b('seam', 0, 3, 0, 52, 6, 26)
     b('lining', 0, 8, 0, 53, 7, 27)

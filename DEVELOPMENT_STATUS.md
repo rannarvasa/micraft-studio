@@ -98,3 +98,6 @@ Verified with npm test (36 passed), npm run build, npm run test:e2e -- --grep 'L
 
 ## Tim forearms
 Rebuilt tim_hero through Blockbench MCP with continuous cuboid forearms and invisible grip sockets. Verified 36 unit tests, production build, served stand.html and three viewport samples at guard and mid-slash. Browser suite not rerun.
+
+## Thin outer layers
+Rebuilt tim_hero with Blockbench MCP. Eight pixel columns across the fringe and tunic, with pinned edges and procedural deformation in Studio. Use Aegis Rising for an unarmored opening. Verified 37 unit tests, build, preview HTML, pose samples and repeatable geometry on reverse seek. Full browser suite omitted.

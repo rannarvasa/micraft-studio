@@ -247,7 +247,7 @@ export function pixelTim(l: Look) {
     arms.push({ arm, elbow, hand, grip })
     legs.push({ leg, knee, foot })
   }
-  const act = hero ? acting(head) : undefined
+  const act = hero ? acting(head, body, chest) : undefined
   root.userData.perform = (t: number, e: string, form?: number, talk = false) => {
     act?.(t, e, form, talk)
     updates.forEach((fn) => fn())
