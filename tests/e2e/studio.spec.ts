@@ -364,3 +364,21 @@ test('sword and shield independently toggle without removing armor', async ({ pa
   await expect(btn(p, 'Unequip shield')).toBeVisible()
   await expect(btn(p, 'Remove armor')).toBeVisible()
 })
+test('unequip every wardrobe item without a replacement', async ({ page: p }) => {
+  const { names } = await import('../../src/wardrobe/catalog')
+  await start(p)
+  await click(p, 'Wardrobe')
+  for (const n of names.filter((n) => !n.startsWith('custom'))) {
+    const tile = p.locator('.ward').getByRole('button', { name: n, exact: true })
+    await tile.click()
+    await expect(tile).toHaveAttribute('aria-pressed', 'true')
+    await click(p, 'Remove ' + n)
+    await expect(tile).toHaveAttribute('aria-pressed', 'false')
+    await expect(btn(p, 'Remove ' + n)).toHaveCount(0)
+  }
+  await click(p, 'knight')
+  await p.getByLabel('Unequip', { exact: true }).selectOption('all')
+  await click(p, 'Unequip sword')
+  await expect(btn(p, 'Equip sword')).toBeVisible()
+  await expect(btn(p, 'Unequip shield')).toBeVisible()
+})

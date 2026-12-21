@@ -41,3 +41,7 @@ The 98-cube armor was authored through BlockBenchMCP. The file contains joint pi
 ## Hand equipment
 
 Use the Equip or Unequip buttons at the top of Wardrobe to toggle sword and shield independently at the playhead. Instruct also accepts “Tim equip sword and shield” and “Tim unequip sword and shield”. A sword shares the weapon slot with bows. Wardrobe controls do not remove separately placed props.
+
+## Removing a wearable
+
+Use **Unequip** beside any item in Wearing, or click its highlighted tile again. No replacement is necessary. The default **At playhead** option leaves earlier scenes and later outfit changes intact. To prevent a wardrobe cue from bringing the item back, choose **Whole movie** first. This clears that item from all enabled costume cues on the selected character, preserving different items in the same slot. Remove all with Whole movie clears all enabled outfit changes for this character. Ctrl+Z undoes the edit. A shirt painted on a skin or a sword attached by a pickup clip is separate from the wardrobe.

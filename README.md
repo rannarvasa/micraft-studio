@@ -22,7 +22,7 @@ Open **Blockbench** on the top bar for all 14 editable models, a skin template, 
 
 1. Install **Node.js 24 LTS** from [nodejs.org](https://nodejs.org) if it isn't installed. Use current Edge or Chrome with graphics acceleration enabled.
 2. Extract the entire ZIP to a normal writable folder. Keep the included **dist** directory alongside **scripts**.
-3. Double-click **START_BLOCKSTORY.bat**. Keep the console open. The browser opens at http://127.0.0.1:3000/studio-2.4.html. If Windows opens another browser, paste that address into Edge or Chrome.
+3. Double-click **START_BLOCKSTORY.bat**. Keep the console open. The browser opens at http://127.0.0.1:3000/studio-2.4.2.html. If Windows opens another browser, paste that address into Edge or Chrome.
 4. Click **Go to start** on the timeline and then **Play** or press Space. Click **Camera view** to switch between the editor camera and the shot.
 5. Use **File → Download ZIP** for a portable backup. To stop the local server, press Ctrl+C in its window.
 
@@ -30,7 +30,7 @@ With Node installed, the included production build needs no internet or npm inst
 
 ## Commands
 
-Run these in the folder containing package.json. To use the prebuilt release on Windows, macOS or Linux, run **npm start** and open http://127.0.0.1:3000/studio-2.4.html.
+Run these in the folder containing package.json. To use the prebuilt release on Windows, macOS or Linux, run **npm start** and open http://127.0.0.1:3000/studio-2.4.2.html.
 
 For source development use Node 24 and npm.
 
@@ -69,4 +69,4 @@ The [rooftop dance](examples/night-groove/) includes the complete choreography a
 
 ## Browser upgrade 2.4
 
-Bookmark the launcher address ending in /studio-2.4.html. It shares the 2.3 autosave and opens the rooftop demo on first use. The original address ending in / still restores the previous session. Named saves are shared on the same browser profile, host and port. Avoid clearing site data as this can erase your projects.
+Bookmark the launcher address ending in /studio-2.4.2.html. It shares the 2.3 autosave and opens the rooftop demo on first use. The original address ending in / still restores the previous session. Named saves are shared on the same browser profile, host and port. Avoid clearing site data as this can erase your projects.

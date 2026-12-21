@@ -66,3 +66,7 @@ Production build, 27 unit tests and three focused Chromium checks passed, includ
 ## 2.4.1 Hand equipment
 
 Added independent sword and shield toggles and combined equip and unequip commands. Production build, 27 unit tests and the targeted browser check passed.
+
+## 2.4.2 Wardrobe removal
+
+Added explicit Unequip actions and an optional Whole movie scope. Production build, 27 unit tests and three focused Chromium tests passed including all 18 built-in item toggles. Verified identical shield-only frames before equipping and after removing a sword and shirt.

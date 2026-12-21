@@ -53,6 +53,7 @@ const icons = {
   wings: Feather,
 }
 export function Wardrobe() {
+  const [whole, setWhole] = useState(false)
   const { p, id, t } = useS(),
     cast = p.entities.filter((e) => e.kind === 'character'),
     actor = cast.find((e) => e.id === id) || cast[0]
@@ -102,6 +103,26 @@ export function Wardrobe() {
   }
   if (!actor) return <p>Spawn a character to dress them.</p>
   const current = outfitAt(p.clips, actor.id, t)
+  function remove(slot?: string) {
+    const item = slot ? current[slot]?.item : undefined
+    if (!whole) return apply(slot ? { [slot]: null } : clear(), item ? 'Unequip ' + item : 'Remove all')
+    if (p.locked.includes(actor.id) || p.muted.includes(actor.id))
+      return inform('Unlock and unmute the character first')
+    edit(
+      (q) => {
+        for (const cue of q.clips) {
+          if (cue.track !== actor.id || !cue.wardrobe || cue.disabled) continue
+          for (const [key, v] of Object.entries(cue.wardrobe)) {
+            if (v && (!slot || (key === slot && v.item === item))) {
+              cue.wardrobe[key] = null
+              cue.text = 'Wardrobe'
+            }
+          }
+        }
+      },
+      { playing: false, id: actor.id, cid: '' }
+    )
+  }
   function apply(wardrobe: Change, text: string) {
     if (p.locked.includes(actor.id) || p.muted.includes(actor.id))
       return inform('Unlock and unmute the character first')
@@ -169,6 +190,22 @@ export function Wardrobe() {
           ))}
         </select>
       </div>
+      <div>
+        <label htmlFor="removeScope">Unequip</label>
+        <select
+          id="removeScope"
+          value={whole ? 'all' : 'now'}
+          onChange={(e) => setWhole(e.target.value === 'all')}
+        >
+          <option value="now">At playhead</option>
+          <option value="all">Whole movie</option>
+        </select>
+      </div>
+      <small>
+        {whole
+          ? 'Removes the selected item from all active cues for this character. Undo with Ctrl+Z.'
+          : 'Later costume cues can equip items again.'}
+      </small>
       <div className="looks">
         {(['sword', 'shield'] as const).map((n) => {
           const key = items[n][0],
@@ -176,17 +213,46 @@ export function Wardrobe() {
           const action = (on ? 'Unequip ' : 'Equip ') + n
           const Icon = n === 'sword' ? Sword : Shield
           return (
-            <button
-              key={n}
-              aria-pressed={on}
-              onClick={() => apply(on ? { [key]: null } : wear(n), action)}
-            >
+            <button key={n} aria-pressed={on} onClick={() => (on ? remove(key) : apply(wear(n), action))}>
               <Icon size={16} />
               {action}
             </button>
           )
         })}
       </div>
+      <section
+        onDragOver={(e) => e.preventDefault()}
+        onDrop={(e) => {
+          e.preventDefault()
+          const n = e.dataTransfer.getData('text/wardrobe') as Item
+          if (names.includes(n)) apply(wear(n), n)
+        }}
+      >
+        <div>
+          Wearing <button onClick={() => remove()}>Remove all</button>
+        </div>
+        {!Object.values(current).some(Boolean) && <small>Click a piece below or drag it here.</small>}
+        {Object.entries(current).map(
+          ([k, v]) =>
+            v && (
+              <div key={k}>
+                {v.label || v.item}
+                {!v.model && (
+                  <input
+                    type="color"
+                    aria-label={'Color ' + v.item}
+                    value={v.color}
+                    onChange={(e) => apply({ [k]: { ...v, color: e.target.value } }, v.item)}
+                  />
+                )}
+                <button aria-label={'Remove ' + v.item} onClick={() => remove(k)}>
+                  Unequip
+                </button>
+              </div>
+            )
+        )}
+      </section>
+      <small>Removing a shirt reveals the original skin.</small>
       <section>
         <div>
           <strong>Blockbench MCP</strong>
@@ -220,41 +286,6 @@ export function Wardrobe() {
           </button>
         ))}
       </div>
-      <section
-        onDragOver={(e) => e.preventDefault()}
-        onDrop={(e) => {
-          e.preventDefault()
-          const n = e.dataTransfer.getData('text/wardrobe') as Item
-          if (names.includes(n)) apply(wear(n), n)
-        }}
-      >
-        <div>
-          Wearing <button onClick={() => apply(clear(), 'Remove all')}>Remove all</button>
-        </div>
-        {!Object.values(current).some(Boolean) && <small>Click a piece below or drag it here.</small>}
-        {Object.entries(current).map(
-          ([k, v]) =>
-            v && (
-              <div key={k}>
-                {v.label || v.item}
-                {!v.model && (
-                  <input
-                    type="color"
-                    aria-label={'Color ' + v.item}
-                    value={v.color}
-                    onChange={(e) => apply({ [k]: { ...v, color: e.target.value } }, v.item)}
-                  />
-                )}
-                <button
-                  aria-label={'Remove ' + v.item}
-                  onClick={() => apply({ [k]: null }, 'Remove ' + v.item)}
-                >
-                  <X size={13} />
-                </button>
-              </div>
-            )
-        )}
-      </section>
       {current.outer?.item === 'armor' && !current.outer.model && (
         <section>
           <div>
@@ -299,7 +330,7 @@ export function Wardrobe() {
                 aria-pressed={current[items[n][0]]?.item === n}
                 onDragStart={(e) => e.dataTransfer.setData('text/wardrobe', n)}
                 onClick={() =>
-                  apply(current[items[n][0]]?.item === n ? { [items[n][0]]: null } : wear(n), n)
+                  current[items[n][0]]?.item === n ? remove(items[n][0]) : apply(wear(n), n)
                 }
               >
                 <Icon size={17} color="#d9e7f6" fill={items[n][1]} />
