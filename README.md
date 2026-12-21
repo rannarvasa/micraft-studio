@@ -72,3 +72,9 @@ The [rooftop dance](examples/night-groove/) includes the complete choreography a
 ## Browser upgrade 2.5
 
 Bookmark the launcher address ending in /studio-2.5.html. It opens the sword showcase on first use and keeps its own autosave. The 2.3 and 2.4 saves remain available at /studio-2.4.2.html. The root address shares the 2.5 session. Open /index.html to restore the previous root session. Named saves are shared on the same browser profile, host and port. Avoid clearing site data as this can erase your projects.
+
+## Project downloads
+
+[Offline Studio, sword pack, finishing project and movie exports](https://github.com/rannarvasa/micraft-studio/releases/tag/v2.5.0-vortex)
+
+Open [Tim and the Five Blades](examples/meridian/Tim-Meridian.json) with File → Open project → Open JSON or ZIP. Its [BlockScript](examples/meridian/Tim-Meridian.blockscript) is also included.

@@ -1,0 +1,32 @@
+SCENE "Tim and the Five Blades"
+WORLD snowfield SEED 25
+TIME night
+LIGHT 3.4
+SPAWN Tim AT 0 0 0
+SET Tim rig Pixel
+AT 0s
+  Tim equip armor
+  Tim equip boots
+  Tim equip shield
+  Tim equip chi sword
+  CAMERA orbit Tim DISTANCE 3.85 ANGLE 28 HEIGHT 1.4 DURATION 2.5s EASE sine
+  Tim emotion curious DURATION 1.4s
+  EFFECT snow AT Tim DENSITY 140 SIZE 0.55 DURATION 10s
+AT 0.65s
+  Tim chi_split DURATION 1.4s
+AT 2.5s
+  CAMERA orbit Tim DISTANCE 4.6 ANGLE -48 HEIGHT 1.25 DURATION 3.3s
+  Tim chi_orbit DURATION 2.45s EASE linear
+  Tim emotion angry DURATION 4.8s
+AT 4.95s
+  Tim chi_recall DURATION 0.85s
+AT 5.8s
+  CAMERA orbit Tim DISTANCE 4.95 ANGLE 34 HEIGHT 1.4 DURATION 2s
+  Tim sword_swing DURATION 1.65s
+  Tim chi_arc COLOR #72e7ff DURATION 1.65s
+AT 7.8s
+  CAMERA orbit Tim DISTANCE 4.55 ANGLE -28 HEIGHT 0.95 DURATION 2.2s
+  Tim chi_burst DURATION 1.6s
+AT 9.3s
+  Tim emotion happy DURATION 0.7s
+END 10s

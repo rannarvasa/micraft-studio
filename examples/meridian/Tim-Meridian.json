@@ -1,0 +1,343 @@
+{
+  "version": 1,
+  "id": "97bfc6f0-c353-4d72-808a-d594fbf68f83",
+  "name": "Tim and the Five Blades",
+  "description": "",
+  "duration": 10,
+  "fps": 30,
+  "world": {
+    "preset": "snowfield",
+    "seed": 25,
+    "size": 38,
+    "terrain": 1,
+    "trees": 1,
+    "grass": 1,
+    "rocks": 1,
+    "water": -0.3,
+    "buildings": 1,
+    "time": "night",
+    "weather": "clear",
+    "light": 3.4,
+    "wind": 1
+  },
+  "entities": [
+    {
+      "id": "35ac2066-2678-4467-a00e-0ad325c7369f",
+      "name": "Tim",
+      "kind": "character",
+      "asset": "tim",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "visible": true,
+      "look": {
+        "rig": "Pixel",
+        "skin": "#eba469",
+        "hair": "#593023",
+        "eyes": "#203349",
+        "shirt": "#11b3ae",
+        "pants": "#304563",
+        "boots": "#78412c",
+        "style": "Tousled",
+        "accessory": "Backpack",
+        "width": 1,
+        "height": 1,
+        "expression": "neutral"
+      },
+      "group": "",
+      "ground": true,
+      "solid": false,
+      "fov": 42,
+      "volume": 1
+    }
+  ],
+  "clips": [
+    {
+      "wardrobe": {
+        "outer": {
+          "item": "armor",
+          "color": "#6a829e"
+        }
+      },
+      "id": "23354d63-66df-4cf6-99f2-a52cce870780",
+      "track": "35ac2066-2678-4467-a00e-0ad325c7369f",
+      "action": "wardrobe",
+      "start": 0,
+      "duration": 0.15,
+      "text": "armor",
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "wardrobe": {
+        "feet": {
+          "item": "boots",
+          "color": "#633824"
+        }
+      },
+      "id": "92a31198-bc13-4a0d-bd16-df930585be44",
+      "track": "35ac2066-2678-4467-a00e-0ad325c7369f",
+      "action": "wardrobe",
+      "start": 0,
+      "duration": 0.15,
+      "text": "boots",
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "wardrobe": {
+        "guard": {
+          "item": "shield",
+          "color": "#995228"
+        }
+      },
+      "id": "52bfa072-8fd8-4ae2-9d39-aa91431a62bb",
+      "track": "35ac2066-2678-4467-a00e-0ad325c7369f",
+      "action": "wardrobe",
+      "start": 0,
+      "duration": 0.15,
+      "text": "shield",
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "wardrobe": {
+        "weapon": {
+          "item": "chi_sword",
+          "color": "#44fff5"
+        }
+      },
+      "id": "5ced78e5-701b-47a7-86b2-816d84e7cea3",
+      "track": "35ac2066-2678-4467-a00e-0ad325c7369f",
+      "action": "wardrobe",
+      "start": 0,
+      "duration": 0.15,
+      "text": "chi sword",
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "32e90308-63bd-4034-bb34-6c0d997069d3",
+      "track": "camera",
+      "action": "orbit",
+      "start": 0,
+      "duration": 2.5,
+      "target": "35ac2066-2678-4467-a00e-0ad325c7369f",
+      "ease": "sine",
+      "params": {
+        "height": 1.4,
+        "distance": 3.85,
+        "angle": 28
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "171e4e28-5041-4821-9ae4-e6b4ff2c64b1",
+      "track": "35ac2066-2678-4467-a00e-0ad325c7369f",
+      "action": "curious",
+      "start": 0,
+      "duration": 1.4,
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "719d9f72-088e-4bdd-9b7a-e296a2af7771",
+      "track": "effects",
+      "action": "snow",
+      "start": 0,
+      "duration": 10,
+      "target": "35ac2066-2678-4467-a00e-0ad325c7369f",
+      "ease": "linear",
+      "params": {
+        "size": 0.55,
+        "density": 140
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "d35a0cc2-7b12-4407-8dd9-89cebf39f121",
+      "track": "35ac2066-2678-4467-a00e-0ad325c7369f",
+      "action": "chi_split",
+      "start": 0.65,
+      "duration": 1.4,
+      "ease": "sine",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "bcaad2e0-9db1-43ba-bb5b-861fc3cbbade",
+      "track": "camera",
+      "action": "orbit",
+      "start": 2.5,
+      "duration": 3.3,
+      "target": "35ac2066-2678-4467-a00e-0ad325c7369f",
+      "ease": "linear",
+      "params": {
+        "height": 1.25,
+        "distance": 4.6,
+        "angle": -48
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "aae9f170-a5d5-40a5-bd6b-11d4d8230a99",
+      "track": "35ac2066-2678-4467-a00e-0ad325c7369f",
+      "action": "chi_orbit",
+      "start": 2.5,
+      "duration": 2.45,
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "3d61ed10-3275-40fa-b412-243770465b8b",
+      "track": "35ac2066-2678-4467-a00e-0ad325c7369f",
+      "action": "angry",
+      "start": 2.5,
+      "duration": 4.8,
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "1e0a6985-0855-4c8e-8104-4f33fe7e3c45",
+      "track": "35ac2066-2678-4467-a00e-0ad325c7369f",
+      "action": "chi_recall",
+      "start": 4.95,
+      "duration": 0.85,
+      "ease": "sine",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "7669d980-9a19-4c98-ab43-ec1bf27f2ff8",
+      "track": "camera",
+      "action": "orbit",
+      "start": 5.8,
+      "duration": 2,
+      "target": "35ac2066-2678-4467-a00e-0ad325c7369f",
+      "ease": "linear",
+      "params": {
+        "height": 1.4,
+        "distance": 4.95,
+        "angle": 34
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "045e878a-cf47-447a-b5c5-8e5c1f9bba8d",
+      "track": "35ac2066-2678-4467-a00e-0ad325c7369f",
+      "action": "sword_swing",
+      "start": 5.8,
+      "duration": 1.65,
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "7e721cc5-1bc7-4273-b199-918c996eab4d",
+      "track": "35ac2066-2678-4467-a00e-0ad325c7369f",
+      "action": "chi_arc",
+      "start": 5.8,
+      "duration": 1.65,
+      "ease": "sine",
+      "color": "#72e7ff",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "70b7183f-ee7c-48d3-b9d0-08fb04077062",
+      "track": "camera",
+      "action": "orbit",
+      "start": 7.8,
+      "duration": 2.2,
+      "target": "35ac2066-2678-4467-a00e-0ad325c7369f",
+      "ease": "linear",
+      "params": {
+        "height": 0.95,
+        "distance": 4.55,
+        "angle": -28
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "34781947-efe1-48e5-8810-cab66b40c5bb",
+      "track": "35ac2066-2678-4467-a00e-0ad325c7369f",
+      "action": "chi_burst",
+      "start": 7.8,
+      "duration": 1.6,
+      "ease": "sine",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "ea9ccd00-e62f-4816-b16e-a5238992daaf",
+      "track": "35ac2066-2678-4467-a00e-0ad325c7369f",
+      "action": "happy",
+      "start": 9.3,
+      "duration": 0.7,
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    }
+  ],
+  "muted": [],
+  "locked": [],
+  "extensions": [],
+  "script": "SCENE \"Tim and the Five Blades\"\nWORLD snowfield SEED 25\nTIME night\nLIGHT 3.4\nSPAWN Tim AT 0 0 0\nSET Tim rig Pixel\nAT 0s\n  Tim equip armor\n  Tim equip boots\n  Tim equip shield\n  Tim equip chi sword\n  CAMERA orbit Tim DISTANCE 3.85 ANGLE 28 HEIGHT 1.4 DURATION 2.5s EASE sine\n  Tim emotion curious DURATION 1.4s\n  EFFECT snow AT Tim DENSITY 140 SIZE 0.55 DURATION 10s\nAT 0.65s\n  Tim chi_split DURATION 1.4s\nAT 2.5s\n  CAMERA orbit Tim DISTANCE 4.6 ANGLE -48 HEIGHT 1.25 DURATION 3.3s\n  Tim chi_orbit DURATION 2.45s EASE linear\n  Tim emotion angry DURATION 4.8s\nAT 4.95s\n  Tim chi_recall DURATION 0.85s\nAT 5.8s\n  CAMERA orbit Tim DISTANCE 4.95 ANGLE 34 HEIGHT 1.4 DURATION 2s\n  Tim sword_swing DURATION 1.65s\n  Tim chi_arc COLOR #72e7ff DURATION 1.65s\nAT 7.8s\n  CAMERA orbit Tim DISTANCE 4.55 ANGLE -28 HEIGHT 0.95 DURATION 2.2s\n  Tim chi_burst DURATION 1.6s\nAT 9.3s\n  Tim emotion happy DURATION 0.7s\nEND 10s\n",
+  "memory": {
+    "history": [],
+    "inventory": {},
+    "locations": {},
+    "relationships": [],
+    "events": [],
+    "worldChanges": [],
+    "states": {}
+  },
+  "settings": {
+    "bloom": true,
+    "vignette": true,
+    "saturation": 1,
+    "quality": "Standard",
+    "subtitles": true,
+    "bubbles": false,
+    "lipSync": true,
+    "dof": false,
+    "ao": true
+  }
+}
