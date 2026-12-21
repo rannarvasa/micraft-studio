@@ -453,23 +453,3 @@ test('Last Light project opens offline with Hero Tim and a removable suit', asyn
   await expect(btn(p, 'Unequip Chi sword')).toBeVisible()
   expect(errors).toEqual([])
 })
-test('Off Duty project opens offline with Hero Tim and a removable suit', async ({
-  page: p,
-  context,
-}) => {
-  const errors: string[] = []
-  p.on('pageerror', (e) => errors.push(e.message))
-  await p.goto('/casual.html')
-  await p.evaluate(() => navigator.serviceWorker.ready.then(() => true))
-  await context.setOffline(true)
-  await p.reload()
-  await expect(p.locator('.project')).toContainText('Off Duty')
-  await expect(p.getByLabel('Character rig')).toHaveValue('Hero')
-  await click(p, 'Slash')
-  await click(p, 'Wardrobe')
-  await expect(btn(p, 'Remove armor')).toBeVisible()
-  await click(p, 'Remove armor')
-  await expect(btn(p, 'Remove armor')).toHaveCount(0)
-  await expect(btn(p, 'Unequip Chi sword')).toBeVisible()
-  expect(errors).toEqual([])
-})

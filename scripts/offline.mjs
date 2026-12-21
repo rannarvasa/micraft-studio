@@ -1,5 +1,4 @@
 import { copyFileSync, readdirSync, writeFileSync } from 'node:fs'
-copyFileSync('dist/index.html', 'dist/casual.html')
 copyFileSync('dist/index.html', 'dist/stand.html')
 copyFileSync('dist/index.html', 'dist/aegis.html')
 copyFileSync('dist/index.html', 'dist/vortex.html')

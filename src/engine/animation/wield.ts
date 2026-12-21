@@ -142,31 +142,3 @@ export function battleStance(r: Rig, t: number) {
     hand.rotation.set(-0.1, 0, -s * 0.14)
   })
 }
-
-// A small standing weight transfer. The ankle targets stay fixed in actor space.
-export function relaxed(r: Rig, t: number, speaking: boolean, casual: boolean) {
-  const sway = Math.sin(1.55 * t + 0.6),
-    breath = Math.sin(2.65 * t)
-  const { pelvis, chest, head } = r
-  pelvis.position.set(0.033 * sway, 0.743 + 0.003 * breath, 0)
-  chest.rotation.set(-0.017 + 0.012 * breath, 0.065 + 0.046 * sway, -0.052 - 0.026 * sway)
-  head.rotation.z += 0.083 + 0.023 * Math.sin(t * 1.55)
-  head.rotation.y -= 0.063 + 0.038 * Math.sin(t * 1.55 - 0.3)
-  if (speaking) head.rotation.x += 0.045 * Math.sin(6 * t)
-  r.legs.forEach(({ leg, knee, foot }, i) => {
-    const side = i ? 1 : -1
-    const delta = new V(side * 0.267, 0.131, side * 0.047).sub(pelvis.position).sub(leg.position)
-    solve(leg, knee, delta, new V(side * 0.22, 0, 1), -knee.position.y, -foot.position.y)
-    foot.quaternion.copy(leg.quaternion).multiply(knee.quaternion).invert()
-    foot.rotateY(side * 0.11)
-    const { arm, elbow } = r.arms[i]
-    const lift = i ? (casual ? 0.49 : 0.07) + (speaking ? 0.22 + 0.1 * Math.sin(t * 5) : 0) : 0
-    arm.position.y += 0.009 * breath + side * 0.013
-    arm.rotation.set(
-      -0.05 - 0.5 * lift + 0.045 * Math.sin(2 * t + side),
-      -side * 0.09,
-      side * (0.23 + lift + 0.035 * sway)
-    )
-    elbow.rotation.x = -0.065 - lift * 0.32
-  })
-}

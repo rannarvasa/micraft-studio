@@ -13,7 +13,7 @@ export const chiCues: Record<string, [string, number]> = {
 }
 export const groups = {
   Movement: words(
-    'idle casual walk run sprint jump double_jump fall land turn_left turn_right walk_backward crouch crawl climb swim'
+    'idle walk run sprint jump double_jump fall land turn_left turn_right walk_backward crouch crawl climb swim'
   ),
   Interaction: words('sit stand drink wave point pickup drop push pull carry open close look_at reach'),
   Chi: Object.keys(chiCues),
@@ -70,7 +70,6 @@ export const commands = [
   'Tim wear red hoodie',
   'Tim wear knight outfit',
   'Tim equip chi sword',
-  'Tim casual DURATION 3s',
   'Tim battle_stance DURATION 4s',
   'Tim weapon_form DURATION 8s',
   ...groups.Chi.map((a) => 'Tim ' + a),

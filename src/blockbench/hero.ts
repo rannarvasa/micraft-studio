@@ -29,21 +29,21 @@ export function acting(head: T.Group) {
       0.014 * Math.tanh((head.rotation.y + (head.userData.lead ?? 0)) * 3) + 0.003 * Math.sin(3 * t)
     for (const s of [-1, 1]) {
       const tension = Math.max(attack, glare ? 0.65 + 0.15 * Math.sin(4 * t + s) : 0)
-      const x = s * 0.117 + look
+      const x = s * 0.109 + look
       node('iris' + s).position.x = x
       node('pupil' + s).position.x = x - s * 0.002
       node('catch' + s).position.x = x - s * 0.013
       node('lid' + s).position.y = 0.266 - 0.038 * blink - 0.011 * tension
-      node('lower' + s).position.y = 0.153 + 0.018 * blink + (smile ? 0.005 : 0.007 * tension)
-      const arch = raised ? (s === 1 ? 0.041 : 0.015) : glare ? -0.009 : smile ? 0.022 : 0.014
+      node('lower' + s).position.y = 0.153 + 0.018 * blink + (smile ? 0.012 : 0.007 * tension)
+      const arch = raised ? (s === 1 ? 0.041 : 0.015) : glare ? -0.009 : 0.003
       const brow = node('brow' + s),
         tip = node('tail' + s)
       brow.position.y = 0.26 + arch - 0.007 * tension + 0.004 * Math.sin(4 * t + s)
-      brow.rotation.z = s * (glare ? 0.34 : raised ? -0.16 : 0.065)
+      brow.rotation.z = s * (glare ? 0.34 : raised ? -0.16 : 0.115)
       tip.position.y = brow.position.y + 0.036 * s * brow.rotation.z
-      tip.rotation.z = -s * (raised ? 0.26 : glare ? 0.04 : 0.16)
-      node('jaw' + s).position.y = 0.091 + s * (0.031 + 0.021 * open)
-      node('lip' + s).rotation.z = s * (smile ? 0.27 + s * 0.09 : glare || e === 'sad' ? -0.14 : 0.11)
+      tip.rotation.z = -s * (raised ? 0.26 : 0.04)
+      node('jaw' + s).position.y = 0.091 + s * (0.034 + 0.021 * open)
+      node('lip' + s).rotation.z = s * (smile ? 0.27 + s * 0.09 : glare ? -0.14 : 0)
       node('lip' + s).position.y = 0.091 - 0.018 * open + (smile ? s * 0.003 : 0)
       node('lip' + s).visible = open < 0.19
       node('lowerTeeth').position.y = 0.086 - 0.012 * open
