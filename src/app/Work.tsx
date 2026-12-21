@@ -1,3 +1,4 @@
+import vortex from '../../examples/meridian/wield.json'
 import meridian from '../../examples/meridian/meridian.json'
 import guardian from '../../examples/meridian/guardian.json'
 import knight from '../../examples/knight/armor.json'
@@ -223,6 +224,7 @@ function Open() {
       </Btn>
       <h4>Examples</h4>
       {[
+        migrate(vortex),
         migrate(meridian),
         migrate(guardian),
         danceMovie(),

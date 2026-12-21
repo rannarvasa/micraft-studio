@@ -1,3 +1,5 @@
+import { technique } from '../engine/animation/wield'
+import { wind } from '../engine/effects/wind'
 import { createChi } from '../engine/effects/chi'
 import type { Clip } from '../schemas/project'
 import { active, phase } from '../timeline/evaluate'
@@ -79,6 +81,9 @@ export function dress(r: Rig, inventory: Wear[], pixel: boolean) {
         socket.add(g)
       }
     }
+    const weapon = items[n][0] === 'weapon'
+    const rest = nodes[0]?.position.clone()
+    const fx = weapon ? wind(r.root) : undefined
     return (outfit: Change, t: number, clips: Clip[], id: string) => {
       const current = outfit[items[n][0]]
       for (const g of nodes)
@@ -89,15 +94,31 @@ export function dress(r: Rig, inventory: Wear[], pixel: boolean) {
           current.trim === w.trim &&
           current.roughness === w.roughness &&
           current.metalness === w.metalness
+      const u = weapon && nodes[0]?.visible ? technique(clips, id, t) : undefined
+      fx?.(u)
+      if (weapon && nodes[0]) {
+        const socket = nodes[0]
+        socket.position.copy(rest)
+        socket.quaternion.identity()
+        if (u !== undefined) {
+          socket.rotation.x = Math.PI / 2
+          socket.position.set(0, -0.1, -0.09).sub(r.arms[0].grip.position)
+          if (n === 'custom_weapon') socket.position.z += 0.24
+        }
+      }
       if (chi && nodes[0].visible) {
-        const swing = clips.findLast((c) => c.track === id && c.action === 'sword_swing' && active(c, t))
-        const f = swing ? Math.sin(Math.PI * phase(swing, t)) : 0
-        // Keep the edge facing out, anchored to the animated hand on either rig.
-        const tilt = new T.Quaternion().setFromEuler(new T.Euler(0.24 + f * 0.94, 0, 0.45 + 0.52 * f))
-        nodes[0].quaternion
-          .copy(r.arms[0].grip.getWorldQuaternion(new T.Quaternion()).invert())
-          .multiply(r.root.getWorldQuaternion(new T.Quaternion()))
-          .multiply(tilt)
+        if (u === undefined) {
+          const swing = clips.findLast(
+            (c) => c.track === id && c.action === 'sword_swing' && active(c, t)
+          )
+          const f = swing ? Math.sin(Math.PI * phase(swing, t)) : 0
+          // Keep the edge facing out, anchored to the animated hand on either rig.
+          const tilt = new T.Quaternion().setFromEuler(new T.Euler(0.24 + f * 0.94, 0, 0.45 + 0.52 * f))
+          nodes[0].quaternion
+            .copy(r.arms[0].grip.getWorldQuaternion(new T.Quaternion()).invert())
+            .multiply(r.root.getWorldQuaternion(new T.Quaternion()))
+            .multiply(tilt)
+        }
         chi.update(clips, id, t)
       }
       if (cape) cape.rotation.x = 0.36 + 0.1 * Math.sin(t * 4) + 0.14 * Math.abs(r.torso.rotation.y)

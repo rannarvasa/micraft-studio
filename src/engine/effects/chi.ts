@@ -1,3 +1,4 @@
+import { technique, ramp } from '../animation/wield'
 import * as T from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { buildModel, builtin, parseModel, hasChiRig } from '../../blockbench/models'
@@ -71,7 +72,7 @@ function finish(g: T.Group) {
 }
 
 // A single dynamic instance buffer for the arcs, lightning and pixel embers.
-function stream(root: T.Group) {
+export function stream(root: T.Group) {
   const pool = new T.InstancedMesh(
     new T.BoxGeometry(),
     new T.MeshBasicMaterial({
@@ -160,8 +161,11 @@ export function createChi(model?: string, tint = cyan) {
       begin()
       const latest = (action: string) =>
         clips.findLast((c) => c.track === id && c.action === action && active(c, t))
-      const { open, form } = formation(clips, id, t),
-        arc = latest('chi_arc'),
+      const move = technique(clips, id, t)
+      const { open: baseOpen, form } = formation(clips, id, t)
+      const open = move === undefined ? baseOpen : ramp(move, 0.49, 0.58)
+      const vortex = move === undefined ? 0 : ramp(move, 0.69, 0.84)
+      const arc = latest('chi_arc'),
         orbit = latest('chi_orbit'),
         burst = latest('chi_burst')
       const power = (c?: Clip) => clamp(c?.params.intensity ?? 1, 0, 3)
@@ -179,6 +183,15 @@ export function createChi(model?: string, tint = cyan) {
         joint.position.lerp(polar(theta, 1.06 - len * 0.78, -0.35 + 0.18 * Math.sin(theta * 2)), spin)
         joint.rotation.copy(rotation)
         joint.rotation.z += a * open * (1 - spin) - (theta - (u > 0.5 ? tau : 0)) * spin
+        if (vortex && i > 0) {
+          const a = (move! - 0.69) * 32 + (i * Math.PI) / 2
+          joint.position.lerp(
+            new V(0.81 * Math.cos(a), 0.55 + 0.19 * Math.sin(a * 2), 0.76 * Math.sin(a)),
+            vortex
+          )
+          joint.rotation.z += vortex * (0.7 * Math.cos(a) - 0.35)
+          joint.rotation.x += vortex * Math.sin(a) * 0.68
+        }
         for (const lamp of lamps)
           lamp.material.opacity =
             (0.16 + voltage * 0.43 + charge * 0.27) * (0.9 + 0.1 * Math.sin(7 * t + i))

@@ -528,6 +528,7 @@ export function compile(
         if (a === 'stop')
           for (const c of p.clips)
             if (c.track === track && c.start < t && c.start + c.duration > t) c.duration = t - c.start
+        if (!duration && a === 'weapon_form') d = 8
         if (!duration && ['jump', 'pickup', 'stop'].includes(a)) d = a === 'stop' ? 0.15 : 1.3
       }
     }

@@ -425,7 +425,7 @@ export function addAsset(kind: string, asset: string) {
       color: ex?.color,
       params: ex?.parameters || {},
     }
-    insert(clip(track, asset, t, kind === 'camera' ? 4 : 2, more))
+    insert(clip(track, asset, t, kind === 'camera' ? 4 : asset === 'weapon_form' ? 8 : 2, more))
     if (kind === 'camera') patch({ preview: true })
     return
   }

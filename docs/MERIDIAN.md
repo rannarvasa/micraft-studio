@@ -57,3 +57,11 @@ The editable file is `chi_sword.bbmodel`. It contains 296 cuboids, an embedded 1
 The native project was created in Blockbench 5.2.4 through BlockBenchMCP 1.11.2. The generator uses create_project, add_groups, create_texture, add_cubes, apply_texture, create_animation, set_keyframes and project_file. To regenerate it, follow the desktop setup in the studio's docs/BLOCKBENCH.md and run `node scripts/model-source/create.mjs chi_sword` in the source folder.
 
 To keep the Studio controls when editing, keep six top-level groups named `grip0`, `zenith`, `wardL`, `wardR`, `sparkL` and `sparkR`. Preserve the pivots and embedded PNG. Import the file through **Blockbench** for a prop or **Wardrobe → Import wearable** to put it in a hand. Studio uses its own timeline cues for this rig. Changes to the native animation itself can be played by importing an animated glTF.
+
+## Tim • Vortex Strike
+
+Open the Vortex Strike example under File → Open project, or visit `/vortex.html`. This page has its own local autosave. Select Tim or the Weapon form clip. Use **Starting weapon** to swap the weapon at the start of the move. Later costume cues can still change it. Use the Guard, Slash, Thrust and Vortex buttons to inspect the four beats.
+
+Reuse the eight-second action from **Library → Animations → Combat → Weapon form** or enter `Tim weapon_form DURATION 8s`. Equip a weapon first and remove any shield to free the supporting hand. The move includes a two-handed guard, weight transfer, a luminous swing, thrust streaks and a rising spiral. Meridian also separates into five animated blades. Other weapons keep their own geometry. A bow follows the same melee motion.
+
+For a custom weapon, choose Hand in Wardrobe, then import a cube-based Blockbench model with embedded textures. Use a vertical model with the handle near the lower quarter. The studio fits the bounding box to the hand. Unusual proportions may need adjustment in Blockbench.

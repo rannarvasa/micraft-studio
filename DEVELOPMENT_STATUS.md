@@ -81,3 +81,7 @@ The Chi sword is available as an independent prop and a removable wardrobe weapo
 - The native animation contains the split and recall. Studio adds the light effects, particles, orbit, crescent, burst and sound. Edits to native animation curves play through the animated glTF route. The Windows launcher has been packaged on Linux. Native Windows execution remains untested.
 
 The root URL now shares the 2.5 launcher session. The former root autosave remains accessible at /index.html. Verified production build, 32 unit tests and the offline Meridian Chromium test starting at /.
+
+## Vortex Strike
+
+Added the eight-second weapon_form action to Combat, a saved example and a dedicated /vortex.html session. Verified the build and 34 unit tests. Checked nine timeline samples with both sword models in Chromium. Verified each pose shortcut and a starting weapon change across reload. No movie exported. Custom hand models use a bounding-box fit and may need grip adjustment in Blockbench. Only Meridian has five independently moving blade groups.

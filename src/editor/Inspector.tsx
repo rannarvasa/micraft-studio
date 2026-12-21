@@ -1,3 +1,4 @@
+import { FormControls } from '../wardrobe/FormControls'
 import { ChiButtons } from '../components/common'
 import { loadSkin } from '../blockbench/Panel'
 import * as I from 'lucide-react'
@@ -63,6 +64,8 @@ function Properties({ e }: { e: Entity }) {
   const set = (v: Partial<Entity>) => updateEntity(e.id, v),
     appearance = (v: Partial<Look>) => set({ look: { ...l!, ...v } })
   const a = p.clips.filter((c) => c.track === e.id && actions.includes(c.action) && active(c, t)).at(-1)
+  const forms = p.clips.filter((c) => c.track === e.id && c.action === 'weapon_form' && !c.disabled)
+  const form = forms.findLast((c) => active(c, t)) ?? forms[0]
   function save() {
     if (!l) return
     const ex = {
@@ -120,6 +123,7 @@ function Properties({ e }: { e: Entity }) {
           <I.Ellipsis size={18} />
         </Menu>
       </div>
+      {form && <FormControls move={form} />}
       {e.asset === 'chi_sword' && (
         <Fold title="Sword chi">
           <div className="ward">
@@ -431,6 +435,7 @@ export function ClipPanel({ c }: { c: Clip }) {
         <div className="spacer" />
         <Btn title="Back to object" icon={I.X} onClick={() => select(c.track)} />
       </div>
+      {c.action === 'weapon_form' && <FormControls move={c} />}
       <Fold title="Clip settings">
         <Field title="Action">
           <Choice

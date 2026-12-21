@@ -68,21 +68,24 @@ export function pick(accept: string, onFile: (file: File) => unknown, fail: (s: 
 export type Session = { p: Project; t: number; id: string }
 // The upgrade link leaves the original URL's autosave available.
 export const currentLauncher = ['/', '/studio-2.5.html'].includes(globalThis.location?.pathname ?? '')
-const sessionKey = currentLauncher
-  ? 'session:2.5'
-  : globalThis.location?.pathname.endsWith('/studio-2.4.2.html')
-    ? 'session:2.3'
-    : globalThis.location?.pathname.endsWith('/studio-2.4.html')
+export const vortexLauncher = globalThis.location?.pathname === '/vortex.html'
+const sessionKey = vortexLauncher
+  ? 'session:vortex'
+  : currentLauncher
+    ? 'session:2.5'
+    : globalThis.location?.pathname.endsWith('/studio-2.4.2.html')
       ? 'session:2.3'
-      : globalThis.location?.pathname.endsWith('/studio-2.3.1.html')
+      : globalThis.location?.pathname.endsWith('/studio-2.4.html')
         ? 'session:2.3'
-        : globalThis.location?.pathname.endsWith('/studio-2.3.html')
+        : globalThis.location?.pathname.endsWith('/studio-2.3.1.html')
           ? 'session:2.3'
-          : globalThis.location?.pathname.endsWith('/studio-2.1.html')
-            ? 'session:2.1'
-            : globalThis.location?.pathname.endsWith('/studio-2.2.html')
-              ? 'session:2.2'
-              : 'session'
+          : globalThis.location?.pathname.endsWith('/studio-2.3.html')
+            ? 'session:2.3'
+            : globalThis.location?.pathname.endsWith('/studio-2.1.html')
+              ? 'session:2.1'
+              : globalThis.location?.pathname.endsWith('/studio-2.2.html')
+                ? 'session:2.2'
+                : 'session'
 export const persist = (data: Session) => set(sessionKey, data)
 export const restore = async () => {
   const raw = await get<Session>(sessionKey)

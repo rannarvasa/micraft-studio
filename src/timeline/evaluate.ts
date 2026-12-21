@@ -68,7 +68,7 @@ export function evaluate(p: Project, t: number) {
     })
   for (const c of clips) {
     const u = phase(c, t),
-      on = active(c, t),
+      on = active(c, t) || (c.action === 'weapon_form' && t === p.duration && c.start + c.duration === t),
       a = c.action,
       k = states.get(c.track)
     if (c.track === 'world') {

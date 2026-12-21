@@ -1,0 +1,222 @@
+{
+  "version": 1,
+  "id": "911d3d55-96a5-49b2-85ad-e27442ffca6e",
+  "name": "Tim • Vortex Strike",
+  "description": "",
+  "duration": 8,
+  "fps": 30,
+  "world": {
+    "preset": "empty",
+    "seed": 25,
+    "size": 38,
+    "terrain": 1,
+    "trees": 1,
+    "grass": 1,
+    "rocks": 1,
+    "water": -0.3,
+    "buildings": 1,
+    "time": "night",
+    "weather": "clear",
+    "light": 4.1,
+    "wind": 1
+  },
+  "entities": [
+    {
+      "id": "60fa7675-0bbc-4a3c-9937-7fbbebb4045f",
+      "name": "Tim",
+      "kind": "character",
+      "asset": "tim",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "visible": true,
+      "look": {
+        "rig": "Pixel",
+        "skin": "#eba469",
+        "hair": "#593023",
+        "eyes": "#203349",
+        "shirt": "#11b3ae",
+        "pants": "#304563",
+        "boots": "#78412c",
+        "style": "Tousled",
+        "accessory": "Backpack",
+        "width": 1,
+        "height": 1,
+        "expression": "neutral"
+      },
+      "group": "",
+      "ground": true,
+      "solid": false,
+      "fov": 42,
+      "volume": 1
+    }
+  ],
+  "clips": [
+    {
+      "wardrobe": {
+        "outer": {
+          "item": "armor",
+          "color": "#6a829e"
+        }
+      },
+      "id": "90e0ecda-2213-4425-afdd-0fbdc3e3a541",
+      "track": "60fa7675-0bbc-4a3c-9937-7fbbebb4045f",
+      "action": "wardrobe",
+      "start": 0,
+      "duration": 0.15,
+      "text": "armor",
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "wardrobe": {
+        "feet": {
+          "item": "boots",
+          "color": "#633824"
+        }
+      },
+      "id": "eace4f12-f7d8-49b8-a40e-c7235a5b51f9",
+      "track": "60fa7675-0bbc-4a3c-9937-7fbbebb4045f",
+      "action": "wardrobe",
+      "start": 0,
+      "duration": 0.15,
+      "text": "boots",
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "wardrobe": {
+        "hands": {
+          "item": "gloves",
+          "color": "#354158"
+        }
+      },
+      "id": "f6c5416d-4670-4d07-aad9-c15a0ef16458",
+      "track": "60fa7675-0bbc-4a3c-9937-7fbbebb4045f",
+      "action": "wardrobe",
+      "start": 0,
+      "duration": 0.15,
+      "text": "gloves",
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "wardrobe": {
+        "weapon": {
+          "item": "chi_sword",
+          "color": "#44fff5"
+        }
+      },
+      "id": "e727945d-161a-4924-95e6-9ac209044380",
+      "track": "60fa7675-0bbc-4a3c-9937-7fbbebb4045f",
+      "action": "wardrobe",
+      "start": 0,
+      "duration": 0.15,
+      "text": "chi sword",
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "dfb2cf90-f967-4ba9-b77d-6ab1100fe46e",
+      "track": "60fa7675-0bbc-4a3c-9937-7fbbebb4045f",
+      "action": "weapon_form",
+      "start": 0,
+      "duration": 8,
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "c821481f-4039-4b5d-af6b-71797b4f3dfb",
+      "track": "60fa7675-0bbc-4a3c-9937-7fbbebb4045f",
+      "action": "angry",
+      "start": 0,
+      "duration": 8,
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "22d6e62e-691d-4310-a16e-91e7c409d563",
+      "track": "camera",
+      "action": "hero_shot",
+      "start": 0,
+      "duration": 8,
+      "target": "60fa7675-0bbc-4a3c-9937-7fbbebb4045f",
+      "ease": "sine",
+      "params": {
+        "height": 1.52,
+        "distance": 5.12,
+        "angle": 0
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "bd3b5d66-3070-4138-96ef-43f881a8ce34",
+      "track": "effects",
+      "action": "floating_particles",
+      "start": 0,
+      "duration": 8,
+      "to": [
+        0,
+        0,
+        -2
+      ],
+      "ease": "linear",
+      "color": "#82cdee",
+      "params": {
+        "size": 0.42,
+        "density": 180
+      },
+      "disabled": false,
+      "offset": 0
+    }
+  ],
+  "muted": [],
+  "locked": [],
+  "extensions": [],
+  "script": "SCENE \"Tim • Vortex Strike\"\nWORLD empty SEED 25\nTIME night\nLIGHT 4.1\nSPAWN Tim AT 0 0 0\nSET Tim rig Pixel\nAT 0s\n  Tim equip armor\n  Tim equip boots\n  Tim equip gloves\n  Tim equip chi sword\n  Tim weapon_form DURATION 8s\n  Tim emotion angry DURATION 8s\n  CAMERA hero_shot Tim DISTANCE 5.12 HEIGHT 1.52 ANGLE 0 DURATION 8s EASE sine\n  EFFECT floating_particles AT 0 0 -2 COLOR #82cdee SIZE 0.42 DENSITY 180 DURATION 8s\nEND 8s\n",
+  "memory": {
+    "history": [],
+    "inventory": {},
+    "locations": {},
+    "relationships": [],
+    "events": [],
+    "worldChanges": [],
+    "states": {}
+  },
+  "settings": {
+    "bloom": true,
+    "vignette": true,
+    "saturation": 1,
+    "quality": "Standard",
+    "subtitles": true,
+    "bubbles": false,
+    "lipSync": true,
+    "dof": false,
+    "ao": true
+  }
+}

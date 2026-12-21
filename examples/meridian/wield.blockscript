@@ -1,0 +1,16 @@
+SCENE "Tim • Vortex Strike"
+WORLD empty SEED 25
+TIME night
+LIGHT 4.1
+SPAWN Tim AT 0 0 0
+SET Tim rig Pixel
+AT 0s
+  Tim equip armor
+  Tim equip boots
+  Tim equip gloves
+  Tim equip chi sword
+  Tim weapon_form DURATION 8s
+  Tim emotion angry DURATION 8s
+  CAMERA hero_shot Tim DISTANCE 5.12 HEIGHT 1.52 ANGLE 0 DURATION 8s EASE sine
+  EFFECT floating_particles AT 0 0 -2 COLOR #82cdee SIZE 0.42 DENSITY 180 DURATION 8s
+END 8s
