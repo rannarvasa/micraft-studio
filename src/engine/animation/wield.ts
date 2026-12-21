@@ -19,10 +19,10 @@ const keys = [
   [0.43, 0.12, -0.1, 0.48, -1.8, 0.28, 0.56, 0.105],
   [0.49, -0.02, -0.16, 0.43, -0.86, 0.3, 0.08, -0.045],
   [0.56, 0.055, -0.11, 0.58, -1.19, 0.46, 0.41, 0.102],
-  [0.69, 0.055, -0.11, 0.58, -1.19, 0.46, 0.41, 0.102],
+  [0.69, 0.033, -0.092, 0.53, -1.09, 0.38, 0.34, 0.079],
   [0.79, -0.47, 0.22, 0.45, 0.27, 0.13, -0.16, -0.04],
   [0.86, -0.47, 0.395, 0.35, -0.58, 0.12, -0.1, 0],
-  [1, -0.47, 0.395, 0.35, -0.58, 0.12, -0.1, 0],
+  [1, -0.45, 0.38, 0.37, -0.53, 0.15, -0.07, 0],
 ]
 const V = T.Vector3
 const down = new V(0, -1, 0)
@@ -33,14 +33,7 @@ export function wield(r: Rig, u?: number) {
     arm.position.copy(arm.userData.restShoulder)
   })
   if (u === undefined) return
-  const i = Math.max(
-    1,
-    keys.findIndex((k) => k[0] >= u)
-  )
-  const a = keys[i - 1],
-    b = keys[i],
-    f = ramp(u, a[0], b[0])
-  const [, x, y, z, roll, pitch, turn, load] = a.map((v, j) => v + (b[j] - v) * f)
+  const [, x, y, z, roll, pitch, turn, load] = sampleForm(u)
   const release = ramp(u, 0.69, 0.79)
   pelvis.position.x = load
   pelvis.position.y = 0.69 - 0.33 * Math.abs(load) + 0.02 * release
@@ -62,6 +55,7 @@ export function wield(r: Rig, u?: number) {
   arms.forEach(({ arm, elbow, hand }, j) => {
     const side = j ? 1 : -1
     arm.position.x = side * (0.29 + 0.1 * release)
+    arm.position.y += 0.043 * release * (j ? -0.42 : 1) + 0.035 * Math.sin(turn * 3) * (j ? -1 : 1)
     arm.position.z = 0.115
     const target = new V(x, y, z).addScaledVector(axis, j ? -0.107 : 0.09)
     const q = wrist.clone()
@@ -93,4 +87,30 @@ function solve(arm: T.Group, elbow: T.Group, delta: T.Vector3, pole: T.Vector3, 
   arm.quaternion.setFromUnitVectors(down, joint.normalize())
   elbow.quaternion.copy(arm.quaternion).invert().multiply(lower)
   return lower
+}
+
+// Shape-preserving Hermite interpolation. Only reverse at true extrema,
+// carrying one velocity through the center of the cut.
+export function sampleForm(u: number) {
+  const i = Math.max(
+    1,
+    keys.findIndex((k) => k[0] >= clamp(u))
+  )
+  const a = keys[i - 1],
+    b = keys[i],
+    dt = b[0] - a[0],
+    v = clamp((u - a[0]) / dt)
+  function slope(k: number, j: number) {
+    if (!k || k === keys.length - 1) return 0
+    const prev = keys[k - 1],
+      cur = keys[k],
+      next = keys[k + 1]
+    const l = (cur[j] - prev[j]) / (cur[0] - prev[0]),
+      r = (next[j] - cur[j]) / (next[0] - cur[0])
+    return l * r > 0 ? (2 * l * r) / (l + r) : 0
+  }
+  return a.map(
+    (n, j) =>
+      n + (b[j] - n) * smooth(v) + dt * v * (1 - v) * ((1 - v) * slope(i - 1, j) - v * slope(i, j))
+  )
 }

@@ -225,8 +225,9 @@ export function compile(
           if (!['on', 'off'].includes(lower(value))) throw Error('Use on or off')
           e[key as 'visible'] = lower(value) === 'on'
         } else if (e.look && key === 'rig') {
-          if (!['studio', 'pixel'].includes(lower(value))) throw Error('Use Pixel or Studio.')
-          e.look.rig = lower(value) === 'pixel' ? 'Pixel' : 'Studio'
+          if (!['studio', 'pixel', 'hero'].includes(lower(value)))
+            throw Error('Use Hero, Pixel or Studio.')
+          e.look.rig = lower(value) === 'hero' ? 'Hero' : lower(value) === 'pixel' ? 'Pixel' : 'Studio'
         } else if (key === 'color') e.color = color(value)
         else if (key === 'group') e.group = value
         else if (key === 'volume') e.volume = num(value, 0, 2)

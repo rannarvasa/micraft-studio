@@ -1,0 +1,248 @@
+{
+  "version": 1,
+  "id": "e94ebcc1-bbb3-4f6c-b02f-9dac39b7789e",
+  "name": "Tim • Aegis Rising",
+  "description": "",
+  "duration": 12,
+  "fps": 30,
+  "world": {
+    "preset": "empty",
+    "seed": 25,
+    "size": 38,
+    "terrain": 1,
+    "trees": 1,
+    "grass": 1,
+    "rocks": 1,
+    "water": -0.3,
+    "buildings": 1,
+    "time": "night",
+    "weather": "clear",
+    "light": 4.7,
+    "wind": 1
+  },
+  "entities": [
+    {
+      "id": "93cbb501-81b0-4842-a72d-496b97a872ce",
+      "name": "Tim",
+      "kind": "character",
+      "asset": "tim",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "visible": true,
+      "look": {
+        "rig": "Hero",
+        "skin": "#eba469",
+        "hair": "#593023",
+        "eyes": "#203349",
+        "shirt": "#11b3ae",
+        "pants": "#304563",
+        "boots": "#78412c",
+        "style": "Tousled",
+        "accessory": "Backpack",
+        "width": 1,
+        "height": 1,
+        "expression": "neutral"
+      },
+      "group": "",
+      "ground": true,
+      "solid": false,
+      "fov": 42,
+      "volume": 1
+    }
+  ],
+  "clips": [
+    {
+      "id": "2ccb5b10-07f4-495a-a883-a63e11c929bd",
+      "track": "camera",
+      "action": "orbit",
+      "start": 0,
+      "duration": 2,
+      "target": "93cbb501-81b0-4842-a72d-496b97a872ce",
+      "ease": "linear",
+      "params": {
+        "height": 1.45,
+        "distance": 3.24,
+        "angle": 17
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "d88bfbb5-c2ff-40b6-97ee-5bced463321c",
+      "track": "93cbb501-81b0-4842-a72d-496b97a872ce",
+      "action": "curious",
+      "start": 0,
+      "duration": 1.4,
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "wardrobe": {
+        "outer": {
+          "item": "armor",
+          "color": "#6a829e"
+        }
+      },
+      "id": "0c0d5f4e-8860-4077-86c9-d289616eca12",
+      "track": "93cbb501-81b0-4842-a72d-496b97a872ce",
+      "action": "wardrobe",
+      "start": 2,
+      "duration": 0.15,
+      "text": "armor",
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "be71b672-1c5e-4cb5-bb73-595e1275bde1",
+      "track": "camera",
+      "action": "orbit",
+      "start": 2,
+      "duration": 2,
+      "target": "93cbb501-81b0-4842-a72d-496b97a872ce",
+      "ease": "linear",
+      "params": {
+        "height": 1.35,
+        "distance": 3.36,
+        "angle": -28
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "986550a1-ceba-4c33-9818-c1f250f5f4e4",
+      "track": "93cbb501-81b0-4842-a72d-496b97a872ce",
+      "action": "happy",
+      "start": 2,
+      "duration": 1.55,
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "wardrobe": {
+        "weapon": {
+          "item": "chi_sword",
+          "color": "#44fff5"
+        }
+      },
+      "id": "c7618098-6487-4954-b6f0-ad85a20fc860",
+      "track": "93cbb501-81b0-4842-a72d-496b97a872ce",
+      "action": "wardrobe",
+      "start": 4,
+      "duration": 0.15,
+      "text": "chi sword",
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "4a562952-4816-43e3-acdc-21758a75763b",
+      "track": "93cbb501-81b0-4842-a72d-496b97a872ce",
+      "action": "weapon_form",
+      "start": 4,
+      "duration": 8,
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "c92c4054-067c-4807-8c7a-7b9d80c42647",
+      "track": "93cbb501-81b0-4842-a72d-496b97a872ce",
+      "action": "angry",
+      "start": 4,
+      "duration": 8,
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "fce6de6e-8f6e-4353-a348-060b01f195aa",
+      "track": "camera",
+      "action": "hero_shot",
+      "start": 4,
+      "duration": 8,
+      "target": "93cbb501-81b0-4842-a72d-496b97a872ce",
+      "ease": "linear",
+      "params": {
+        "height": 1.52,
+        "distance": 5.15,
+        "angle": 0
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "bfd62ca8-a8bf-4b08-8256-28e2cc695c74",
+      "track": "camera",
+      "action": "shake",
+      "start": 7.15,
+      "duration": 0.23,
+      "target": "93cbb501-81b0-4842-a72d-496b97a872ce",
+      "ease": "linear",
+      "params": {
+        "intensity": 0.032
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "79b03e51-a600-41c3-9170-4b8802b4e9d3",
+      "track": "camera",
+      "action": "shake",
+      "start": 8.52,
+      "duration": 0.19,
+      "target": "93cbb501-81b0-4842-a72d-496b97a872ce",
+      "ease": "linear",
+      "params": {
+        "intensity": 0.025
+      },
+      "disabled": false,
+      "offset": 0
+    }
+  ],
+  "muted": [],
+  "locked": [],
+  "extensions": [],
+  "script": "SCENE \"Tim • Aegis Rising\"\nWORLD empty SEED 25\nTIME night\nLIGHT 4.7\nSPAWN Tim AT 0 0 0\nSET Tim rig Hero\nAT 0s\n CAMERA orbit Tim DISTANCE 3.24 HEIGHT 1.45 ANGLE 17 DURATION 2s\n Tim emotion curious DURATION 1.4s\nAT 2s\n Tim equip armor\n CAMERA orbit Tim DISTANCE 3.36 HEIGHT 1.35 ANGLE -28 DURATION 2s\n Tim emotion happy DURATION 1.55s\nAT 4s\n Tim equip chi sword\n Tim weapon_form DURATION 8s\n Tim emotion angry DURATION 8s\n CAMERA hero_shot Tim DISTANCE 5.15 HEIGHT 1.52 ANGLE 0 DURATION 8s\nAT 7.15s\n CAMERA shake Tim INTENSITY 0.032 DURATION 0.23s\nAT 8.52s\n CAMERA shake Tim INTENSITY 0.025 DURATION 0.19s\nEND 12s\n",
+  "memory": {
+    "history": [],
+    "inventory": {},
+    "locations": {},
+    "relationships": [],
+    "events": [],
+    "worldChanges": [],
+    "states": {}
+  },
+  "settings": {
+    "bloom": true,
+    "vignette": true,
+    "saturation": 1,
+    "quality": "Standard",
+    "subtitles": true,
+    "bubbles": false,
+    "lipSync": true,
+    "dof": false,
+    "ao": true
+  }
+}

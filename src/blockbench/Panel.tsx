@@ -133,6 +133,20 @@ export function BlockbenchPanel() {
         </Btn>
       </div>
       <p>Choose a model to place it in the scene. Download its editable .bbmodel with the arrow.</p>
+      <div className="row">
+        <strong>Aegis Rising</strong>
+        {['tim_hero', 'wear_aegis'].map((key, i) => (
+          <Btn
+            key={key}
+            cls="soft"
+            title={'Download ' + label(key)}
+            icon={I.Download}
+            onClick={() => download(key + '.bbmodel', source(key))}
+          >
+            {i ? 'Aegis armor' : 'Hero Tim'}
+          </Btn>
+        ))}
+      </div>
       <div className="bbgrid">
         {names.map((name) => (
           <div key={name}>

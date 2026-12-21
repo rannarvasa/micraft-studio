@@ -1,4 +1,4 @@
-import { technique } from '../engine/animation/wield'
+import { technique, ramp } from '../engine/animation/wield'
 import { wind } from '../engine/effects/wind'
 import { createChi } from '../engine/effects/chi'
 import type { Clip } from '../schemas/project'
@@ -23,6 +23,7 @@ export function dress(r: Rig, inventory: Wear[], pixel: boolean) {
     const head = () => mount(r.head, 0, pixel ? 0 : 0.085, 0)
     const chest = () => mount(r.chest, 0, pixel ? 0 : -0.06, pixel ? 0 : 0.08)
 
+    const flaps: T.Object3D[] = []
     let cape: T.Group | undefined
     if (w.model && n.startsWith('custom_')) {
       const model = buildModel(parseModel(w.model)).root
@@ -49,7 +50,9 @@ export function dress(r: Rig, inventory: Wear[], pixel: boolean) {
       socket.add(chi.root)
       ready.push(chi.root.userData.ready)
     } else if (!n.startsWith('custom_')) {
-      const native = w.model ? parseModel(w.model) : builtin('wear_' + n)
+      const native = w.model
+        ? parseModel(w.model)
+        : builtin(n === 'armor' && r.root.userData.hero ? 'wear_aegis' : 'wear_' + n)
       const { root, joints } = buildModel(
         native,
         1 / 16,
@@ -77,7 +80,10 @@ export function dress(r: Rig, inventory: Wear[], pixel: boolean) {
           cape = g
           g.position.sub(new T.Vector3(0, 1.16, 0))
         } else g.position.set(0, 0, 0)
-        if (n === 'armor' && !w.model) finish(g, w)
+        if (n === 'armor' && !w.model) {
+          flaps.push(...g.children.filter((o) => /^(tasset|flap)/.test(o.name)))
+          finish(g, w, !!r.root.userData.hero)
+        }
         socket.add(g)
       }
     }
@@ -111,15 +117,24 @@ export function dress(r: Rig, inventory: Wear[], pixel: boolean) {
           const swing = clips.findLast(
             (c) => c.track === id && c.action === 'sword_swing' && active(c, t)
           )
-          const f = swing ? Math.sin(Math.PI * phase(swing, t)) : 0
+          const v = swing ? phase(swing, t) : 0
+          const prep = ramp(v, 0, 0.25),
+            cut = ramp(v, 0.25, 0.81),
+            recover = ramp(v, 0.81, 1)
+          const f = prep * 0.28 + cut * 0.72 - recover
           // Keep the edge facing out, anchored to the animated hand on either rig.
-          const tilt = new T.Quaternion().setFromEuler(new T.Euler(0.24 + f * 0.94, 0, 0.45 + 0.52 * f))
+          const tilt = new T.Quaternion().setFromEuler(
+            new T.Euler(0.24 + f * 0.78, 0, 0.45 + 0.81 * prep - 2.64 * cut + 1.83 * recover, 'ZXY')
+          )
           nodes[0].quaternion
             .copy(r.arms[0].grip.getWorldQuaternion(new T.Quaternion()).invert())
             .multiply(r.root.getWorldQuaternion(new T.Quaternion()))
             .multiply(tilt)
         }
         chi.update(clips, id, t)
+      }
+      for (const piece of flaps) {
+        piece.rotation.x = 0.14 * Math.sin(5 * t + piece.position.x) + r.chest.rotation.y * 0.48
       }
       if (cape) cape.rotation.x = 0.36 + 0.1 * Math.sin(t * 4) + 0.14 * Math.abs(r.torso.rotation.y)
     }

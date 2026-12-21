@@ -14,7 +14,14 @@ import {
   type Vec,
 } from '../schemas/project'
 import { compile, ScriptError, type Missing } from '../scripting/compiler'
-import { currentLauncher, vortexLauncher, persist, restore, saveNamed } from '../storage/files'
+import {
+  currentLauncher,
+  vortexLauncher,
+  heroLauncher,
+  persist,
+  restore,
+  saveNamed,
+} from '../storage/files'
 import { clamp, evaluate, locomotion } from '../timeline/evaluate'
 import type { Mode, Stage } from '../engine/rendering/stage'
 import demo from '../../examples/sword-discovery/lost-sword.json'
@@ -25,8 +32,15 @@ import dance from '../../examples/night-groove/night-groove.json'
 export const danceMovie = () => migrate(dance)
 import meridian from '../../examples/meridian/meridian.json'
 import vortex from '../../examples/meridian/wield.json'
-const showSword = currentLauncher || vortexLauncher
-const start = vortexLauncher ? migrate(vortex) : showSword ? migrate(meridian) : danceMovie()
+import aegis from '../../examples/meridian/hero.json'
+const showSword = currentLauncher || vortexLauncher || heroLauncher
+const start = heroLauncher
+  ? migrate(aegis)
+  : vortexLauncher
+    ? migrate(vortex)
+    : showSword
+      ? migrate(meridian)
+      : danceMovie()
 export type Dialog =
   | 'New project'
   | 'Open project'
@@ -190,7 +204,7 @@ export function loadProject(p: Project, t = 0, id = p.entities[0]?.id || 'world'
     cid: '',
     playing: false,
     tab: 'Viewport',
-    preview: p.id === meridian.id || p.id === vortex.id,
+    preview: p.id === aegis.id || p.id === meridian.id || p.id === vortex.id,
     mode: 'select',
     source: p.script,
     range: [0, p.duration],

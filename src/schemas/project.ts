@@ -22,7 +22,7 @@ const id = z
   .max(120)
   .refine((s) => !['__proto__', 'constructor', 'prototype'].includes(s))
 export const lookSchema = z.object({
-  rig: z.enum(['Studio', 'Pixel']).optional(),
+  rig: z.enum(['Studio', 'Pixel', 'Hero']).optional(),
   atlas: z
     .string()
     .max(1500000)

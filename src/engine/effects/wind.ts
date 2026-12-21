@@ -1,15 +1,34 @@
 import * as T from 'three'
 import { stream } from './chi'
-import { ramp } from '../animation/wield'
+import { ramp, sampleForm } from '../animation/wield'
 const V = T.Vector3
 export function wind(root: T.Group) {
   const { begin, end, beam, line } = stream(root)
+  const light = new T.PointLight(0x58eeff, 0, 1.95, 1.6)
+  root.add(light)
   return (u?: number) => {
+    light.visible = u !== undefined
     begin()
     if (u !== undefined) {
       const slash = ramp(u, 0.27, 0.35) * (1 - ramp(u, 0.42, 0.51))
       const spin = ramp(u, 0.705, 0.86)
       const shock = ramp(u, 0.49, 0.55) * (1 - ramp(u, 0.57, 0.68))
+      const [, x, y, , roll] = sampleForm(u)
+      light.position.set(x - 0.39 * Math.sin(roll), 1.28 + y + 0.39 * Math.cos(roll), 0.78)
+      light.color.set(0x58eeff).lerp(new T.Color(0xffb459), spin * 0.7)
+      light.intensity = 0.13 + 0.36 * slash + 0.26 * shock + 0.23 * spin
+      const dust = ramp(u, 0.33, 0.4) * (1 - ramp(u, 0.43, 0.57))
+      if (dust)
+        for (let j = 0; j < 38; j++) {
+          const life = (u - 0.33) * 4,
+            angle = j * 2.4
+          const p = new V(
+            0.4 + life * 0.52 * Math.cos(angle),
+            0.04 + 0.24 * life * (1 - life) * (1 + Math.sin(j)),
+            0.14 + 0.39 * life * Math.sin(angle)
+          )
+          line(p, p.clone().add(new V(0.021, 0.017, 0)), 0.012 + (j % 4) * 0.007, '#e6c698', dust * 0.62)
+        }
       for (let i = 0; i < 8; i++) {
         const color = i % 3 === 1 ? '#ffc969' : '#53fff1'
         const at = (v: number) => {
@@ -32,11 +51,7 @@ export function wind(root: T.Group) {
           if (spin) beam(at(v), at(v + 1 / 75), w * (i % 2 ? 0.015 : 0.033), color, spin * 0.61)
           if (slash && i < 3) {
             const sweep = (v: number) => {
-              const a =
-                -1.05 +
-                1.5 * ramp(u, 0.24, 0.36) +
-                1.92 * ramp(u, 0.36, 0.43) -
-                2.27 * v * ramp(u, 0.235, 0.38)
+              const a = -roll + 0.16 - 2.27 * v * ramp(u, 0.235, 0.38)
               const r = 1.34 - 0.096 * i
               return new V(r * Math.sin(a), 1.27 + r * 0.89 * Math.cos(a), 0.64 + 0.33 * Math.cos(a))
             }

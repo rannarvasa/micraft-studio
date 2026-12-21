@@ -1,5 +1,7 @@
 # Micraft Studio
 
+
+**[Tim • Aegis Rising](docs/MERIDIAN.md#tim--aegis-rising)** opens from File → Open project or /aegis.html. Choose the Hero rig to use the rebuilt Tim and Aegis armor.
 Micraft Studio contains the Blockstory Studio editor. For a source checkout, use Node 24 and run `npm ci`, `npm run build`, then `npm start`. The prebuilt ZIP includes dist.
 
 **[Meridian · Five Blades](docs/MERIDIAN.md)** is the new Blockbench MCP sword. Press Play in the 2.5 launcher or open **File → Open project → Tim • Meridian Guard** to see a character wield it. Equip it in Wardrobe and add split, recall, crescent, orbit and burst clips to your own movie.

@@ -158,7 +158,12 @@ export function Wardrobe() {
       const model = await file.text()
       const parsed = parseModel(model)
       const native = String(JSON.parse(model).name || file.name).replace(/\.bbmodel$/i, '')
-      const item = hasChiRig(parsed) ? 'chi_sword' : collection.find((n) => modelKey(n) === native)
+      const item =
+        native === 'wear_aegis'
+          ? 'armor'
+          : hasChiRig(parsed)
+            ? 'chi_sword'
+            : collection.find((n) => modelKey(n) === native)
       if (item) {
         if (
           item === 'chi_sword'

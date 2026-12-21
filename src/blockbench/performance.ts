@@ -9,7 +9,7 @@ export function articulate(parent: T.Group, hinge: T.Group, end: T.Group) {
     if (!(mesh instanceof T.Mesh)) continue
     const old = mesh.geometry as T.BoxGeometry
     const { width, height, depth } = old.parameters
-    const g = new T.BoxGeometry(width, height, depth, 1, 12, 1)
+    const g = new T.BoxGeometry(width, height, depth, 1, 20, 1)
     const uv = g.attributes.uv,
       src = old.attributes.uv
     for (const [i, group] of g.groups.entries()) {
@@ -30,12 +30,12 @@ export function articulate(parent: T.Group, hinge: T.Group, end: T.Group) {
     old.dispose()
     const p = g.attributes.position,
       rest = p.clone(),
-      v = new T.Vector3(),
-      tmp = new T.Vector3()
+      v = new T.Vector3()
     g.boundingSphere = new T.Sphere(new T.Vector3(), 1.6)
+    const rot = new T.Quaternion()
     function bend(j: T.Group) {
       const w = T.MathUtils.smoothstep(j.position.y - v.y, -0.095, 0.095)
-      if (w) v.lerp(tmp.copy(v).sub(j.position).applyQuaternion(j.quaternion).add(j.position), w)
+      if (w) v.sub(j.position).applyQuaternion(rot.identity().slerp(j.quaternion, w)).add(j.position)
     }
     updates.push(() => {
       for (let j = 0; j < p.count; j++) {

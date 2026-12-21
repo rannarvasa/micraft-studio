@@ -1,0 +1,23 @@
+SCENE "Tim • Aegis Rising"
+WORLD empty SEED 25
+TIME night
+LIGHT 4.7
+SPAWN Tim AT 0 0 0
+SET Tim rig Hero
+AT 0s
+ CAMERA orbit Tim DISTANCE 3.24 HEIGHT 1.45 ANGLE 17 DURATION 2s
+ Tim emotion curious DURATION 1.4s
+AT 2s
+ Tim equip armor
+ CAMERA orbit Tim DISTANCE 3.36 HEIGHT 1.35 ANGLE -28 DURATION 2s
+ Tim emotion happy DURATION 1.55s
+AT 4s
+ Tim equip chi sword
+ Tim weapon_form DURATION 8s
+ Tim emotion angry DURATION 8s
+ CAMERA hero_shot Tim DISTANCE 5.15 HEIGHT 1.52 ANGLE 0 DURATION 8s
+AT 7.15s
+ CAMERA shake Tim INTENSITY 0.032 DURATION 0.23s
+AT 8.52s
+ CAMERA shake Tim INTENSITY 0.025 DURATION 0.19s
+END 12s

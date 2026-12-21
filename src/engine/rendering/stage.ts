@@ -228,7 +228,10 @@ export class Stage {
       rig,
       chi,
       signature,
-      dress: rig && inventory.length ? dress(rig, inventory, e.look?.rig === 'Pixel') : undefined,
+      dress:
+        rig && inventory.length
+          ? dress(rig, inventory, e.look?.rig === 'Pixel' || e.look?.rig === 'Hero')
+          : undefined,
       shade,
       glow: halo(root, 0, e.asset === 'sword' ? -0.69 : 0.44, 0, 3.26, '#0acbff', 0.74),
     }
@@ -371,9 +374,10 @@ export class Stage {
         if (e.asset === 'chest' && obj.name === 'Lid') obj.rotation.x = -1.83 * (k.open || 0)
         if (obj.name === 'Glow') obj.visible = p.settings.bloom
       })
-      if (rig) animate(rig, k, f, p, t)
+      const outfit = actor.dress ? outfitAt(f.clips, e.id, t) : {}
+      if (rig) animate(rig, k, f, p, t, !!outfit.weapon)
       actor.chi?.update(f.clips, e.id, t)
-      actor.dress?.(p.muted.includes(e.id) ? {} : outfitAt(p.clips, e.id, t), t, f.clips, e.id)
+      actor.dress?.(outfit, t, f.clips, e.id)
       if (actor.mixer) actor.mixer.setTime(t)
     }
     for (const [id, k] of f.states)

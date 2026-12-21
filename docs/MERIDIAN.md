@@ -65,3 +65,18 @@ Open the Vortex Strike example under File → Open project, or visit `/vortex.ht
 Reuse the eight-second action from **Library → Animations → Combat → Weapon form** or enter `Tim weapon_form DURATION 8s`. Equip a weapon first and remove any shield to free the supporting hand. The move includes a two-handed guard, weight transfer, a luminous swing, thrust streaks and a rising spiral. Meridian also separates into five animated blades. Other weapons keep their own geometry. A bow follows the same melee motion.
 
 For a custom weapon, choose Hand in Wardrobe, then import a cube-based Blockbench model with embedded textures. Use a vertical model with the handle near the lower quarter. The studio fits the bounding box to the hand. Unusual proportions may need adjustment in Blockbench.
+
+## Tim • Aegis Rising
+
+Open /aegis.html or choose **File → Open project → Tim • Aegis Rising**. The first two seconds show the base Hero rig. The armor is equipped at two seconds and the weapon form begins at four seconds. Select Tim and use Guard, Slash, Thrust and Vortex to jump to the poses. Timeline and wardrobe changes are local to this project.
+
+Use **Inspector → Appearance → Rig → Hero** for another character, or run these commands in order.
+
+    SET Tim rig Hero
+    Tim equip armor
+    Tim equip chi sword
+    Tim weapon_form DURATION 8s
+
+**Wardrobe → Remove armor** removes the Aegis set. It includes bracers, knee guards and reinforced boots, so no separate gloves or footwear are required. Pixel and Studio characters keep their previous armor. The Hero model uses a dedicated texture atlas. Switch to Pixel for a custom skin.
+
+**Blockbench → Aegis Rising** downloads the editable body and suit individually. To regenerate both in a clean Blockbench MCP session use `node scripts/model-source/create.mjs heroes`. Studio binds the named groups, including separate hands and feet. The facial controls, secondary motion, rounded metal, lights and procedural weapon movement run in Studio and are not baked into the native cube files.

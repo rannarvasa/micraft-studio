@@ -85,3 +85,9 @@ The root URL now shares the 2.5 launcher session. The former root autosave remai
 ## Vortex Strike
 
 Added the eight-second weapon_form action to Combat, a saved example and a dedicated /vortex.html session. Verified the build and 34 unit tests. Checked nine timeline samples with both sword models in Chromium. Verified each pose shortcut and a starting weapon change across reload. No movie exported. Custom hand models use a bounding-box fit and may need grip adjustment in Blockbench. Only Meridian has five independently moving blade groups.
+
+## Aegis Rising
+
+Built tim_hero (140 cubes, ten groups) and wear_aegis (248 cubes, nine groups) through BlockBenchMCP 1.11.2 in Blockbench Desktop 5.2.4. The Hero rig has its own atlas and named controls. Existing projects keep their original rig selection. Updated the reusable form with shape-preserving interpolation and synchronized blade trails, plus a continuous standalone swing.
+
+Checked nine preview poses without movie export. In Chromium, the blade tip moved at 3.100 and 3.108 units/s on the two sides of the old midpoint at 6.88 s, sampled 1 ms apart. The separate sword_swing check measured 1.431 and 1.432. Both reverse-seek position deltas were zero. Production build, 36 unit tests and three focused Chromium checks passed (offline Aegis and armor removal, offline Meridian reimport, previous knight armor). The linked YouTube footage was unavailable for a frame comparison. Facial and secondary movement is procedural, with no cloth or hair simulation.

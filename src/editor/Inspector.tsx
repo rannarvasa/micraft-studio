@@ -185,12 +185,14 @@ function Properties({ e }: { e: Entity }) {
             <Field title="Rig">
               <Choice
                 title="Character rig"
-                items={['Pixel', 'Studio']}
+                items={['Pixel', 'Hero', 'Studio']}
                 value={l.rig || 'Studio'}
                 onChange={(rig) => appearance({ rig: rig as Look['rig'] })}
               />
             </Field>
-            {l.rig === 'Pixel' ? (
+            {l.rig === 'Hero' ? (
+              <small>Hero · Equip armor in Wardrobe for the Aegis suit.</small>
+            ) : l.rig === 'Pixel' ? (
               <div className="row gap-1 flex-wrap">
                 <Btn cls="soft" icon={I.Shirt} title="Change pixel skin" onClick={() => loadSkin(e.id)}>
                   PNG skin
@@ -271,7 +273,8 @@ function Properties({ e }: { e: Entity }) {
             </Btn>
           </Fold>
           <Fold title="Character details" collapsed>
-            {l.rig !== 'Pixel' &&
+            {l.rig !== 'Hero' &&
+              l.rig !== 'Pixel' &&
               (['eyes', 'boots'] as const).map((key) => (
                 <Field title={label(key)} key={key}>
                   <Swatch value={l[key]} onChange={(v) => appearance({ [key]: v })} />

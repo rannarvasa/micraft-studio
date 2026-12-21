@@ -1,3 +1,4 @@
+import { acting } from './hero'
 import { articulate, face } from './performance'
 import * as T from 'three'
 import { inflateSync, strFromU8 } from 'fflate'
@@ -192,7 +193,18 @@ export function buildModel(m: Model, unit = 1 / 16, skin?: string, dye?: [string
   return { root, joints }
 }
 export function pixelTim(l: Look) {
-  const { root, joints } = buildModel(builtin('tim'), 0.065, l.atlas)
+  const hero = l.rig === 'Hero'
+  const { root, joints } = hero
+    ? buildModel(builtin('tim_hero'))
+    : buildModel(builtin('tim'), 0.065, l.atlas)
+  root.userData.hero = hero
+  if (hero) {
+    const key = new T.PointLight(0xffd6ae, 2.5, 3.6, 1.65),
+      rim = new T.PointLight(0x86defe, 2.1, 3.2, 1.8)
+    key.position.set(-0.94, 2.3, 1.6)
+    rim.position.set(0.8, 2.35, -0.88)
+    root.add(key, rim)
+  }
   root.scale.set(l.width, l.height, l.width)
   const pelvis = part(root, 'Pelvis', 0, 0.78),
     torso = part(pelvis, 'Torso'),
@@ -208,7 +220,7 @@ export function pixelTim(l: Look) {
     mouth = part(head, 'Mouth'),
     brows = [part(head, 'Brow-1'), part(head, 'Brow1')]
   const updates: (() => void)[] = []
-  const express = l.atlas ? undefined : face(head, eyes, brows, mouth)
+  const express = hero || l.atlas ? undefined : face(head, eyes, brows, mouth)
   const arms = [],
     legs = []
   for (const s of [-1, 1]) {
@@ -226,10 +238,28 @@ export function pixelTim(l: Look) {
     const knee = part(leg, 'Knee' + s, 0, -0.342),
       foot = part(knee, 'Foot' + s, 0, -0.307)
     updates.push(articulate(arm, elbow, hand), articulate(leg, knee, foot))
+    if (hero) {
+      const i = arms.length
+      for (const [key, parent] of [
+        ['hand', hand],
+        ['foot', foot],
+      ] as const) {
+        const piece = joints.get(key + i)!
+        parent.add(piece)
+        piece.position.set(0, 0, 0)
+      }
+    }
     arms.push({ arm, elbow, hand, grip })
     legs.push({ leg, knee, foot })
   }
-  root.userData.perform = (t: number, e: string) => {
+  const act = hero
+    ? acting(
+        head,
+        arms.map((_, i) => joints.get('hand' + i)!)
+      )
+    : undefined
+  root.userData.perform = (t: number, e: string, form?: number, talk = false, held = false) => {
+    act?.(t, e, form, talk, held)
     updates.forEach((fn) => fn())
     express?.(t, e, head.rotation.y, head.rotation.x)
   }

@@ -11,6 +11,7 @@ for (const example of [
   'meridian/meridian',
   'meridian/guardian',
   'meridian/wield',
+  'meridian/hero',
 ]) {
   const prefix = 'examples/' + example
   const { project: p } = compile(readFileSync(prefix + '.blockscript', 'utf8'), blank())

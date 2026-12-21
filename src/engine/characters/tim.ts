@@ -3,7 +3,7 @@ import * as T from 'three'
 import type { Look } from '../../schemas/project'
 import { Blocks, part, tint } from '../core/blocks'
 export function tim(l: Look) {
-  if (l.rig === 'Pixel') return pixelTim(l)
+  if (l.rig === 'Pixel' || l.rig === 'Hero') return pixelTim(l)
   const root = new T.Group(),
     pelvis = part(root, 'Pelvis', 0, 0.78),
     torso = part(pelvis, 'Torso'),

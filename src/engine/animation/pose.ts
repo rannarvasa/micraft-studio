@@ -1,4 +1,4 @@
-import { wield } from './wield'
+import { wield, ramp } from './wield'
 import { lengthOf } from '../physics/motion'
 import { groove, strideLeg } from './choreography'
 import type { Rig } from '../characters/tim'
@@ -7,7 +7,7 @@ import { clamp, phase, smooth, rad, locomotion, mix, yaw } from '../../timeline/
 import type { Project } from '../../schemas/project'
 import { modules } from '../../extensions/sdk'
 const { sin, cos, PI } = Math
-export function animate(r: Rig, k: State, f: Frame, p: Project, t: number) {
+export function animate(r: Rig, k: State, f: Frame, p: Project, t: number, held = false) {
   const { pelvis, torso, chest, head, eyes, brows, mouth, legs, arms } = r
   const breath = sin(t * 3.2)
   pelvis.position.set(0, 0.78, 0)
@@ -147,7 +147,10 @@ export function animate(r: Rig, k: State, f: Frame, p: Project, t: number) {
     }
     if (a === 'dance')
       groove(r, dt, ((c.params.speed || 1) * (c.params.bpm || 120)) / 120, w, c.params.style)
-    if ((a === 'happy' && !k.pose.some((q) => q.action === 'dance')) || a === 'transform') {
+    if (
+      (a === 'happy' && !r.root.userData.hero && !k.pose.some((q) => q.action === 'dance')) ||
+      a === 'transform'
+    ) {
       pelvis.rotation.z += 0.174 * sin(beat) * w
       arm.rotation.z -= w * (1 + sin(beat))
       other.rotation.z += w * (1 - sin(beat))
@@ -165,7 +168,14 @@ export function animate(r: Rig, k: State, f: Frame, p: Project, t: number) {
       other.rotation.z += 0.3 * w
       head.rotation.x -= 0.095 * w
       arm.rotation.z -= w * 0.45
-      arm.rotation.x -= w * (a === 'hero' ? 1.26 : 2.7 - 2.46 * u)
+      if (a === 'hero') arm.rotation.x -= w * 1.26
+      else {
+        const cut = ramp(u, 0.25, 0.81)
+        arm.rotation.x -= w * (2.48 - 1.95 * cut)
+        arm.rotation.z += w * (1.19 * cut - 0.25)
+        chest.rotation.y += w * (0.77 * cut - 0.32)
+        head.rotation.y -= w * (0.52 * cut - 0.22)
+      }
     }
     const extension = p.extensions.find((e) => e.id === 'animation.' + a)
     if (extension?.frames) {
@@ -230,5 +240,5 @@ export function animate(r: Rig, k: State, f: Frame, p: Project, t: number) {
         : 1,
     1
   )
-  r.root.userData.perform?.(t, e)
+  r.root.userData.perform?.(t, e, form ? phase(form, t) : undefined, talk && p.settings.lipSync, held)
 }

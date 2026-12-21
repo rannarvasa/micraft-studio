@@ -1,3 +1,4 @@
+import { hero } from './hero.mjs'
 import { meridian } from './chi.mjs'
 import { wearables } from './wearables.mjs'
 // Run with a clean Blockbench desktop session. Each asset opens in a new tab.
@@ -7,9 +8,16 @@ import { props } from './props.mjs'
 import { writeFileSync, mkdtempSync } from 'node:fs'
 import { resolve, join } from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
-const items = { tim: player(), ...props, ...wearables, chi_sword: meridian() }
+const items = {
+  tim: player(),
+  ...props,
+  ...wearables,
+  chi_sword: meridian(),
+  tim_hero: hero(),
+  wear_aegis: hero(true),
+}
 const key = process.argv[2]
-if (key !== 'wardrobe' && key !== 'all' && !Object.hasOwn(items, key)) {
+if (key !== 'heroes' && key !== 'wardrobe' && key !== 'all' && !Object.hasOwn(items, key)) {
   console.log(
     'Usage: node scripts/model-source/create.mjs ' + ['all', 'wardrobe', ...Object.keys(items)].join('|')
   )
@@ -72,6 +80,7 @@ try {
     if (
       key === 'all' ||
       key === name ||
+      (key === 'heroes' && ['tim_hero', 'wear_aegis'].includes(name)) ||
       (key === 'wardrobe' && (name.startsWith('wear_') || name === 'chi_sword'))
     )
       await create(name, recipe)
