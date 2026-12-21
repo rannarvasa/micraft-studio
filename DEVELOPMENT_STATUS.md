@@ -95,3 +95,6 @@ Checked nine preview poses without movie export. In Chromium, the blade tip move
 ## Last Light
 Open /stand.html for the independent Last Light autosave. Reuse Tim battle_stance DURATION 4s before a weapon_form. Uses existing MCP Hero and Aegis models. Cinematic sunset adds low backlight and cool fill. Depth of field tracks the shot subject.
 Verified with npm test (36 passed), npm run build, npm run test:e2e -- --grep 'Last Light' (offline reload and wardrobe passed), nine viewport samples and preview HTML comparison. No movie export or full browser suite.
+
+## Tim forearms
+Rebuilt tim_hero through Blockbench MCP with continuous cuboid forearms and invisible grip sockets. Verified 36 unit tests, production build, served stand.html and three viewport samples at guard and mid-slash. Browser suite not rerun.

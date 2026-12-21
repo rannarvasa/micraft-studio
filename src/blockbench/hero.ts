@@ -2,15 +2,12 @@ import * as T from 'three'
 import { ramp } from '../engine/animation/wield'
 
 // These moving pieces are authored in the native model. Preserve their bind pose.
-export function acting(head: T.Group, hands: T.Group[]) {
+export function acting(head: T.Group) {
   const nodes = new Map(head.children.map((child) => [child.name, child]))
   const node = (n: string) => nodes.get(n)!
   // Overlap the split bands slightly to seal subpixel gaps at grazing angles.
   for (const piece of head.children) if (piece.name.startsWith('skin_')) piece.scale.y = 1.009
-  const digits = hands.map((h) =>
-    h.children.filter((m) => m.name.startsWith('digit') || m.name === 'thumb')
-  )
-  return (t: number, e: string, form: number | undefined, speaking: boolean, held: boolean) => {
+  return (t: number, e: string, form: number | undefined, speaking: boolean) => {
     const blink = 1 - ramp(Math.abs(((t + 0.91) % 3.81) - 1.7), 0.008, 0.105)
     const glare = e === 'angry',
       smile = e === 'happy',
@@ -51,14 +48,6 @@ export function acting(head: T.Group, hands: T.Group[]) {
       node('lip' + s).visible = open < 0.19
       node('lowerTeeth').position.y = 0.086 - 0.012 * open
       node('tongue').position.y = 0.09 - 0.01 * open + 0.003 * Math.sin(15 * t)
-      const curl =
-        form !== undefined ? (s < 0 ? 1 : 1 - ramp(form, 0.69, 0.79)) : held && s < 0 ? 0.9 : 0.15
-      for (const d of digits[s < 0 ? 0 : 1]) {
-        const thumb = d.name === 'thumb'
-        d.rotation.z = s * (thumb ? 0.32 + 0.66 * curl : -0.69 * curl)
-        d.position.x = s * (thumb ? -0.07 + 0.032 * curl : -0.03 - 0.01 * curl)
-        d.position.y = thumb ? -0.07 - 0.016 * curl : -0.14 + 0.016 * curl
-      }
     }
     for (let j = 0; j < 8; j++) {
       const lock = node('fringe' + j)

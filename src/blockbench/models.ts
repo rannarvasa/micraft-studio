@@ -239,27 +239,17 @@ export function pixelTim(l: Look) {
       foot = part(knee, 'Foot' + s, 0, -0.307)
     updates.push(articulate(arm, elbow, hand), articulate(leg, knee, foot))
     if (hero) {
-      const i = arms.length
-      for (const [key, parent] of [
-        ['hand', hand],
-        ['foot', foot],
-      ] as const) {
-        const piece = joints.get(key + i)!
-        parent.add(piece)
-        piece.position.set(0, 0, 0)
-      }
+      // The wrist remains an invisible weapon socket inside the cuboid forearm.
+      const boot = joints.get('foot' + arms.length)!
+      foot.add(boot)
+      boot.position.set(0, 0, 0)
     }
     arms.push({ arm, elbow, hand, grip })
     legs.push({ leg, knee, foot })
   }
-  const act = hero
-    ? acting(
-        head,
-        arms.map((_, i) => joints.get('hand' + i)!)
-      )
-    : undefined
-  root.userData.perform = (t: number, e: string, form?: number, talk = false, held = false) => {
-    act?.(t, e, form, talk, held)
+  const act = hero ? acting(head) : undefined
+  root.userData.perform = (t: number, e: string, form?: number, talk = false) => {
+    act?.(t, e, form, talk)
     updates.forEach((fn) => fn())
     express?.(t, e, head.rotation.y, head.rotation.x)
   }
