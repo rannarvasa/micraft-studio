@@ -1,0 +1,179 @@
+import { z } from 'zod'
+export const parts = ['head', 'body', 'right_arm', 'left_arm', 'right_leg', 'left_leg'] as const
+export type Part = (typeof parts)[number]
+export const faces = ['Front', 'Back', 'Left', 'Right', 'Top', 'Bottom'] as const
+export type Face = (typeof faces)[number]
+const color = z.string().regex(/^#[0-9a-f]{6}$/i)
+const offset = z.number().min(-32).max(32)
+const edge = z.number().min(0.25).max(32)
+export const designSchema = z.object({
+  skin: color.default('#cc855b'),
+  hair: color.default('#39231f'),
+  eyes: color.default('#286980'),
+  top: color.default('#10989e'),
+  pants: color.default('#323b73'),
+  shoes: color.default('#58372a'),
+  metal: color.default('#547798'),
+  style: z.enum(['Sweep', 'Crop', 'Fringe', 'Bald']).default('Sweep'),
+  gaze: z.enum(['Classic', 'Wide', 'Focused', 'Closed']).default('Classic'),
+  brow: z.enum(['Soft', 'Bold', 'Raised', 'None']).default('Soft'),
+  mouth: z.enum(['Smile', 'Straight', 'Open', 'None']).default('Smile'),
+  nose: z.enum(['Subtle', 'Square', 'None']).default('Subtle'),
+  shirt: z.boolean().default(true),
+  trousers: z.boolean().default(true),
+  boots: z.boolean().default(true),
+  armor: z.boolean().default(false),
+  outer: z.boolean().default(true),
+  motion: z.boolean().default(true),
+  relief: z.number().min(0).max(1).default(0.5),
+  pixels: z.record(z.string().regex(/^[0-9]{1,4}$/), z.union([color, z.literal('erase')])).default({}),
+  scales: z.partialRecord(z.enum(parts), z.array(z.number().min(0.4).max(2)).length(3)).default({}),
+  cubes: z
+    .array(
+      z.object({
+        part: z.enum(parts),
+        size: z.array(edge).length(3),
+        at: z.array(offset).length(3),
+        color,
+      })
+    )
+    .max(64)
+    .default([]),
+})
+export type Design = z.infer<typeof designSchema>
+export const defaults = () => designSchema.parse({})
+// Skin UV coordinates in texels, origin at top left.
+const tiles = [
+  [0, 0, 32, 0, 8, 8, 8],
+  [16, 16, 16, 32, 8, 12, 4],
+  [40, 16, 40, 32, 4, 12, 4],
+  [32, 48, 48, 48, 4, 12, 4],
+  [0, 16, 0, 32, 4, 12, 4],
+  [16, 48, 0, 48, 4, 12, 4],
+]
+export function rect(part: Part, face: Face, outer = false) {
+  const [a, b, c, e, w, h, d] = tiles[parts.indexOf(part)],
+    x = outer ? c : a,
+    y = outer ? e : b
+  return [
+    [x + d, y + d, w, h],
+    [x + 2 * d + w, y + d, w, h],
+    [x + d + w, y + d, d, h],
+    [x, y + d, d, h],
+    [x + d, y, w, d],
+    [x + d + w, y, w, d],
+  ][faces.indexOf(face)]
+}
+function shade(hex: string, f: number) {
+  return (
+    '#' +
+    [1, 3, 5]
+      .map((i) =>
+        Math.max(0, Math.min(255, Math.round(parseInt(hex.slice(i, i + 2), 16) * f)))
+          .toString(16)
+          .padStart(2, '0')
+      )
+      .join('')
+  )
+}
+export function paintSkin(d: Design, imported?: string[]) {
+  const map = imported?.slice() ?? Array<string>(4096).fill('')
+  if (!imported)
+    for (const part of parts)
+      for (const face of faces) {
+        const [x, y, w, h] = rect(part, face),
+          [u, v] = rect(part, face, true)
+        const head = part === 'head',
+          arm = part.endsWith('arm'),
+          leg = part.endsWith('leg'),
+          body = part === 'body',
+          front = face === 'Front'
+        for (let i = 0; i < w; i++)
+          for (let j = 0; j < h; j++) {
+            const row = face === 'Top' ? 0 : face === 'Bottom' ? (head ? 7 : 11) : j
+            let base = d.skin,
+              layer = ''
+            const variation =
+              1 + 0.055 * Math.sin(i * 51 + Math.floor(j / 2) * 11) + 0.025 * Math.sin(j * 17)
+            if (head) {
+              const cut = front
+                ? {
+                    Sweep: [4, 3, 2, 2, 3, 2, 2, 4],
+                    Crop: [3, 2, 2, 2, 2, 2, 2, 3],
+                    Fringe: [4, 3, 3, 2, 2, 2, 3, 4],
+                    Bald: [],
+                  }[d.style][i]
+                : face === 'Back'
+                  ? 7
+                  : 5
+              if (d.style !== 'Bald' && row < cut) {
+                base = d.hair
+                if (row === 0 || row === cut - 1 || (!front && i % 3 === 0)) layer = shade(d.hair, 1.17)
+              }
+              if (front) {
+                const eye = i === 1 || i === 2 || i === 5 || i === 6,
+                  inner = i === 2 || i === 5
+                if (eye && j === (d.brow === 'Raised' ? 2 : 3) && d.brow !== 'None') {
+                  base = shade(d.hair, d.brow === 'Soft' ? 1.6 : 0.78)
+                  layer = ''
+                }
+                if (eye && (j === 4 || (j === 5 && d.gaze === 'Wide')))
+                  base =
+                    d.gaze === 'Closed'
+                      ? d.hair
+                      : inner
+                        ? d.eyes
+                        : d.gaze === 'Focused'
+                          ? '#d4ccbf'
+                          : '#fff8ee'
+                if ((i === 3 || i === 4) && j === 5 && d.nose !== 'None')
+                  base = shade(d.skin, d.nose === 'Square' ? 0.65 : 0.86)
+                if (
+                  j === 6 &&
+                  d.mouth !== 'None' &&
+                  (i === 3 || i === 4 || (d.mouth === 'Smile' && i === 5))
+                )
+                  base = d.mouth === 'Open' ? '#462125' : i === 5 ? '#a45741' : '#743926'
+              }
+            } else if (body || arm) {
+              const neck =
+                body && front && ((row === 0 && i > 1 && i < 6) || (row === 1 && i >= 3 && i <= 4))
+              if (d.shirt && (body || row < 4) && !neck) {
+                base = shade(d.top, row === 11 ? 0.72 : 1)
+                if (row === (body ? 10 : 3) || (body && front && row === 2 && i >= 3 && i <= 4))
+                  layer = shade(d.top, 1.25)
+              }
+              if (d.armor && (body || row < 4) && !neck) {
+                base = shade(d.metal, 0.56)
+                layer = shade(d.metal, row % 4 === 0 ? 1.42 : row % 4 === 3 ? 0.78 : 1)
+                if (front && body && (i === 3 || i === 4) && (row === 3 || row === 4)) layer = '#51f8ee'
+                if (row === 1 && (i === 0 || i === w - 1)) layer = '#f7bc5b'
+              }
+            } else if (leg) {
+              base = d.trousers ? d.pants : row < 4 ? '#293244' : d.skin
+              if (d.boots && row >= 9) {
+                base = shade(d.shoes, row === 11 ? 0.52 : 1)
+                if (row === 9) layer = shade(d.shoes, 1.35)
+              }
+              if (d.armor && row >= 6 && row <= 8) layer = shade(d.metal, row === 6 ? 1.5 : 0.98)
+            }
+            map[x + i + (y + j) * 64] = shade(base, variation)
+            if (layer) map[u + i + (v + j) * 64] = shade(layer, variation)
+          }
+      }
+  for (const [key, val] of Object.entries(d.pixels))
+    if (+key < 4096) map[+key] = val === 'erase' ? '' : val
+  return map
+}
+export function canvasOf(map: string[]) {
+  const canvas = document.createElement('canvas')
+  canvas.width = canvas.height = 64
+  const ctx = canvas.getContext('2d')!
+  map.forEach((v, i) => {
+    if (v) {
+      ctx.fillStyle = v
+      ctx.fillRect(i % 64, Math.floor(i / 64), 1, 1)
+    }
+  })
+  return canvas
+}

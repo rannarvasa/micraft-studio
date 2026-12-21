@@ -1,3 +1,4 @@
+import { CharacterStudio } from '../character/CharacterStudio'
 import { useJob } from '../export/jobs'
 import { Director } from '../director/Director'
 import { useState, useEffect, type PointerEvent } from 'react'
@@ -129,6 +130,13 @@ function Top() {
         >
           View
         </Menu>
+        <Btn
+          title="Character Studio"
+          icon={I.UserRoundPen}
+          onClick={() => patch({ character: true, playing: false })}
+        >
+          Character
+        </Btn>
         <Btn title="Help" onClick={() => open('Guide')}>
           Help
         </Btn>
@@ -261,6 +269,15 @@ function Tabs() {
 }
 function keyboard(e: KeyboardEvent) {
   const s = state()
+  if (s.character) {
+    if (e.key === 'Escape') patch({ character: false })
+    if ((e.ctrlKey || e.metaKey) && ['s', 'z', 'y'].includes(e.key)) {
+      e.preventDefault()
+      if (e.key === 's') save()
+      else history(e.key === 'y' || e.shiftKey)
+    }
+    return
+  }
   if (e.key === 'Escape') {
     if (s.dialog) open('')
     else patch({ full: false, error: '', preview: false, mode: 'select' })
@@ -295,6 +312,8 @@ function keyboard(e: KeyboardEvent) {
   if (mode) chooseMode(mode)
 }
 export default function App() {
+  const character = useS((s) => s.character),
+    loaded = useS((s) => s.loaded)
   const [width, L] = useState(0),
     [ins, R] = useState(0),
     [height, H] = useState(0)
@@ -325,6 +344,7 @@ export default function App() {
       once: true,
     })
   }
+  if (character) return loaded ? <CharacterStudio /> : null
   return (
     <main
       className={full ? 'full' : ''}

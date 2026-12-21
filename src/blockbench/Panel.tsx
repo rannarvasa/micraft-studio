@@ -61,7 +61,7 @@ export function loadSkin(id?: string) {
         edit(
           (p) => {
             const actor = p.entities.find((e) => e.id === target.id)!
-            actor.look = { ...actor.look!, atlas, rig: 'Pixel' }
+            actor.look = { ...actor.look!, design: undefined, atlas, rig: 'Pixel' }
           },
           { id: target.id, cid: '', chat: false, dialog: '', tab: 'Viewport' }
         )

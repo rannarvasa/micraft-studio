@@ -101,3 +101,8 @@ Rebuilt tim_hero through Blockbench MCP with continuous cuboid forearms and invi
 
 ## Thin outer layers
 Rebuilt tim_hero with Blockbench MCP. Eight pixel columns across the fringe and tunic, with pinned edges and procedural deformation in Studio. Use Aegis Rising for an unarmored opening. Verified 37 unit tests, build, preview HTML, pose samples and repeatable geometry on reverse seek. Full browser suite omitted.
+
+## Character Studio
+Open /character.html or START_CHARACTER.bat. Tim's six base and six overlay cubes and embedded PNG were generated with Blockbench MCP. Desktop edits use local paint and optional 3D attachments. See docs/CHARACTER_STUDIO.md.
+
+Verified npm test (39), tsc --noEmit, npm run build, served character.html and four Chromium tests via npm run test:e2e -- --grep 'Character Studio edits|offline Blockbench assets|wardrobe offline outfit|Aegis project'. Inspected the idle and animated skeleton views. The full movie export suite and native Windows launch were not run. Extreme scales can cause gaps and wardrobe intersections. The PNG path supports classic 64 × 64 skins. Motion is procedural.

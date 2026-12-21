@@ -1,3 +1,6 @@
+import { defaults } from '../character/skin'
+import { characterLauncher } from '../storage/files'
+import { blank, entity } from '../schemas/project'
 import stand from '../../examples/meridian/stand.json'
 import { plan } from '../director/plan'
 import { create } from 'zustand'
@@ -36,15 +39,26 @@ import meridian from '../../examples/meridian/meridian.json'
 import vortex from '../../examples/meridian/wield.json'
 import aegis from '../../examples/meridian/hero.json'
 const showSword = standLauncher || currentLauncher || vortexLauncher || heroLauncher
-const start = standLauncher
-  ? migrate(stand)
-  : heroLauncher
-    ? migrate(aegis)
-    : vortexLauncher
-      ? migrate(vortex)
-      : showSword
-        ? migrate(meridian)
-        : danceMovie()
+function characterProject() {
+  const p = blank('Tim • Character Studio')
+  const tim = entity('tim', 'Tim')
+  tim.look!.design = defaults()
+  p.entities.push(tim)
+  p.world.preset = 'forest'
+  p.world.time = 'day'
+  return p
+}
+const start = characterLauncher
+  ? characterProject()
+  : standLauncher
+    ? migrate(stand)
+    : heroLauncher
+      ? migrate(aegis)
+      : vortexLauncher
+        ? migrate(vortex)
+        : showSword
+          ? migrate(meridian)
+          : danceMovie()
 export type Dialog =
   | 'New project'
   | 'Open project'
@@ -64,6 +78,7 @@ export type Dialog =
   | ''
 export type Panel = 'Viewport' | 'BlockScript' | 'AI Workspace'
 type Studio = {
+  character: boolean
   chat: boolean
   session: number
   p: Project
@@ -100,10 +115,11 @@ type Studio = {
   bottom: boolean
 }
 export const useS = create<Studio>(() => ({
+  character: characterLauncher,
   chat: !showSword,
   session: 0,
   p: start,
-  t: vortexLauncher ? 0 : 0.25,
+  t: characterLauncher || vortexLauncher ? 0 : 0.25,
   playing: false,
   speed: 1,
   loop: true,

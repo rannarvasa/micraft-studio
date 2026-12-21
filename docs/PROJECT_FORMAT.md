@@ -37,3 +37,7 @@ The JSON version remains 1. A walk clip may have a route containing 2 to 2048 re
 ## Blockbench features in 2.1
 
 look.rig is optional and accepts Studio or Pixel. Absence preserves the original Studio appearance on load. Newly spawned Tim actors default to Pixel. An optional look.atlas holds an embedded square PNG skin. An entity of kind model with asset bbmodel embeds a base64 JSON data URI for its cube model. Only the declarative geometry and PNG subset is read. Asset IDs for built-in props remain the same. The native included models and Blockbench editing notes are in BLOCKBENCH.md.
+
+## Character Studio
+
+The optional look.design field stores layered Pixel skin settings, painted texel overrides, per-part scale and attached cubes. The validated contract is in src/character/skin.ts. Edited designs also store the composed PNG in look.atlas. An untouched design uses the bundled tim_skin model. Existing actors without design retain their original rendering. See [Character Studio](CHARACTER_STUDIO.md).

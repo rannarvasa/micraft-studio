@@ -182,6 +182,13 @@ function Properties({ e }: { e: Entity }) {
       {l && (
         <>
           <Fold title="Appearance">
+            <Btn
+              title="Edit character design"
+              icon={I.UserRoundPen}
+              onClick={() => patch({ character: true, playing: false })}
+            >
+              Character Studio
+            </Btn>
             <Field title="Rig">
               <Choice
                 title="Character rig"
@@ -206,7 +213,11 @@ function Properties({ e }: { e: Entity }) {
                   Models
                 </Btn>
                 {l.atlas && (
-                  <Btn title="Reset skin" cls="soft" onClick={() => appearance({ atlas: undefined })}>
+                  <Btn
+                    title="Reset skin"
+                    cls="soft"
+                    onClick={() => appearance({ atlas: undefined, design: undefined })}
+                  >
                     Reset
                   </Btn>
                 )}

@@ -1,3 +1,4 @@
+import { designSchema } from '../character/skin'
 import { changeSchema } from '../wardrobe/catalog'
 import { z } from 'zod'
 import {
@@ -23,6 +24,7 @@ const id = z
   .refine((s) => !['__proto__', 'constructor', 'prototype'].includes(s))
 export const lookSchema = z.object({
   rig: z.enum(['Studio', 'Pixel', 'Hero']).optional(),
+  design: designSchema.optional(),
   atlas: z
     .string()
     .max(1500000)

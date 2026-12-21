@@ -1,3 +1,4 @@
+import { fitSkin } from '../character/layers'
 import { acting } from './hero'
 import { articulate, face } from './performance'
 import * as T from 'three'
@@ -194,9 +195,23 @@ export function buildModel(m: Model, unit = 1 / 16, skin?: string, dye?: [string
 }
 export function pixelTim(l: Look) {
   const hero = l.rig === 'Hero'
-  const { root, joints } = hero
-    ? buildModel(builtin('tim_hero'))
-    : buildModel(builtin('tim'), 0.065, l.atlas)
+  const design = !hero ? l.design : undefined
+  const { root, joints } = design
+    ? buildModel(
+        {
+          ...builtin('tim_skin'),
+          elements: builtin('tim_skin').elements.map((c) =>
+            c.inflate
+              ? { ...c, inflate: Math.max(0.012, design.relief * (c.name.startsWith('head') ? 1 : 0.5)) }
+              : c
+          ),
+        },
+        0.065,
+        l.atlas
+      )
+    : hero
+      ? buildModel(builtin('tim_hero'))
+      : buildModel(builtin('tim'), 0.065, l.atlas)
   root.userData.hero = hero
   if (hero) {
     const key = new T.PointLight(0xffd6ae, 2.5, 3.6, 1.65),
@@ -220,7 +235,7 @@ export function pixelTim(l: Look) {
     mouth = part(head, 'Mouth'),
     brows = [part(head, 'Brow-1'), part(head, 'Brow1')]
   const updates: (() => void)[] = []
-  const express = hero || l.atlas ? undefined : face(head, eyes, brows, mouth)
+  const express = hero || design || l.atlas ? undefined : face(head, eyes, brows, mouth)
   const arms = [],
     legs = []
   for (const s of [-1, 1]) {
@@ -247,8 +262,10 @@ export function pixelTim(l: Look) {
     arms.push({ arm, elbow, hand, grip })
     legs.push({ leg, knee, foot })
   }
+  const flex = design ? fitSkin(design, joints) : undefined
   const act = hero ? acting(head, body, chest) : undefined
   root.userData.perform = (t: number, e: string, form?: number, talk = false) => {
+    flex?.(t)
     act?.(t, e, form, talk)
     updates.forEach((fn) => fn())
     express?.(t, e, head.rotation.y, head.rotation.x)

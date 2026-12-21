@@ -1,5 +1,6 @@
 # Micraft Studio
 
+[Character Studio](docs/CHARACTER_STUDIO.md) opens at /character.html or from the Character button in the movie toolbar.
 
 **[Tim • Aegis Rising](docs/MERIDIAN.md#tim--aegis-rising)** opens from File → Open project or /aegis.html. Choose the Hero rig to use the rebuilt Tim and Aegis armor.
 Micraft Studio contains the Blockstory Studio editor. For a source checkout, use Node 24 and run `npm ci`, `npm run build`, then `npm start`. The prebuilt ZIP includes dist.

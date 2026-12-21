@@ -1,3 +1,4 @@
+import { skin } from './skin.mjs'
 import { hero } from './hero.mjs'
 import { meridian } from './chi.mjs'
 import { wearables } from './wearables.mjs'
@@ -10,6 +11,7 @@ import { resolve, join } from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
 const items = {
   tim: player(),
+  tim_skin: skin(),
   ...props,
   ...wearables,
   chi_sword: meridian(),
