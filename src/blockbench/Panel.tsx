@@ -6,7 +6,7 @@ import { useS, patch, state, edit, inform, addEntity, select } from '../stores/s
 import { download, pick, dataURI } from '../storage/files'
 import { entity } from '../schemas/project'
 import { props, label } from '../extensions/catalog'
-import { builtin, source, parseModel } from './models'
+import { builtin, source, parseModel, hasChiRig } from './models'
 const names = ['tim', ...props]
 const fromPng = (data: string) => Uint8Array.from(atob(data.split(',')[1]), (c) => c.charCodeAt(0))
 export function packDownload() {
@@ -19,11 +19,15 @@ export function packDownload() {
 }
 export async function readNative(text: string, live = false) {
   const native = parseModel(text)
-  const e = entity('model', native.name.trim().slice(0, 100) || 'Blockbench model')
-  e.asset = 'bbmodel'
+  const chi = hasChiRig(native)
+  const e = chi
+    ? entity('chi_sword', 'Chi sword')
+    : entity('model', native.name.trim().slice(0, 100) || 'Blockbench model')
+  if (!chi) e.asset = 'bbmodel'
   e.data = await dataURI(new Blob([text], { type: 'application/json' }))
   const s = state()
   e.pos = s.p.entities.some((x) => x.kind === 'character') ? [1.45, 0, 0] : [0, 0, 0]
+  if (chi) e.pos[1] = 0.82
   addEntity(e)
   select(e.id)
   inform((live ? 'Pulled ' : 'Added ') + native.name + ' · ' + native.elements.length + ' cubes')
@@ -125,7 +129,7 @@ export function BlockbenchPanel() {
         <strong>Blockbench collection</strong>
         <div className="spacer" />
         <Btn title="Download all models" icon={I.Download} cls="soft" onClick={packDownload}>
-          All 14 models
+          All {names.length} models
         </Btn>
       </div>
       <p>Choose a model to place it in the scene. Download its editable .bbmodel with the arrow.</p>

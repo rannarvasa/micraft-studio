@@ -1,0 +1,262 @@
+{
+  "version": 1,
+  "id": "1600e3e3-7e60-4832-ba79-77e2ebb84928",
+  "name": "Tim • Meridian Guard",
+  "description": "",
+  "duration": 10,
+  "fps": 30,
+  "world": {
+    "preset": "snowfield",
+    "seed": 25,
+    "size": 38,
+    "terrain": 1,
+    "trees": 1,
+    "grass": 1,
+    "rocks": 1,
+    "water": -0.3,
+    "buildings": 1,
+    "time": "night",
+    "weather": "clear",
+    "light": 2.6,
+    "wind": 1
+  },
+  "entities": [
+    {
+      "id": "0ba0758f-0632-436d-927c-1f81880de456",
+      "name": "Tim",
+      "kind": "character",
+      "asset": "tim",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "visible": true,
+      "look": {
+        "rig": "Pixel",
+        "skin": "#eba469",
+        "hair": "#593023",
+        "eyes": "#203349",
+        "shirt": "#11b3ae",
+        "pants": "#304563",
+        "boots": "#78412c",
+        "style": "Tousled",
+        "accessory": "Backpack",
+        "width": 1,
+        "height": 1,
+        "expression": "neutral"
+      },
+      "group": "",
+      "ground": true,
+      "solid": false,
+      "fov": 42,
+      "volume": 1
+    }
+  ],
+  "clips": [
+    {
+      "wardrobe": {
+        "outer": {
+          "item": "armor",
+          "color": "#6a829e"
+        }
+      },
+      "id": "096ed6ad-0867-4107-a298-38602b55b208",
+      "track": "0ba0758f-0632-436d-927c-1f81880de456",
+      "action": "wardrobe",
+      "start": 0,
+      "duration": 0.15,
+      "text": "armor",
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "wardrobe": {
+        "feet": {
+          "item": "boots",
+          "color": "#633824"
+        }
+      },
+      "id": "06b338aa-676b-47a3-894d-47fd82b41cd6",
+      "track": "0ba0758f-0632-436d-927c-1f81880de456",
+      "action": "wardrobe",
+      "start": 0,
+      "duration": 0.15,
+      "text": "boots",
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "wardrobe": {
+        "guard": {
+          "item": "shield",
+          "color": "#995228"
+        }
+      },
+      "id": "3712ed29-5f09-4456-80a5-1f8961d9aab0",
+      "track": "0ba0758f-0632-436d-927c-1f81880de456",
+      "action": "wardrobe",
+      "start": 0,
+      "duration": 0.15,
+      "text": "shield",
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "wardrobe": {
+        "weapon": {
+          "item": "chi_sword",
+          "color": "#44fff5"
+        }
+      },
+      "id": "8db9d3ef-1d82-4452-bee5-ec6301a33557",
+      "track": "0ba0758f-0632-436d-927c-1f81880de456",
+      "action": "wardrobe",
+      "start": 0,
+      "duration": 0.15,
+      "text": "chi sword",
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "5f90a9b5-9252-45c3-9517-995a6d374eed",
+      "track": "camera",
+      "action": "orbit",
+      "start": 0,
+      "duration": 10,
+      "target": "0ba0758f-0632-436d-927c-1f81880de456",
+      "ease": "sine",
+      "params": {
+        "height": 1.55,
+        "distance": 4.82,
+        "angle": 32
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "28e75d38-fab6-4243-9825-a032a56f3393",
+      "track": "0ba0758f-0632-436d-927c-1f81880de456",
+      "action": "chi_split",
+      "start": 0.75,
+      "duration": 1.35,
+      "ease": "sine",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "725dbafe-71af-440e-8410-45709f39a6b9",
+      "track": "0ba0758f-0632-436d-927c-1f81880de456",
+      "action": "chi_orbit",
+      "start": 2.5,
+      "duration": 2.5,
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "ac46bc26-2d74-4025-8ad7-40cd1c1a7f54",
+      "track": "0ba0758f-0632-436d-927c-1f81880de456",
+      "action": "chi_recall",
+      "start": 5,
+      "duration": 1,
+      "ease": "sine",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "09497b0f-24e1-4ffd-9534-27599b84dcad",
+      "track": "0ba0758f-0632-436d-927c-1f81880de456",
+      "action": "sword_swing",
+      "start": 6.2,
+      "duration": 1.6,
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "1cded0c9-18ae-4136-8d1d-5ed0b51d5c2a",
+      "track": "0ba0758f-0632-436d-927c-1f81880de456",
+      "action": "chi_arc",
+      "start": 6.2,
+      "duration": 1.6,
+      "ease": "sine",
+      "color": "#72e7ff",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "3d6616d7-e1e6-4b88-8706-14730c53a2c0",
+      "track": "0ba0758f-0632-436d-927c-1f81880de456",
+      "action": "chi_burst",
+      "start": 8,
+      "duration": 1.3,
+      "ease": "sine",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "wardrobe": {
+        "weapon": null
+      },
+      "id": "cfd1a376-c5b6-4fa5-8d4d-8e4a8c28ec2d",
+      "track": "0ba0758f-0632-436d-927c-1f81880de456",
+      "action": "wardrobe",
+      "start": 9.5,
+      "duration": 0.15,
+      "text": "chi sword",
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    }
+  ],
+  "muted": [],
+  "locked": [],
+  "extensions": [],
+  "script": "SCENE \"Tim • Meridian Guard\"\nWORLD snowfield SEED 25\nTIME night\nLIGHT 2.6\nSPAWN Tim AT 0 0 0\nSET Tim rig Pixel\nAT 0s\n  Tim equip armor\n  Tim equip boots\n  Tim equip shield\n  Tim equip chi sword\n  CAMERA orbit Tim DISTANCE 4.82 ANGLE 32 HEIGHT 1.55 DURATION 10s EASE sine\nAT 0.75s\n  Tim chi_split DURATION 1.35s\nAT 2.5s\n  Tim chi_orbit DURATION 2.5s EASE linear\nAT 5s\n  Tim chi_recall DURATION 1s\nAT 6.2s\n  Tim sword_swing DURATION 1.6s\n  Tim chi_arc COLOR #72e7ff DURATION 1.6s\nAT 8s\n  Tim chi_burst DURATION 1.3s\nAT 9.5s\n  Tim unequip chi sword\nEND 10s\n",
+  "memory": {
+    "history": [],
+    "inventory": {},
+    "locations": {},
+    "relationships": [],
+    "events": [],
+    "worldChanges": [],
+    "states": {}
+  },
+  "settings": {
+    "bloom": true,
+    "vignette": true,
+    "saturation": 1,
+    "quality": "Standard",
+    "subtitles": true,
+    "bubbles": false,
+    "lipSync": true,
+    "dof": false,
+    "ao": true
+  }
+}

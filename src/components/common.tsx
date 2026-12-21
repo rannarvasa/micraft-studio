@@ -1,6 +1,7 @@
 import { useRef, useState, useEffect, type ReactNode, type CSSProperties } from 'react'
 import * as I from 'lucide-react'
-import { label } from '../extensions/catalog'
+import { outfitAt } from '../wardrobe/catalog'
+import { label, chiCues, groups } from '../extensions/catalog'
 import {
   patch,
   state,
@@ -272,6 +273,7 @@ export const icons: Record<string, Icon> = {
   title: I.Type,
   light: I.Sun,
   sword: I.Sword,
+  chi_sword: I.Sword,
   stone: I.Mountain,
   tree: I.Trees,
 }
@@ -345,6 +347,27 @@ export function upload(which = 'project') {
     (s) => report(Error(s))
   )
 }
+export function addChi(id: string, action: string) {
+  const { t, p } = state()
+  if (p.locked.includes(id) || p.muted.includes(id)) return inform('Unlock and unmute this track first')
+  insert(clip(id, action, t, chiCues[action][1], { ease: 'sine' }))
+  patch({ playing: true, loop: false })
+}
+export function ChiButtons({ id }: { id: string }) {
+  return (
+    <div className="looks">
+      {Object.entries(chiCues).map(([action, [title]]) => (
+        <button
+          key={action}
+          onClick={() => addChi(id, action)}
+          title={'Add ' + title + ' at the playhead'}
+        >
+          {title}
+        </button>
+      ))}
+    </div>
+  )
+}
 export function addAsset(kind: string, asset: string) {
   const { p, t, id } = state(),
     ex = p.extensions.find((e) => e.id === kind + '.' + asset),
@@ -359,6 +382,14 @@ export function addAsset(kind: string, asset: string) {
     )
     ui.stage?.reset()
     return
+  }
+  if (kind === 'animation' && groups.Chi.includes(asset)) {
+    const valid = (e: Entity) =>
+      e.asset === 'chi_sword' ||
+      (e.kind === 'character' && outfitAt(p.clips, e.id, t).weapon?.item === 'chi_sword')
+    const owner = selected && valid(selected) ? selected : p.entities.find(valid)
+    if (!owner) return inform('Add a Chi sword or equip one in Wardrobe first')
+    return addChi(owner.id, asset)
   }
   if (kind === 'animation' && !hero) {
     inform('Add a character first')
@@ -422,7 +453,7 @@ export function addAsset(kind: string, asset: string) {
   const e = entity(
     ex?.base || asset,
     ex?.name || (asset === 'groove_audio' ? 'Groove' : label(asset)),
-    [x, asset === 'sword' ? 1.6 : 0, existing.length ? 1 : 0],
+    [x, asset === 'chi_sword' ? 0.82 : asset === 'sword' ? 1.6 : 0, existing.length ? 1 : 0],
     ex?.look
   )
   if (ex?.color) e.color = ex.color

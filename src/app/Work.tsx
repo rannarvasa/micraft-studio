@@ -1,3 +1,5 @@
+import meridian from '../../examples/meridian/meridian.json'
+import guardian from '../../examples/meridian/guardian.json'
 import knight from '../../examples/knight/armor.json'
 import costumes from '../../examples/wardrobe/costumes.json'
 import { BlockbenchPanel } from '../blockbench/Panel'
@@ -220,17 +222,24 @@ function Open() {
         Open JSON or ZIP
       </Btn>
       <h4>Examples</h4>
-      {[danceMovie(), migrate(knight), migrate(costumes), movie(), migrate(walk), migrate(adventure)].map(
-        (p) => (
-          <Item
-            key={p.id}
-            text={p.name}
-            icon={I.Clapperboard}
-            hint={p.duration + ' s'}
-            onClick={() => loadProject(p)}
-          />
-        )
-      )}
+      {[
+        migrate(meridian),
+        migrate(guardian),
+        danceMovie(),
+        migrate(knight),
+        migrate(costumes),
+        movie(),
+        migrate(walk),
+        migrate(adventure),
+      ].map((p) => (
+        <Item
+          key={p.id}
+          text={p.name}
+          icon={I.Clapperboard}
+          hint={p.duration + ' s'}
+          onClick={() => loadProject(p)}
+        />
+      ))}
       <h4>Saved in this browser</h4>
       {list.length ? (
         list.map((p) => (

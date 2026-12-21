@@ -16,6 +16,7 @@ export const items = {
   backpack: ['back', '#975734'],
   wings: ['back', '#c2ddff'],
   sword: ['weapon', '#70e3ff'],
+  chi_sword: ['weapon', '#44fff5'],
   bow: ['weapon', '#aa612d'],
   shield: ['guard', '#995228'],
   custom_hat: ['head', '#ffffff'],
@@ -73,6 +74,7 @@ export function instruction(verb: string, text: string): Change {
     ['sword and shield', 'shield and sword', 'sword & shield', 'shield & sword'].includes(words.join(' '))
   )
     return remove ? { weapon: null, guard: null } : { ...wear('sword'), ...wear('shield') }
+  if (words.join(' ') === 'chi sword') return remove ? { weapon: null } : wear('chi_sword')
   const preset = words.join(' ').replace(/ outfit$/, '')
   if (Object.hasOwn(sets, preset)) return remove ? clear() : sets[preset as keyof typeof sets]
   const item = words.pop() as Item

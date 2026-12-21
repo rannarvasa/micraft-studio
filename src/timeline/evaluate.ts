@@ -15,6 +15,7 @@ export const rad = Math.PI / 180
 export const yaw = (from: Vec, to: Vec) => Math.atan2(to[0] - from[0], to[2] - from[2]) / rad
 export const locomotion = ['walk', 'run', 'sprint', 'walk_backward', 'crawl', 'swim', 'climb', 'fly']
 export function channel(a: string) {
+  if (groups.Chi.includes(a)) return ['chi_split', 'chi_recall'].includes(a) ? 'chi_form' : a
   if (a === 'wardrobe') return 'wardrobe'
   if (locomotion.includes(a) || a === 'move') return 'position'
   if (['bounce', 'jump', 'double_jump', 'levitate', 'fall', 'land'].includes(a)) return 'height'
@@ -131,7 +132,7 @@ export function evaluate(p: Project, t: number) {
       item.owner = a === 'pickup' ? c.track : undefined
       if (!item.owner) item.pos = [k.pos[0] + 0.63, 0, k.pos[2]]
     }
-    if (on) {
+    if (on && !groups.Chi.includes(a)) {
       if (groups.Emotion.includes(a)) k.expression = a
       k.pose.push(c)
       if (a === 'levitate')

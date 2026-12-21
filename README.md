@@ -2,27 +2,29 @@
 
 Micraft Studio contains the Blockstory Studio editor. For a source checkout, use Node 24 and run `npm ci`, `npm run build`, then `npm start`. The prebuilt ZIP includes dist.
 
+**[Meridian · Five Blades](docs/MERIDIAN.md)** is the new Blockbench MCP sword. Press Play in the 2.5 launcher or open **File → Open project → Tim • Meridian Guard** to see a character wield it. Equip it in Wardrobe and add split, recall, crescent, orbit and burst clips to your own movie.
+
 Open **File → Open project → Tim’s Knight Armor** to see the new layered armor and try its finish controls.
 
 Choose the **shirt icon** beside Inspector to open the [Wardrobe](docs/WARDROBE.md). For a demo open **File → Open project → Tim's Costume Changes**.
 
-A local 3D movie editor for modern Chromium browsers. Edit an articulated cast in a voxel world, animate by typing commands or moving timeline clips, and render without a sign-in or AI key. A fresh session opens Tim’s Rooftop Dance.
+A local 3D movie editor for modern Chromium browsers. Edit an articulated cast in a voxel world, animate by typing commands or moving timeline clips, and render without a sign-in or AI key. A fresh session at the root address opens Tim’s Rooftop Dance.
 
 ## Start with a dance
 
-Press **Space** to play the 12-second movie. Type **Make Tim dance** in the **Instruct** bar below the stage and press **Enter**. For several actions, try **Make Tim wave then jump then dance for 4 seconds with confetti**. Use Ctrl+Z to undo.
+Open **File → Open project → Tim’s Rooftop Dance** and press **Space** to play the 12-second movie. Type **Make Tim dance** in the **Instruct** bar below the stage and press **Enter**. For several actions, try **Make Tim wave then jump then dance for 4 seconds with confetti**. Use Ctrl+Z to undo.
 
 **AI chat** opens on the right. **Offline director** works immediately with the built-in commands. **Local AI · Ollama** connects to an optional local model. See [directing, AI setup and export](docs/DIRECTOR.md). The previous movie is available under **File → Open project → Tim and the Lost Sword**.
 
 ## Blockbench models and skins
 
-Open **Blockbench** on the top bar for all 14 editable models, a skin template, offline import and the live desktop connection. Tim’s new **Pixel** rig is the default for new characters. His articulated appearance is still available under **Inspector → Appearance → Rig → Studio**. See [Blockbench setup and supported files](docs/BLOCKBENCH.md). The desktop app is optional. You can direct Tim and use the entire collection immediately.
+Open **Blockbench** on the top bar for all 15 editable models, a skin template, offline import and the live desktop connection. Tim’s new **Pixel** rig is the default for new characters. His articulated appearance is still available under **Inspector → Appearance → Rig → Studio**. See [Blockbench setup and supported files](docs/BLOCKBENCH.md). The desktop app is optional. You can direct Tim and use the entire collection immediately.
 
 ## Windows 10 and 11
 
 1. Install **Node.js 24 LTS** from [nodejs.org](https://nodejs.org) if it isn't installed. Use current Edge or Chrome with graphics acceleration enabled.
 2. Extract the entire ZIP to a normal writable folder. Keep the included **dist** directory alongside **scripts**.
-3. Double-click **START_BLOCKSTORY.bat**. Keep the console open. The browser opens at http://127.0.0.1:3000/studio-2.4.2.html. If Windows opens another browser, paste that address into Edge or Chrome.
+3. Double-click **START_BLOCKSTORY.bat**. Keep the console open. The browser opens at http://127.0.0.1:3000/studio-2.5.html. If Windows opens another browser, paste that address into Edge or Chrome.
 4. Click **Go to start** on the timeline and then **Play** or press Space. Click **Camera view** to switch between the editor camera and the shot.
 5. Use **File → Download ZIP** for a portable backup. To stop the local server, press Ctrl+C in its window.
 
@@ -30,7 +32,7 @@ With Node installed, the included production build needs no internet or npm inst
 
 ## Commands
 
-Run these in the folder containing package.json. To use the prebuilt release on Windows, macOS or Linux, run **npm start** and open http://127.0.0.1:3000/studio-2.4.2.html.
+Run these in the folder containing package.json. To use the prebuilt release on Windows, macOS or Linux, run **npm start** and open http://127.0.0.1:3000/studio-2.5.html.
 
 For source development use Node 24 and npm.
 
@@ -67,6 +69,6 @@ The first follow command covers the existing shot. Press Space to pause. Drag on
 
 The [rooftop dance](examples/night-groove/) includes the complete choreography and beat cues. The [original demo](examples/sword-discovery/) includes both editable timeline JSON and BlockScript. There are smaller [forest](examples/forest-scene/) and [river](examples/first-adventure/) scenes and an [example asset package](examples/extensions/explorer-pack.json).
 
-## Browser upgrade 2.4
+## Browser upgrade 2.5
 
-Bookmark the launcher address ending in /studio-2.4.2.html. It shares the 2.3 autosave and opens the rooftop demo on first use. The original address ending in / still restores the previous session. Named saves are shared on the same browser profile, host and port. Avoid clearing site data as this can erase your projects.
+Bookmark the launcher address ending in /studio-2.5.html. It opens the sword showcase on first use and keeps its own autosave. The 2.3 and 2.4 saves remain available at /studio-2.4.2.html. The original address ending in / still restores the previous session. Named saves are shared on the same browser profile, host and port. Avoid clearing site data as this can erase your projects.

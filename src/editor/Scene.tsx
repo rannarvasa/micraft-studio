@@ -19,6 +19,7 @@ import type { Entity } from '../schemas/project'
 const names: Record<string, string> = {
   tim: 'Tim',
   sword: 'Sword',
+  chi_sword: 'Chi sword',
   tree: 'Oak Tree',
   stone: 'Rune Stone',
   chest: 'Chest',
@@ -27,6 +28,7 @@ const names: Record<string, string> = {
 export const tiles = [
   'tim',
   'sword',
+  'chi_sword',
   'tree',
   'stone',
   'chest',

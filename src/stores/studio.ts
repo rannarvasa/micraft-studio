@@ -23,7 +23,9 @@ import { ZodError } from 'zod'
 export const movie = () => migrate(demo)
 import dance from '../../examples/night-groove/night-groove.json'
 export const danceMovie = () => migrate(dance)
-const start = danceMovie()
+import meridian from '../../examples/meridian/meridian.json'
+const showSword = globalThis.location?.pathname.endsWith('/studio-2.5.html') ?? false
+const start = showSword ? migrate(meridian) : danceMovie()
 export type Dialog =
   | 'New project'
   | 'Open project'
@@ -79,7 +81,7 @@ type Studio = {
   bottom: boolean
 }
 export const useS = create<Studio>(() => ({
-  chat: true,
+  chat: !showSword,
   session: 0,
   p: start,
   t: 0.25,
@@ -90,7 +92,7 @@ export const useS = create<Studio>(() => ({
   id: start.entities[0].id,
   cid: '',
   mode: 'select',
-  preview: false,
+  preview: showSword,
   ortho: false,
   grid: false,
   axes: false,
@@ -187,7 +189,7 @@ export function loadProject(p: Project, t = 0, id = p.entities[0]?.id || 'world'
     cid: '',
     playing: false,
     tab: 'Viewport',
-    preview: false,
+    preview: p.id === meridian.id,
     mode: 'select',
     source: p.script,
     range: [0, p.duration],

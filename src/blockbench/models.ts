@@ -56,6 +56,14 @@ export function parseModel(input: string) {
   return result.data
 }
 type Model = ReturnType<typeof parseModel>
+export function hasChiRig(m: Model) {
+  const roots = new Set(
+    m.outliner.flatMap((x) => (x && typeof x === 'object' && 'uuid' in x ? [x.uuid] : []))
+  )
+  return ['grip0', 'zenith', 'wardL', 'wardR', 'sparkL', 'sparkR'].every((name) =>
+    m.groups.some((g) => g.name === name && roots.has(g.uuid))
+  )
+}
 const cache = new Map<string, Model>()
 export function source(name: string) {
   if (!Object.hasOwn(pack, name)) throw Error('Unknown asset.')

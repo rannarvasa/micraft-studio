@@ -1,3 +1,4 @@
+import { meridian } from './chi.mjs'
 import { wearables } from './wearables.mjs'
 // Run with a clean Blockbench desktop session. Each asset opens in a new tab.
 import { startMCP } from '../blockbench.mjs'
@@ -6,7 +7,7 @@ import { props } from './props.mjs'
 import { writeFileSync, mkdtempSync } from 'node:fs'
 import { resolve, join } from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
-const items = { tim: player(), ...props, ...wearables }
+const items = { tim: player(), ...props, ...wearables, chi_sword: meridian() }
 const key = process.argv[2]
 if (key !== 'wardrobe' && key !== 'all' && !Object.hasOwn(items, key)) {
   console.log(
@@ -17,7 +18,7 @@ if (key !== 'wardrobe' && key !== 'all' && !Object.hasOwn(items, key)) {
 const mcp = await startMCP()
 const call = (name, args = {}) => mcp.call(name, args)
 let dir
-async function create(name, { size, image, groups, cubes, bones }) {
+async function create(name, { size, image, groups, cubes, bones, animation }) {
   await call('create_project', { format: 'free', name, texture_width: size, texture_height: size })
   if (groups.length) await call('add_groups', { groups })
   const tex = await call('create_texture', {
@@ -27,10 +28,14 @@ async function create(name, { size, image, groups, cubes, bones }) {
     data: image.toString('base64'),
   })
   const texid = tex.uuid || tex.texture?.uuid || name + '.png'
-  await call('add_cubes', { cubes, texture: texid })
+  for (let i = 0; i < cubes.length; i += 96)
+    await call('add_cubes', { cubes: cubes.slice(i, i + 96), texture: texid })
   await call('apply_texture', { texture: texid, mode: 'all' })
   if (bones) {
-    await call('create_animation', { name: 'rooftop_step', loop: 'loop', length: 2, snapping: 24 })
+    await call(
+      'create_animation',
+      animation ?? { name: 'rooftop_step', loop: 'loop', length: 2, snapping: 24 }
+    )
     await call('set_keyframes', { bones })
   }
   const model = await call('project_file', { action: 'get_json', format: 'bbmodel', max_length: 5000000 })
@@ -64,7 +69,11 @@ try {
   dir = mkdtempSync(resolve('blockstory-models-'))
   console.log('Writing to', dir)
   for (const [name, recipe] of Object.entries(items))
-    if (key === 'all' || key === name || (key === 'wardrobe' && name.startsWith('wear_')))
+    if (
+      key === 'all' ||
+      key === name ||
+      (key === 'wardrobe' && (name.startsWith('wear_') || name === 'chi_sword'))
+    )
       await create(name, recipe)
 } finally {
   mcp.stop()

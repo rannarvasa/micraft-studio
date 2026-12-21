@@ -1,0 +1,26 @@
+SCENE "Tim • Meridian Guard"
+WORLD snowfield SEED 25
+TIME night
+LIGHT 2.6
+SPAWN Tim AT 0 0 0
+SET Tim rig Pixel
+AT 0s
+  Tim equip armor
+  Tim equip boots
+  Tim equip shield
+  Tim equip chi sword
+  CAMERA orbit Tim DISTANCE 4.82 ANGLE 32 HEIGHT 1.55 DURATION 10s EASE sine
+AT 0.75s
+  Tim chi_split DURATION 1.35s
+AT 2.5s
+  Tim chi_orbit DURATION 2.5s EASE linear
+AT 5s
+  Tim chi_recall DURATION 1s
+AT 6.2s
+  Tim sword_swing DURATION 1.6s
+  Tim chi_arc COLOR #72e7ff DURATION 1.6s
+AT 8s
+  Tim chi_burst DURATION 1.3s
+AT 9.5s
+  Tim unequip chi sword
+END 10s

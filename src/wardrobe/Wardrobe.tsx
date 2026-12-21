@@ -1,3 +1,4 @@
+import { ChiButtons } from '../components/common'
 import { download } from '../storage/files'
 import { source } from '../blockbench/models'
 import { zipSync, strToU8 } from 'fflate'
@@ -18,7 +19,7 @@ import {
 } from 'lucide-react'
 import { useS, edit, inform, patch } from '../stores/studio'
 import { clip } from '../schemas/project'
-import { parseModel } from '../blockbench/models'
+import { parseModel, hasChiRig } from '../blockbench/models'
 import {
   sets,
   clear,
@@ -46,6 +47,7 @@ const icons = {
   armor: ShieldCheck,
   shield: Shield,
   sword: Sword,
+  chi_sword: Sword,
   glasses: Glasses,
   backpack: Backpack,
   boots: Footprints,
@@ -65,9 +67,10 @@ export function Wardrobe() {
     [connected, setConnected] = useState(false)
   const local = ['localhost', '127.0.0.1'].includes(location.hostname)
   const collection = names.filter((n) => !n.startsWith('custom_'))
+  const modelKey = (n: string) => (n === 'chi_sword' ? n : 'wear_' + n)
   function exportAll() {
     const files = Object.fromEntries(
-      collection.map((n) => ['wear_' + n + '.bbmodel', strToU8(source('wear_' + n))])
+      collection.map((n) => [modelKey(n) + '.bbmodel', strToU8(source(modelKey(n)))])
     )
     download(
       'Blockstory-Wardrobe.zip',
@@ -155,12 +158,14 @@ export function Wardrobe() {
       const model = await file.text()
       const parsed = parseModel(model)
       const native = String(JSON.parse(model).name || file.name).replace(/\.bbmodel$/i, '')
-      const item = collection.find((n) => 'wear_' + n === native)
+      const item = hasChiRig(parsed) ? 'chi_sword' : collection.find((n) => modelKey(n) === native)
       if (item) {
         if (
-          !parsed.groups.some((g) =>
-            /^(head|chest|(arm|hand|elbow|grip|leg|knee|foot)[01])$/.test(g.name)
-          )
+          item === 'chi_sword'
+            ? !hasChiRig(parsed)
+            : !parsed.groups.some((g) =>
+                /^(head|chest|(arm|hand|elbow|grip|leg|knee|foot)[01])$/.test(g.name)
+              )
         )
           throw Error('Keep the original wearable joint names.')
         apply({ [items[item][0]]: { item, color: items[item][1], model, label: item } }, native)
@@ -220,6 +225,26 @@ export function Wardrobe() {
           )
         })}
       </div>
+      <section>
+        <div>
+          <strong>Meridian</strong>
+          <button
+            onClick={() =>
+              current.weapon?.item === 'chi_sword'
+                ? remove('weapon')
+                : apply(wear('chi_sword'), 'Equip Chi sword')
+            }
+          >
+            {current.weapon?.item === 'chi_sword' ? 'Unequip Chi sword' : 'Equip Chi sword'}
+          </button>
+        </div>
+        {current.weapon?.item === 'chi_sword' && (
+          <>
+            <small>Add a movie cue at {t.toFixed(2)} s</small>
+            <ChiButtons id={actor.id} />
+          </>
+        )}
+      </section>
       <section
         onDragOver={(e) => e.preventDefault()}
         onDrop={(e) => {
@@ -236,7 +261,7 @@ export function Wardrobe() {
           ([k, v]) =>
             v && (
               <div key={k}>
-                {v.label || v.item}
+                {v.item === 'chi_sword' ? 'Chi sword' : v.label || v.item}
                 {!v.model && (
                   <input
                     type="color"
@@ -259,7 +284,7 @@ export function Wardrobe() {
           <button onClick={() => patch({ dialog: 'Blockbench', playing: false })}>Open</button>
         </div>
         <div>
-          <button onClick={exportAll}>Download 18 models</button>
+          <button onClick={exportAll}>Download {collection.length} models</button>
           {local && (
             <button disabled={busy} onClick={() => bridge('status')}>
               Connect
@@ -334,7 +359,7 @@ export function Wardrobe() {
                 }
               >
                 <Icon size={17} color="#d9e7f6" fill={items[n][1]} />
-                {n}
+                {n === 'chi_sword' ? 'Chi sword' : n}
               </button>
             )
           })}

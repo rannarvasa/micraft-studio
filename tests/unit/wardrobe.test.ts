@@ -22,13 +22,24 @@ it('layers wardrobe changes and seeks backward across a project save', () => {
 })
 import { names } from '../../src/wardrobe/catalog'
 import { builtin } from '../../src/blockbench/models'
-it('embeds all 18 MCP wearables with joint groups and local textures', () => {
+it('embeds all 19 MCP wearables with joint groups and local textures', () => {
   const collection = names.filter((n) => !n.startsWith('custom_'))
-  expect(collection.length).toBe(18)
+  expect(collection.length).toBe(19)
   for (const n of collection) {
-    const m = builtin('wear_' + n)
+    const m = builtin(n === 'chi_sword' ? n : 'wear_' + n)
     expect(m.textures[0].source.startsWith('data:image/png')).toBe(true)
     expect(m.groups.length).toBeGreaterThan(0)
+    if (n === 'chi_sword') {
+      expect(m.groups.map((g) => g.name).sort()).toEqual([
+        'grip0',
+        'sparkL',
+        'sparkR',
+        'wardL',
+        'wardR',
+        'zenith',
+      ])
+      continue
+    }
     expect(
       m.groups.every((g) => /^(head|chest|(arm|elbow|hand|grip|leg|knee|foot)[01])$/.test(g.name))
     ).toBe(true)

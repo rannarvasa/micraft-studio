@@ -1,3 +1,7 @@
+import { chime } from './chi'
+import { groups } from '../../extensions/catalog'
+import { outfitAt } from '../../wardrobe/catalog'
+import type { Clip } from '../../schemas/project'
 import { groove } from './groove'
 import type { Project, Entity } from '../../schemas/project'
 import { rng } from '../core/blocks'
@@ -37,24 +41,27 @@ function source(ctx: BaseAudioContext, e: Entity) {
   if (cache.size > 10) cache.delete(cache.keys().next().value!)
   return data
 }
-export const hasAudio = (p: Project) =>
-  p.clips.some((c) => c.action === 'audio' && !c.disabled && !p.muted.includes(c.track))
+const audible = (p: Project, c: Clip) =>
+  !c.disabled &&
+  !p.muted.includes(c.track) &&
+  (c.action === 'audio' ||
+    (groups.Chi.includes(c.action) &&
+      c.params.volume !== 0 &&
+      (p.entities.some((e) => e.id === c.track && e.asset === 'chi_sword') ||
+        outfitAt(p.clips, c.track, c.start).weapon?.item === 'chi_sword')))
+export const hasAudio = (p: Project) => p.clips.some((c) => audible(p, c))
 export async function mixdown(p: Project, from: number, duration: number) {
   const ctx = new OfflineAudioContext(2, Math.ceil(duration * rate), rate)
   for (const c of p.clips) {
-    if (
-      c.action !== 'audio' ||
-      c.disabled ||
-      p.muted.includes(c.track) ||
-      c.start >= from + duration ||
-      c.start + c.duration <= from
-    )
-      continue
+    if (!audible(p, c) || c.start >= from + duration || c.start + c.duration <= from) continue
     const e = p.entities.find((e) => e.id === c.track)
     if (!e) continue
     const s = ctx.createBufferSource(),
       g = ctx.createGain()
-    s.buffer = await source(ctx, e)
+    const chi = groups.Chi.includes(c.action)
+    s.buffer = chi ? chime(ctx, c.action) : await source(ctx, e)
+    const speed = chi ? s.buffer.duration / (c.span || c.duration) : 1
+    s.playbackRate.value = speed
     s.loop = ['forest_audio', 'groove_audio'].includes(e.asset)
     s.connect(g)
     const pan = ctx.createStereoPanner(),
@@ -88,7 +95,8 @@ export async function mixdown(p: Project, from: number, duration: number) {
       if (end - fade > start) g.gain.setValueAtTime(vol, end - fade)
       g.gain.linearRampToValueAtTime(0, end)
     }
-    s.start(start, offset + c.offset, end - start)
+    s.start(start, (offset + c.offset) * speed, (end - start) * speed)
+    s.stop(end)
   }
   return ctx.startRendering()
 }

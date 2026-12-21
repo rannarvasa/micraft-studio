@@ -3,7 +3,7 @@ import { commands, actions, shots, environments, effects, props } from '../exten
 import { evaluate } from '../timeline/evaluate'
 import type { Missing } from '../scripting/compiler'
 import { modules } from '../extensions/sdk'
-const engine = '2.3.0'
+const engine = '2.5.0'
 export function registry(p: Project) {
   const ids = [
     ...new Set([
@@ -25,7 +25,8 @@ export function registry(p: Project) {
       ex = p.extensions.find((e) => e.id === id),
       code = category === 'animation' ? modules.get(name) : undefined
     const examples: Record<string, string> = {
-      animation: 'Tim ' + name + ' DURATION 2s',
+      animation:
+        (name.startsWith('chi_') ? 'Tim equip chi sword\n' : '') + 'Tim ' + name + ' DURATION 2s',
       camera: 'CAMERA ' + name + ' Tim',
       object: 'SPAWN ' + name + ' AT 0 0 0',
       environment: 'WORLD ' + name + ' SEED 42',

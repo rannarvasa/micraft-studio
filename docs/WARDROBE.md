@@ -24,13 +24,13 @@ For a script use AT 0s, AT 3s and so on before each group. Presets are civilian,
 
 Use Blockbench accessories at the bottom of the tab. Choose a mount before importing a cube .bbmodel up to 1.5 MB with embedded PNG textures. The largest dimension is scaled to the selected mount. Adjust the model in Blockbench to refine the proportions. Import the sword from examples/blockbench as a first test. Custom imports are rigid hats, back pieces or handheld equipment. Native layers such as sleeves and trousers are assembled from separate joint-bound pieces. Capes swing procedurally. Extreme poses may intersect. Fit is designed for Pixel characters. Other rigs, bulky hairstyles, and painted skin details can show through.
 
-## Blockbench MCP in version 2.3.1
+## Blockbench MCP in version 2.5
 
-All 18 built-in pieces use editable Blockbench projects from examples/blockbench/wear_*.bbmodel. The offline build includes them. Use **Wardrobe → Blockbench MCP → Download 18 models** for the collection. The separate main Blockbench gallery holds the 14 character and prop models.
+Wardrobe includes the [Meridian Chi sword](MERIDIAN.md) and 18 additional pieces from examples/blockbench/wear_*.bbmodel. The offline build includes them. Use **Wardrobe → Blockbench MCP → Download 19 models** for the collection. The separate main Blockbench gallery holds the 15 character and prop models.
 
 For live changes run the downloaded studio and load the plugin following [Blockbench setup](BLOCKBENCH.md). In Blockbench open a wearable and edit the existing cubes. Keep the wear_ project name and joint group names. Choose **Connect** in Wardrobe and then **Pull wearable**. This equips a copy at the playhead. The hosted preview supports downloads and file import. No desktop bridge runs on the hosted preview.
 
-To rebuild the 18 files through MCP, use a clean desktop session with the plugin loaded and no studio server running. From the studio folder run `node scripts/model-source/create.mjs wardrobe`. Use `wear_hoodie` for one piece or `all` for all 32 models. The command writes to a fresh directory. Geometry and texture recipes are in scripts/model-source/wardrobe.json and wearables.mjs. The studio packs the returned .bbmodel files when building. The first three eight-pixel tiles of a stock wearable are reserved for recoloring. A pulled model uses its own texture.
+To rebuild the 19 files through MCP, use a clean desktop session with the plugin loaded and no studio server running. From the studio folder run `node scripts/model-source/create.mjs wardrobe`. Use `wear_hoodie` for one piece or `all` for all 33 models. The command writes to a fresh directory. Geometry and texture recipes are in scripts/model-source/wardrobe.json and wearables.mjs. The studio packs the returned .bbmodel files when building. The first three eight-pixel tiles of a stock wearable are reserved for recoloring. A pulled model uses its own texture.
 
 ## Knight armor in 2.4
 

@@ -1,9 +1,10 @@
-import { instruction } from '../wardrobe/catalog'
+import { instruction, outfitAt } from '../wardrobe/catalog'
 import { route, lengthOf } from '../engine/physics/motion'
 import { worldBlocks } from '../engine/world/forest'
 import { english, lex } from './interpreter'
 import {
   actions,
+  chiCues,
   effects,
   groups,
   environments,
@@ -323,7 +324,8 @@ export function compile(
       tok.unshift(val)
     }
     const duration = opt('duration'),
-      ease = lower(opt('ease') || 'linear')
+      specifiedEase = opt('ease'),
+      ease = lower(specifiedEase || 'linear')
     if (!eases.includes(ease)) throw Error('Unknown easing ' + ease)
     let d =
       lower(duration) === 'span' ? Math.max(0.1, last - t) : duration ? num(duration, 0.01, 7200) : 2
@@ -414,6 +416,11 @@ export function compile(
         more.wardrobe = instruction(a, tok.splice(0).join(' '))
         a = 'wardrobe'
         d = 0.15
+      } else if (groups.Chi.includes(a)) {
+        if (e.asset !== 'chi_sword' && outfitAt(p.clips, track, t).weapon?.item !== 'chi_sword')
+          throw Error('Select a Chi sword or equip one first. Try Tim equip chi sword.')
+        if (!duration) d = chiCues[a][1]
+        if (!specifiedEase) more.ease = 'sine'
       } else if (['bounce', 'shatter'].includes(a)) {
         if (!['object', 'model'].includes(e.kind)) throw Error('Select a prop or model first.')
         if (!duration) d = a === 'shatter' ? 3 : 4

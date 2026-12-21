@@ -70,3 +70,12 @@ Added independent sword and shield toggles and combined equip and unequip comman
 ## 2.4.2 Wardrobe removal
 
 Added explicit Unequip actions and an optional Whole movie scope. Production build, 27 unit tests and three focused Chromium tests passed including all 18 built-in item toggles. Verified identical shield-only frames before equipping and after removing a sword and shirt.
+
+## 2.5.0 Meridian · Five Blades
+
+The Chi sword is available as an independent prop and a removable wardrobe weapon. A separate playhead clip drives each split, recall, crescent slash, orbiting guard and radial burst. The two new example movies cover prop and character use. The 2.5 launcher opens the showcase with a separate session key. Existing named projects and previous launcher sessions remain available.
+
+- Built chi_sword.bbmodel from scripts/model-source/chi.mjs through the bundled BlockBenchMCP 1.11.2 and Blockbench Desktop 5.2.4. Reopened it in an isolated desktop and confirmed 296 cuboids, six groups, an embedded 128 × 128 texture and the split_and_recall animation. Verified the two flank blades and two daggers separate to opposite sides in the native glTF export.
+- Ran npm test (32 passed), npm run build and npm run test:e2e in Chromium with WebGL 2 (12 passed, one conditional live test skipped). The skipped desktop test passed separately with BB_LIVE=1 using this sword for native and animated glTF pulls. Covered offline reload, reimport, wardrobe removal and the two new examples.
+- Compared eight showcase frames, six equipped frames and five earlier sword-story frames on repeated and reverse playback. All were identical at each sampled time. Checked signal levels for all five cues and decoded a 336-frame 1280 × 720 Draft export at 24 fps with 48 kHz audio after converting WebM to H.264/AAC.
+- The native animation contains the split and recall. Studio adds the light effects, particles, orbit, crescent, burst and sound. Edits to native animation curves play through the animated glTF route. The Windows launcher has been packaged on Linux. Native Windows execution remains untested.

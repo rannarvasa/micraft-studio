@@ -47,9 +47,11 @@ export function direct(
     h = q.height ?? preset[a]?.[1] ?? 1.75
   let y =
     entity?.kind === 'object'
-      ? entity.asset === 'sword'
-        ? -0.56
-        : 0.46
+      ? entity.asset === 'chi_sword'
+        ? 0.73
+        : entity.asset === 'sword'
+          ? -0.56
+          : 0.46
       : ['close_up', 'extreme_close_up', 'dialogue_shot'].includes(a)
         ? 1.78
         : a === 'medium_shot'

@@ -8,6 +8,8 @@ for (const example of [
   'night-groove/night-groove',
   'wardrobe/costumes',
   'knight/armor',
+  'meridian/meridian',
+  'meridian/guardian',
 ]) {
   const prefix = 'examples/' + example
   const { project: p } = compile(readFileSync(prefix + '.blockscript', 'utf8'), blank())

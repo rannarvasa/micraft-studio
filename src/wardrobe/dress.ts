@@ -1,3 +1,6 @@
+import { createChi } from '../engine/effects/chi'
+import type { Clip } from '../schemas/project'
+import { active, phase } from '../timeline/evaluate'
 import { finish } from './finish'
 import * as T from 'three'
 import { part } from '../engine/core/blocks'
@@ -37,7 +40,13 @@ export function dress(r: Rig, inventory: Wear[], pixel: boolean) {
       g.add(model)
       ready.push(model.userData.ready)
     }
-    if (!n.startsWith('custom_')) {
+    const chi = n === 'chi_sword' ? createChi(w.model, c) : undefined
+    if (chi) {
+      const socket = mount(r.arms[0].grip, 0, 0, 0.027)
+      socket.scale.setScalar(0.82)
+      socket.add(chi.root)
+      ready.push(chi.root.userData.ready)
+    } else if (!n.startsWith('custom_')) {
       const native = w.model ? parseModel(w.model) : builtin('wear_' + n)
       const { root, joints } = buildModel(
         native,
@@ -70,8 +79,8 @@ export function dress(r: Rig, inventory: Wear[], pixel: boolean) {
         socket.add(g)
       }
     }
-    return (active: Change, t: number) => {
-      const current = active[items[n][0]]
+    return (outfit: Change, t: number, clips: Clip[], id: string) => {
+      const current = outfit[items[n][0]]
       for (const g of nodes)
         g.visible =
           current?.item === n &&
@@ -80,9 +89,21 @@ export function dress(r: Rig, inventory: Wear[], pixel: boolean) {
           current.trim === w.trim &&
           current.roughness === w.roughness &&
           current.metalness === w.metalness
+      if (chi && nodes[0].visible) {
+        const swing = clips.findLast((c) => c.track === id && c.action === 'sword_swing' && active(c, t))
+        const f = swing ? Math.sin(Math.PI * phase(swing, t)) : 0
+        // Keep the edge facing out, anchored to the animated hand on either rig.
+        const tilt = new T.Quaternion().setFromEuler(new T.Euler(0.24 + f * 0.94, 0, 0.45 + 0.52 * f))
+        nodes[0].quaternion
+          .copy(r.arms[0].grip.getWorldQuaternion(new T.Quaternion()).invert())
+          .multiply(r.root.getWorldQuaternion(new T.Quaternion()))
+          .multiply(tilt)
+        chi.update(clips, id, t)
+      }
       if (cape) cape.rotation.x = 0.36 + 0.1 * Math.sin(t * 4) + 0.14 * Math.abs(r.torso.rotation.y)
     }
   })
   r.root.userData.ready = Promise.all(ready)
-  return (active: Change, t: number) => layers.forEach((update) => update(active, t))
+  return (outfit: Change, t: number, clips: Clip[], id: string) =>
+    layers.forEach((update) => update(outfit, t, clips, id))
 }

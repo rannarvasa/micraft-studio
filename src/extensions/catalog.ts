@@ -4,11 +4,19 @@ export const label = (s: string) =>
     .replace(/_/g, ' ')
     .replace(/([a-z])([A-Z])/g, '$1 $2')
     .replace(/^./, (m) => m.toUpperCase())
+export const chiCues: Record<string, [string, number]> = {
+  chi_split: ['Split into five', 1.2],
+  chi_recall: ['Recall', 1],
+  chi_arc: ['Crescent slash', 1.35],
+  chi_orbit: ['Orbiting guard', 3],
+  chi_burst: ['Radial burst', 1.6],
+}
 export const groups = {
   Movement: words(
     'idle walk run sprint jump double_jump fall land turn_left turn_right walk_backward crouch crawl climb swim'
   ),
   Interaction: words('sit stand drink wave point pickup drop push pull carry open close look_at reach'),
+  Chi: Object.keys(chiCues),
   Combat: words('punch kick dodge sword_swing block knockback defeat'),
   Emotion: words('happy sad angry scared surprised confused curious excited tired'),
   Special: words('celebrate dance spin levitate fly transform power_up hero stop'),
@@ -18,7 +26,7 @@ export const environments = words(
   'forest grassland village mountains river desert snowfield cave floating_island rooftop empty'
 )
 export const props = words(
-  'sword stone tree mushroom chest crystal bridge rock lantern flower house chair cup'
+  'sword chi_sword stone tree mushroom chest crystal bridge rock lantern flower house chair cup'
 )
 export const shots = words(
   'auto wide_shot follow close_up orbit tracking first_person third_person dolly crane pan tilt zoom shake cut path establishing_shot medium_shot extreme_close_up over_the_shoulder hero_shot low_angle high_angle chase_shot dialogue_shot dramatic_reveal'
@@ -61,6 +69,8 @@ export const commands = [
   'Tim pickup Sword',
   'Tim wear red hoodie',
   'Tim wear knight outfit',
+  'Tim equip chi sword',
+  ...groups.Chi.map((a) => 'Tim ' + a),
   'Tim equip iron armor',
   'Tim remove helmet',
   'Tim say "Hello"',

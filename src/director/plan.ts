@@ -5,7 +5,7 @@ import type { Project } from '../schemas/project'
 
 // Translate only the conversational subset. All editing still goes through the compiler.
 export function plan(raw: string, p: Project, at: number, id: string) {
-  if (/[\n"]/.test(raw)) return
+  if (/[\n"]|\bchi[ _]/i.test(raw)) return
   if (/\b(?:equip|unequip|remove|wear)\s+(sword|shield)\s+(and|&)\s+(sword|shield)\s*\.?$/i.test(raw))
     return
   const actors = p.entities.filter((e) => e.kind === 'character')

@@ -161,4 +161,6 @@ New Tim actors use the Pixel rig. Choose the Studio rig for articulated joints a
 
 The top-bar Blockbench panel imports the skin and model files. Once added to the project, a static prop or an imported model can be moved by its object name.
 
+For the five-blade sword, use `Tim equip chi sword` followed by `Tim chi_split`. See [Meridian](MERIDIAN.md) for recall, crescent, orbit and burst cues.
+
 For wear, equip, remove and unequip commands, see [Wardrobe](WARDROBE.md).

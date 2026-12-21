@@ -37,7 +37,7 @@ const server = createServer((req, res) => {
   }
 })
 server.listen(port, host, () => {
-  const url = 'http://127.0.0.1:' + port + '/studio-2.4.2.html'
+  const url = 'http://127.0.0.1:' + port + '/studio-2.5.html'
   console.log('Blockstory Studio is ready at ' + url)
   if (process.argv.includes('--open') && process.platform === 'win32')
     spawn('cmd.exe', ['/c', 'start', '', url], { stdio: 'ignore', windowsHide: true })

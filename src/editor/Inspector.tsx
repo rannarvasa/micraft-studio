@@ -1,3 +1,4 @@
+import { ChiButtons } from '../components/common'
 import { loadSkin } from '../blockbench/Panel'
 import * as I from 'lucide-react'
 import { useState } from 'react'
@@ -119,6 +120,13 @@ function Properties({ e }: { e: Entity }) {
           <I.Ellipsis size={18} />
         </Menu>
       </div>
+      {e.asset === 'chi_sword' && (
+        <Fold title="Sword chi">
+          <div className="ward">
+            <ChiButtons id={e.id} />
+          </div>
+        </Fold>
+      )}
       {e.kind !== 'audio' && (
         <Fold
           title="Transform"
@@ -410,9 +418,11 @@ export function ClipPanel({ c }: { c: Clip }) {
       ? shots
       : c.track === 'effects'
         ? effects
-        : actions.includes(c.action)
-          ? actions
-          : [c.action]
+        : groups.Chi.includes(c.action)
+          ? groups.Chi
+          : actions.includes(c.action)
+            ? actions
+            : [c.action]
   return (
     <>
       <div className="identity row">
@@ -471,7 +481,7 @@ export function ClipPanel({ c }: { c: Clip }) {
         )}
       </Fold>
       <Fold title="Parameters">
-        {(c.color || c.track === 'effects') && (
+        {(c.color || c.track === 'effects' || groups.Chi.includes(c.action)) && (
           <Field title="Color">
             <Swatch value={c.color || '#30eaff'} onChange={(color) => set({ color })} />
           </Field>
@@ -479,15 +489,17 @@ export function ClipPanel({ c }: { c: Clip }) {
         {[
           ...new Set([
             ...Object.keys(c.params),
-            ...(c.track === 'effects'
-              ? ['density', 'size', 'rate', 'direction', 'intensity']
-              : c.track === 'camera'
-                ? ['distance', 'height', 'angle', 'fov']
-                : c.action === 'audio'
-                  ? ['volume', 'fade', 'duck', 'pan']
-                  : c.action === 'dance'
-                    ? ['bpm', 'style', 'speed']
-                    : ['speed']),
+            ...(groups.Chi.includes(c.action)
+              ? ['intensity', 'volume', 'pan']
+              : c.track === 'effects'
+                ? ['density', 'size', 'rate', 'direction', 'intensity']
+                : c.track === 'camera'
+                  ? ['distance', 'height', 'angle', 'fov']
+                  : c.action === 'audio'
+                    ? ['volume', 'fade', 'duck', 'pan']
+                    : c.action === 'dance'
+                      ? ['bpm', 'style', 'speed']
+                      : ['speed']),
           ]),
         ]
           .filter((k) => !['key', 'relative', 'hold'].includes(k))

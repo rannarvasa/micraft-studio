@@ -1,3 +1,4 @@
+import { createChi } from '../effects/chi'
 import { dress } from '../../wardrobe/dress'
 import { outfitAt, type Wear } from '../../wardrobe/catalog'
 import { buildModel, parseModel } from '../../blockbench/models'
@@ -23,6 +24,7 @@ import { direct } from '../camera/movie'
 export type Mode = 'select' | 'translate' | 'rotate' | 'scale' | 'hand'
 type Actor = {
   root: T.Group
+  chi?: ReturnType<typeof createChi>
   rig?: Rig
   dress?: ReturnType<typeof dress>
   signature: string
@@ -210,11 +212,21 @@ export class Stage {
       rig = e.kind === 'character' ? tim(e.look!) : undefined
     root.userData.actor = e.id
     if (rig) root.add(rig.root)
-    if (e.kind === 'object') root.add(prop(e.asset, e.color))
+    const chi =
+      e.kind === 'object' && e.asset === 'chi_sword'
+        ? createChi(
+            e.data
+              ? strFromU8(Uint8Array.from(atob(e.data.split(',')[1]), (c) => c.charCodeAt(0)))
+              : undefined,
+            e.color
+          )
+        : undefined
+    if (e.kind === 'object') root.add(chi?.root ?? prop(e.asset, e.color))
     const shade = shadow(this.scene, 0, 0, rig ? 2.22 : 2.91, rig ? 1.23 : 2.12)
     const actor: Actor = {
       root,
       rig,
+      chi,
       signature,
       dress: rig && inventory.length ? dress(rig, inventory, e.look?.rig === 'Pixel') : undefined,
       shade,
@@ -360,7 +372,8 @@ export class Stage {
         if (obj.name === 'Glow') obj.visible = p.settings.bloom
       })
       if (rig) animate(rig, k, f, p, t)
-      actor.dress?.(p.muted.includes(e.id) ? {} : outfitAt(p.clips, e.id, t), t)
+      actor.chi?.update(f.clips, e.id, t)
+      actor.dress?.(p.muted.includes(e.id) ? {} : outfitAt(p.clips, e.id, t), t, f.clips, e.id)
       if (actor.mixer) actor.mixer.setTime(t)
     }
     for (const [id, k] of f.states)
@@ -377,7 +390,8 @@ export class Stage {
           if (p.entities.find((x) => x.id === id)?.asset === 'cup') {
             const tip = drinking ? Math.sin(Math.PI * phase(drinking, t)) : 0
             item.rotation.set(-0.8 * tip, owner.rot[1] * rad, 0, 'YXZ')
-          } else item.rotation.set(0.11, owner.rot[1] * rad * 0.3, u * 3.9, 'YXZ')
+          } else if (this.actors.get(id)?.chi) item.rotation.set(0.18, owner.rot[1] * rad, 0.45, 'YXZ')
+          else item.rotation.set(0.11, owner.rot[1] * rad * 0.3, u * 3.9, 'YXZ')
         }
       }
     this.fx.update(f, p, t)

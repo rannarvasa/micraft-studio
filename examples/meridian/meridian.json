@@ -1,0 +1,217 @@
+{
+  "version": 1,
+  "id": "a1785ba1-60df-4d51-ae2a-0734098e5dad",
+  "name": "Meridian • Five Blades",
+  "description": "",
+  "duration": 14,
+  "fps": 30,
+  "world": {
+    "preset": "empty",
+    "seed": 52,
+    "size": 38,
+    "terrain": 1,
+    "trees": 1,
+    "grass": 1,
+    "rocks": 1,
+    "water": -0.3,
+    "buildings": 1,
+    "time": "night",
+    "weather": "clear",
+    "light": 1.45,
+    "wind": 1
+  },
+  "entities": [
+    {
+      "id": "481f8617-04f2-49d3-8443-9e19be81332d",
+      "name": "Meridian",
+      "kind": "object",
+      "asset": "chi_sword",
+      "pos": [
+        0,
+        2.35,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "visible": true,
+      "group": "",
+      "ground": true,
+      "solid": false,
+      "fov": 42,
+      "volume": 1
+    }
+  ],
+  "clips": [
+    {
+      "id": "09bef963-b30c-488c-833c-9a24c625725f",
+      "track": "effects",
+      "action": "floating_particles",
+      "start": 0,
+      "duration": 14,
+      "to": [
+        0,
+        1.26,
+        -2.5
+      ],
+      "ease": "linear",
+      "color": "#76cde8",
+      "params": {
+        "size": 0.43,
+        "density": 235
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "8c2918b8-6b5a-4525-8f35-40f9a65776df",
+      "track": "camera",
+      "action": "orbit",
+      "start": 0,
+      "duration": 4.4,
+      "target": "481f8617-04f2-49d3-8443-9e19be81332d",
+      "ease": "sine",
+      "params": {
+        "height": 1.14,
+        "distance": 3.32,
+        "angle": 54
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "67b8d66d-1fb7-43c5-9226-c44669f88738",
+      "track": "481f8617-04f2-49d3-8443-9e19be81332d",
+      "action": "chi_split",
+      "start": 1.6,
+      "duration": 1.45,
+      "ease": "sine",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "909eba08-89b0-4065-af46-5c6c4cfc7320",
+      "track": "camera",
+      "action": "orbit",
+      "start": 4.4,
+      "duration": 3.2,
+      "target": "481f8617-04f2-49d3-8443-9e19be81332d",
+      "ease": "linear",
+      "params": {
+        "height": 1.54,
+        "distance": 4.12,
+        "angle": -32
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "9348193b-47be-451d-af57-7574e55778f0",
+      "track": "481f8617-04f2-49d3-8443-9e19be81332d",
+      "action": "chi_orbit",
+      "start": 4.4,
+      "duration": 3.2,
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "7bea7ad6-02ac-408e-8646-15f5decce984",
+      "track": "camera",
+      "action": "orbit",
+      "start": 7.6,
+      "duration": 3.8,
+      "target": "481f8617-04f2-49d3-8443-9e19be81332d",
+      "ease": "linear",
+      "params": {
+        "height": 0.88,
+        "distance": 3.94,
+        "angle": 38
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "f67a2502-405e-4d44-90f6-9ef3710d34d4",
+      "track": "481f8617-04f2-49d3-8443-9e19be81332d",
+      "action": "chi_arc",
+      "start": 7.8,
+      "duration": 1.4,
+      "ease": "sine",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "a3180814-4796-43a7-ac03-a65040de0811",
+      "track": "481f8617-04f2-49d3-8443-9e19be81332d",
+      "action": "chi_burst",
+      "start": 9.5,
+      "duration": 1.85,
+      "ease": "sine",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "c4c6b166-b926-4f18-999d-9b64b0592308",
+      "track": "camera",
+      "action": "orbit",
+      "start": 11.4,
+      "duration": 2.6,
+      "target": "481f8617-04f2-49d3-8443-9e19be81332d",
+      "ease": "sine",
+      "params": {
+        "height": 1.18,
+        "distance": 3.26,
+        "angle": -30
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "d6aa94cc-e146-4e64-a56a-30d22138fe0c",
+      "track": "481f8617-04f2-49d3-8443-9e19be81332d",
+      "action": "chi_recall",
+      "start": 11.7,
+      "duration": 1.25,
+      "ease": "sine",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    }
+  ],
+  "muted": [],
+  "locked": [],
+  "extensions": [],
+  "script": "SCENE \"Meridian • Five Blades\"\nWORLD empty SEED 52\nTIME night\nLIGHT 1.45\nSPAWN chi_sword AS Meridian AT 0 2.35 0\nAT 0s\n  EFFECT floating_particles AT 0 1.26 -2.5 COLOR #76cde8 SIZE 0.43 DENSITY 235 DURATION 14s\n  CAMERA orbit Meridian DISTANCE 3.32 ANGLE 54 HEIGHT 1.14 DURATION 4.4s EASE sine\nAT 1.6s\n  Meridian chi_split DURATION 1.45s\nAT 4.4s\n  CAMERA orbit Meridian DISTANCE 4.12 ANGLE -32 HEIGHT 1.54 DURATION 3.2s\n  Meridian chi_orbit DURATION 3.2s EASE linear\nAT 7.6s\n  CAMERA orbit Meridian DISTANCE 3.94 ANGLE 38 HEIGHT 0.88 DURATION 3.8s\nAT 7.8s\n  Meridian chi_arc DURATION 1.4s\nAT 9.5s\n  Meridian chi_burst DURATION 1.85s\nAT 11.4s\n  CAMERA orbit Meridian DISTANCE 3.26 ANGLE -30 HEIGHT 1.18 DURATION 2.6s EASE sine\nAT 11.7s\n  Meridian chi_recall DURATION 1.25s\nEND 14s\n",
+  "memory": {
+    "history": [],
+    "inventory": {},
+    "locations": {},
+    "relationships": [],
+    "events": [],
+    "worldChanges": [],
+    "states": {}
+  },
+  "settings": {
+    "bloom": true,
+    "vignette": true,
+    "saturation": 1,
+    "quality": "Standard",
+    "subtitles": true,
+    "bubbles": false,
+    "lipSync": true,
+    "dof": false,
+    "ao": true
+  }
+}

@@ -1,0 +1,24 @@
+SCENE "Meridian • Five Blades"
+WORLD empty SEED 52
+TIME night
+LIGHT 1.45
+SPAWN chi_sword AS Meridian AT 0 2.35 0
+AT 0s
+  EFFECT floating_particles AT 0 1.26 -2.5 COLOR #76cde8 SIZE 0.43 DENSITY 235 DURATION 14s
+  CAMERA orbit Meridian DISTANCE 3.32 ANGLE 54 HEIGHT 1.14 DURATION 4.4s EASE sine
+AT 1.6s
+  Meridian chi_split DURATION 1.45s
+AT 4.4s
+  CAMERA orbit Meridian DISTANCE 4.12 ANGLE -32 HEIGHT 1.54 DURATION 3.2s
+  Meridian chi_orbit DURATION 3.2s EASE linear
+AT 7.6s
+  CAMERA orbit Meridian DISTANCE 3.94 ANGLE 38 HEIGHT 0.88 DURATION 3.8s
+AT 7.8s
+  Meridian chi_arc DURATION 1.4s
+AT 9.5s
+  Meridian chi_burst DURATION 1.85s
+AT 11.4s
+  CAMERA orbit Meridian DISTANCE 3.26 ANGLE -30 HEIGHT 1.18 DURATION 2.6s EASE sine
+AT 11.7s
+  Meridian chi_recall DURATION 1.25s
+END 14s
