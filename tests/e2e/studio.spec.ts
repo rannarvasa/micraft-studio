@@ -9,7 +9,7 @@ async function cmd(p: Page, s: string) {
   await input.press('Enter')
 }
 async function start(p: Page) {
-  await p.goto('/')
+  await p.goto('/index.html')
   await expect(p.locator('.screen canvas')).toBeVisible()
   await p.waitForFunction(() => document.querySelector('canvas')!.width > 300)
   await p.evaluate(() => navigator.serviceWorker.ready.then(() => true))
@@ -391,7 +391,7 @@ test('offline Meridian preview, equipped effects and Blockbench reimport', async
 }) => {
   const errors: string[] = []
   p.on('pageerror', (e) => errors.push(e.message))
-  await p.goto('/studio-2.5.html')
+  await p.goto('/')
   await expect(p.locator('.project')).toContainText('Five Blades')
   await p.evaluate(() => navigator.serviceWorker.ready.then(() => true))
   await context.setOffline(true)

@@ -14,7 +14,7 @@ import {
   type Vec,
 } from '../schemas/project'
 import { compile, ScriptError, type Missing } from '../scripting/compiler'
-import { persist, restore, saveNamed } from '../storage/files'
+import { currentLauncher as showSword, persist, restore, saveNamed } from '../storage/files'
 import { clamp, evaluate, locomotion } from '../timeline/evaluate'
 import type { Mode, Stage } from '../engine/rendering/stage'
 import demo from '../../examples/sword-discovery/lost-sword.json'
@@ -24,7 +24,6 @@ export const movie = () => migrate(demo)
 import dance from '../../examples/night-groove/night-groove.json'
 export const danceMovie = () => migrate(dance)
 import meridian from '../../examples/meridian/meridian.json'
-const showSword = globalThis.location?.pathname.endsWith('/studio-2.5.html') ?? false
 const start = showSword ? migrate(meridian) : danceMovie()
 export type Dialog =
   | 'New project'

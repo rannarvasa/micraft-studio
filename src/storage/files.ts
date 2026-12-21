@@ -67,7 +67,8 @@ export function pick(accept: string, onFile: (file: File) => unknown, fail: (s: 
 }
 export type Session = { p: Project; t: number; id: string }
 // The upgrade link leaves the original URL's autosave available.
-const sessionKey = globalThis.location?.pathname.endsWith('/studio-2.5.html')
+export const currentLauncher = ['/', '/studio-2.5.html'].includes(globalThis.location?.pathname ?? '')
+const sessionKey = currentLauncher
   ? 'session:2.5'
   : globalThis.location?.pathname.endsWith('/studio-2.4.2.html')
     ? 'session:2.3'

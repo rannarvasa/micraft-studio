@@ -8,7 +8,7 @@ Open **File → Open project → Tim’s Knight Armor** to see the new layered a
 
 Choose the **shirt icon** beside Inspector to open the [Wardrobe](docs/WARDROBE.md). For a demo open **File → Open project → Tim's Costume Changes**.
 
-A local 3D movie editor for modern Chromium browsers. Edit an articulated cast in a voxel world, animate by typing commands or moving timeline clips, and render without a sign-in or AI key. A fresh session at the root address opens Tim’s Rooftop Dance.
+A local 3D movie editor for modern Chromium browsers. Edit an articulated cast in a voxel world, animate by typing commands or moving timeline clips, and render without a sign-in or AI key. A fresh session at /index.html opens Tim’s Rooftop Dance.
 
 ## Start with a dance
 
@@ -71,4 +71,4 @@ The [rooftop dance](examples/night-groove/) includes the complete choreography a
 
 ## Browser upgrade 2.5
 
-Bookmark the launcher address ending in /studio-2.5.html. It opens the sword showcase on first use and keeps its own autosave. The 2.3 and 2.4 saves remain available at /studio-2.4.2.html. The original address ending in / still restores the previous session. Named saves are shared on the same browser profile, host and port. Avoid clearing site data as this can erase your projects.
+Bookmark the launcher address ending in /studio-2.5.html. It opens the sword showcase on first use and keeps its own autosave. The 2.3 and 2.4 saves remain available at /studio-2.4.2.html. The root address shares the 2.5 session. Open /index.html to restore the previous root session. Named saves are shared on the same browser profile, host and port. Avoid clearing site data as this can erase your projects.
