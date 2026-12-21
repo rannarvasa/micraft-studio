@@ -290,7 +290,7 @@ export function forest(w: World, draft: boolean) {
   key.shadow.bias = -0.0004
   root.add(key, ambient, fill)
   const fog = new T.FogExp2('#ffcf79', 0.059)
-  function update(t: number, time: string, weather: string, strength: number) {
+  function update(t: number, time: string, weather: string, strength: number, cinematic = false) {
     const night = time === 'night' || cave,
       day = time === 'day',
       dawn = time === 'dawn'
@@ -314,6 +314,15 @@ export function forest(w: World, draft: boolean) {
     ambient.groundColor.set(night ? '#47558a' : '#8e9ccf')
     ambient.intensity = (night ? 0.67 : 1.13) * strength
     fill.intensity = (night ? 0.29 : 1.47) * strength
+    const sunset = cinematic && !day && !night && weather !== 'rain'
+    key.position.set(-8, sunset ? 5 : 12, -7)
+    fill.color.set(sunset ? '#c5deff' : '#fff3f0')
+    if (sunset) {
+      key.intensity *= 1.48
+      fill.intensity *= 0.84
+      ambient.groundColor.set('#766a94')
+      fog.density *= 1.42
+    }
     sun.visible = rays.visible = !empty && !night && !day && weather !== 'rain'
     leafMeshes.forEach((m, i) => (m.position.x = w.wind * 0.067 * Math.sin(t * 1.63 + i * 3)))
     cloud.position.x = Math.sin(t * 0.04) * 6 * w.wind

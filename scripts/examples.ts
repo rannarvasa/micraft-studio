@@ -12,9 +12,14 @@ for (const example of [
   'meridian/guardian',
   'meridian/wield',
   'meridian/hero',
+  'meridian/stand',
 ]) {
   const prefix = 'examples/' + example
   const { project: p } = compile(readFileSync(prefix + '.blockscript', 'utf8'), blank())
+  if (example === 'meridian/stand') {
+    p.settings.quality = 'Cinematic'
+    p.settings.dof = true
+  }
   if (example.startsWith('sword')) p.description = 'Tim discovers a mysterious sword in a sunlit forest.'
   writeFileSync(prefix + '.json', JSON.stringify(p, null, 2))
 }

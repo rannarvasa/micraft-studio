@@ -91,3 +91,7 @@ Added the eight-second weapon_form action to Combat, a saved example and a dedic
 Built tim_hero (140 cubes, ten groups) and wear_aegis (248 cubes, nine groups) through BlockBenchMCP 1.11.2 in Blockbench Desktop 5.2.4. The Hero rig has its own atlas and named controls. Existing projects keep their original rig selection. Updated the reusable form with shape-preserving interpolation and synchronized blade trails, plus a continuous standalone swing.
 
 Checked nine preview poses without movie export. In Chromium, the blade tip moved at 3.100 and 3.108 units/s on the two sides of the old midpoint at 6.88 s, sampled 1 ms apart. The separate sword_swing check measured 1.431 and 1.432. Both reverse-seek position deltas were zero. Production build, 36 unit tests and three focused Chromium checks passed (offline Aegis and armor removal, offline Meridian reimport, previous knight armor). The linked YouTube footage was unavailable for a frame comparison. Facial and secondary movement is procedural, with no cloth or hair simulation.
+
+## Last Light
+Open /stand.html for the independent Last Light autosave. Reuse Tim battle_stance DURATION 4s before a weapon_form. Uses existing MCP Hero and Aegis models. Cinematic sunset adds low backlight and cool fill. Depth of field tracks the shot subject.
+Verified with npm test (36 passed), npm run build, npm run test:e2e -- --grep 'Last Light' (offline reload and wardrobe passed), nine viewport samples and preview HTML comparison. No movie export or full browser suite.

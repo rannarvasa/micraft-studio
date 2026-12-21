@@ -114,3 +114,31 @@ export function sampleForm(u: number) {
       n + (b[j] - n) * smooth(v) + dt * v * (1 - v) * ((1 - v) * slope(i - 1, j) - v * slope(i, j))
   )
 }
+
+// Recompute from clip time so frame stepping and scrubbing give the same pose.
+export function battleStance(r: Rig, t: number) {
+  const { pelvis, chest, head } = r
+  const breath = Math.sin(t * 3.2),
+    shift = Math.sin(t * 2.2)
+  const scan = (a: number) => ramp(a, 0.48, 0.96) - ramp(a, 1.78, 2.19)
+  pelvis.position.set(0.057 * shift, 0.657 + 0.011 * breath, 0)
+  chest.rotation.set(0.14 + 0.02 * breath, -0.17 - 0.09 * shift, -0.067 * shift)
+  head.rotation.y += 0.22 + 0.09 * shift - 0.39 * scan(t)
+  head.rotation.x += 0.028 * breath
+  head.rotation.z = -0.65 * chest.rotation.z
+  head.userData.lead = 0.45 * (scan(t) - scan(t + 0.18))
+  r.legs.forEach(({ leg, knee, foot }, j) => {
+    const s = j ? 1 : -1
+    const ankle = new V(s * 0.365, 0.145, s * 0.115).sub(pelvis.position).sub(leg.position)
+    solve(leg, knee, ankle, new V(s * 0.52, 0, 1), -knee.position.y, -foot.position.y)
+    foot.quaternion.copy(leg.quaternion).multiply(knee.quaternion).invert()
+    foot.rotateY(s * 0.18)
+  })
+  r.arms.forEach(({ arm, elbow, hand }, j) => {
+    const s = j ? 1 : -1
+    arm.position.y += 0.026 + 0.014 * Math.sin(t * 3.2 + s * 0.46)
+    arm.rotation.set(-0.39 + s * 0.16 + 0.055 * shift, -s * 0.25, s * 0.43)
+    elbow.rotation.set(-1.04 + 0.13 * s + 0.08 * breath, 0, -s * 0.4)
+    hand.rotation.set(-0.1, 0, -s * 0.14)
+  })
+}

@@ -20,25 +20,34 @@ export function acting(head: T.Group, hands: T.Group[]) {
         ? 0
         : ramp(form, 0.24, 0.36) * (1 - ramp(form, 0.44, 0.56)) +
           0.82 * ramp(form, 0.72, 0.81) * (1 - ramp(form, 0.87, 0.99))
-    const open = Math.max(attack, speaking ? 0.18 + 0.74 * Math.abs(Math.sin(14 * t)) : raised ? 0.35 : 0)
-    const look = 0.014 * Math.tanh(head.rotation.y * 3) + 0.003 * Math.sin(3 * t)
+    const open = Math.max(
+      attack,
+      speaking
+        ? 0.12 + (0.55 + 0.26 * Math.sin(5 * t)) * Math.abs(Math.sin(14 * t + 0.38 * Math.sin(7 * t)))
+        : raised
+          ? 0.35
+          : 0
+    )
+    const look =
+      0.014 * Math.tanh((head.rotation.y + (head.userData.lead ?? 0)) * 3) + 0.003 * Math.sin(3 * t)
     for (const s of [-1, 1]) {
+      const tension = Math.max(attack, glare ? 0.65 + 0.15 * Math.sin(4 * t + s) : 0)
       const x = s * 0.109 + look
       node('iris' + s).position.x = x
       node('pupil' + s).position.x = x - s * 0.002
       node('catch' + s).position.x = x - s * 0.013
-      node('lid' + s).position.y = 0.266 - 0.038 * blink - (glare ? 0.009 : 0)
-      node('lower' + s).position.y = 0.153 + 0.018 * blink + (smile ? 0.012 : 0)
+      node('lid' + s).position.y = 0.266 - 0.038 * blink - 0.011 * tension
+      node('lower' + s).position.y = 0.153 + 0.018 * blink + (smile ? 0.012 : 0.007 * tension)
       const arch = raised ? (s === 1 ? 0.041 : 0.015) : glare ? -0.009 : 0.003
       const brow = node('brow' + s),
         tip = node('tail' + s)
-      brow.position.y = 0.26 + arch + 0.004 * Math.sin(4 * t + s)
+      brow.position.y = 0.26 + arch - 0.007 * tension + 0.004 * Math.sin(4 * t + s)
       brow.rotation.z = s * (glare ? 0.34 : raised ? -0.16 : 0.115)
       tip.position.y = brow.position.y + 0.036 * s * brow.rotation.z
       tip.rotation.z = -s * (raised ? 0.26 : 0.04)
       node('jaw' + s).position.y = 0.091 + s * (0.034 + 0.021 * open)
-      node('lip' + s).rotation.z = s * (smile ? 0.29 : glare ? -0.14 : 0)
-      node('lip' + s).position.y = 0.091 - 0.018 * open
+      node('lip' + s).rotation.z = s * (smile ? 0.27 + s * 0.09 : glare ? -0.14 : 0)
+      node('lip' + s).position.y = 0.091 - 0.018 * open + (smile ? s * 0.003 : 0)
       node('lip' + s).visible = open < 0.19
       node('lowerTeeth').position.y = 0.086 - 0.012 * open
       node('tongue').position.y = 0.09 - 0.01 * open + 0.003 * Math.sin(15 * t)

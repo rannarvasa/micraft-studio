@@ -17,7 +17,7 @@ export const groups = {
   ),
   Interaction: words('sit stand drink wave point pickup drop push pull carry open close look_at reach'),
   Chi: Object.keys(chiCues),
-  Combat: words('punch kick dodge weapon_form sword_swing block knockback defeat'),
+  Combat: words('punch kick dodge battle_stance weapon_form sword_swing block knockback defeat'),
   Emotion: words('happy sad angry scared surprised confused curious excited tired'),
   Special: words('celebrate dance spin levitate fly transform power_up hero stop'),
 }
@@ -70,6 +70,7 @@ export const commands = [
   'Tim wear red hoodie',
   'Tim wear knight outfit',
   'Tim equip chi sword',
+  'Tim battle_stance DURATION 4s',
   'Tim weapon_form DURATION 8s',
   ...groups.Chi.map((a) => 'Tim ' + a),
   'Tim equip iron armor',

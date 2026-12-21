@@ -1,0 +1,27 @@
+SCENE "Tim • Last Light"
+WORLD forest SEED 25
+TIME sunset
+LIGHT 1.15
+SPAWN Tim AT 0 0 0
+SET Tim rig Hero
+AT 0s
+ Tim equip armor
+ Tim battle_stance DURATION 4s
+ Tim emotion curious DURATION 1.2s
+ CAMERA orbit Tim DISTANCE 3.45 HEIGHT 1.03 ANGLE 24 DURATION 2s
+AT 1.2s
+ Tim emotion happy DURATION 1.55s
+AT 2s
+ CAMERA close_up Tim DISTANCE 1.68 HEIGHT 1.62 ANGLE 12 DURATION 2s
+AT 2.75s
+ Tim emotion angry DURATION 1.25s
+AT 4s
+ Tim equip chi sword
+ Tim weapon_form DURATION 8s
+ Tim emotion angry DURATION 8s
+ CAMERA hero_shot Tim DISTANCE 5.15 HEIGHT 1.52 ANGLE 0 DURATION 8s
+AT 7.15s
+ CAMERA shake Tim INTENSITY 0.032 DURATION 0.23s
+AT 8.52s
+ CAMERA shake Tim INTENSITY 0.025 DURATION 0.19s
+END 12s

@@ -1,4 +1,4 @@
-import { wield, ramp } from './wield'
+import { wield, ramp, battleStance } from './wield'
 import { lengthOf } from '../physics/motion'
 import { groove, strideLeg } from './choreography'
 import type { Rig } from '../characters/tim'
@@ -212,6 +212,9 @@ export function animate(r: Rig, k: State, f: Frame, p: Project, t: number, held 
   }
   const form = k.pose.findLast((c) => c.action === 'weapon_form')
   wield(r, form ? phase(form, t) : undefined)
+  head.userData.lead = 0
+  const guard = k.pose.findLast((c) => c.action === 'battle_stance')
+  if (guard && !form) battleStance(r, t - guard.start + guard.offset)
   const e = k.expression
   if (e === 'curious' || e === 'confused') {
     head.rotation.z = 0.112

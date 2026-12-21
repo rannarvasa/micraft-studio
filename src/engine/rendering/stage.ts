@@ -399,7 +399,7 @@ export class Stage {
         }
       }
     this.fx.update(f, p, t)
-    W.update(t, f.world.time, f.world.weather, f.world.light)
+    W.update(t, f.world.time, f.world.weather, f.world.light, p.settings.quality === 'Cinematic')
     direct(this.movie, p, f, t, W.obstacles)
     const edit = this.orthographic ? this.ortho : this.free
     if (this.orbit.object !== edit) {
@@ -436,6 +436,21 @@ export class Stage {
       this.renderPass!.camera = this.camera
       this.bokeh!.enabled = p.settings.dof
       this.bokeh!.camera = this.camera
+      if (p.settings.dof) {
+        const id = this.movieMode
+          ? (f.clips.findLast((c) => c.track === 'camera' && c.action !== 'shake')?.target ??
+            p.entities.find((e) => e.kind === 'character')?.id)
+          : this.selection
+        const actor = id && this.actors.get(id)
+        const point = actor
+          ? (actor.rig?.head ?? actor.root).getWorldPosition(new T.Vector3())
+          : this.orbit.target.clone()
+        const depth = -this.camera.worldToLocal(point).z
+        this.bokeh!.materialBokeh.uniforms.focus.value = Math.max(
+          0.1,
+          depth - (actor && actor.rig ? 0.17 : 0)
+        )
+      }
       this.shine!.enabled = p.settings.bloom
       this.composer.render(0)
     } else this.renderer.render(this.scene, this.camera)
