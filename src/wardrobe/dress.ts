@@ -81,6 +81,7 @@ export function dress(r: Rig, inventory: Wear[], pixel: boolean) {
           g.position.sub(new T.Vector3(0, 1.16, 0))
         } else g.position.set(0, 0, 0)
         if (n === 'armor' && !w.model) {
+          if (r.root.userData.hero && key.startsWith('elbow')) socket.scale.set(1.105, 1, 1.105)
           flaps.push(...g.children.filter((o) => /^(tasset|flap)/.test(o.name)))
           finish(g, w, !!r.root.userData.hero)
         }

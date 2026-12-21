@@ -13,10 +13,11 @@ for (const example of [
   'meridian/wield',
   'meridian/hero',
   'meridian/stand',
+  'meridian/casual',
 ]) {
   const prefix = 'examples/' + example
   const { project: p } = compile(readFileSync(prefix + '.blockscript', 'utf8'), blank())
-  if (example === 'meridian/stand') {
+  if (example === 'meridian/casual' || example === 'meridian/stand') {
     p.settings.quality = 'Cinematic'
     p.settings.dof = true
   }

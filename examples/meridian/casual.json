@@ -1,0 +1,293 @@
+{
+  "version": 1,
+  "id": "ff806d75-65af-4fb8-8367-c3924ba8b05e",
+  "name": "Tim • Off Duty",
+  "description": "",
+  "duration": 16,
+  "fps": 30,
+  "world": {
+    "preset": "forest",
+    "seed": 25,
+    "size": 38,
+    "terrain": 1,
+    "trees": 1,
+    "grass": 1,
+    "rocks": 1,
+    "water": -0.3,
+    "buildings": 1,
+    "time": "day",
+    "weather": "clear",
+    "light": 1.32,
+    "wind": 1
+  },
+  "entities": [
+    {
+      "id": "b5a2d4c8-593a-42d6-877c-e91223cc0001",
+      "name": "Tim",
+      "kind": "character",
+      "asset": "tim",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "visible": true,
+      "look": {
+        "rig": "Hero",
+        "skin": "#eba469",
+        "hair": "#593023",
+        "eyes": "#203349",
+        "shirt": "#11b3ae",
+        "pants": "#304563",
+        "boots": "#78412c",
+        "style": "Tousled",
+        "accessory": "Backpack",
+        "width": 1,
+        "height": 1,
+        "expression": "neutral"
+      },
+      "group": "",
+      "ground": true,
+      "solid": false,
+      "fov": 42,
+      "volume": 1
+    }
+  ],
+  "clips": [
+    {
+      "id": "a57b7401-0b50-4efe-b74c-134e06e1295a",
+      "track": "b5a2d4c8-593a-42d6-877c-e91223cc0001",
+      "action": "casual",
+      "start": 0,
+      "duration": 2.5,
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "bba20f3b-3dc2-4ae1-be4d-eeb63c81080d",
+      "track": "b5a2d4c8-593a-42d6-877c-e91223cc0001",
+      "action": "happy",
+      "start": 0,
+      "duration": 4.5,
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "cd3142f1-81cc-45e8-b702-6142721c0a2c",
+      "track": "camera",
+      "action": "orbit",
+      "start": 0,
+      "duration": 2.5,
+      "target": "b5a2d4c8-593a-42d6-877c-e91223cc0001",
+      "ease": "linear",
+      "params": {
+        "height": 1.22,
+        "distance": 3.55,
+        "angle": 21
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "30bca844-971b-4dd0-89f1-33ffeccc59b0",
+      "track": "b5a2d4c8-593a-42d6-877c-e91223cc0001",
+      "action": "say",
+      "start": 2.5,
+      "duration": 2,
+      "text": "Ready for a walk?",
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "73d32174-30b8-4ae7-a787-553e51690255",
+      "track": "camera",
+      "action": "close_up",
+      "start": 2.5,
+      "duration": 2,
+      "target": "b5a2d4c8-593a-42d6-877c-e91223cc0001",
+      "ease": "linear",
+      "params": {
+        "height": 1.72,
+        "distance": 1.85,
+        "angle": 8
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "2ed20a59-0ccc-4b8a-a691-ef5c492b59a3",
+      "track": "b5a2d4c8-593a-42d6-877c-e91223cc0001",
+      "action": "walk",
+      "start": 4.5,
+      "duration": 1.5,
+      "to": [
+        0,
+        0,
+        1.65
+      ],
+      "ease": "linear",
+      "params": {
+        "relative": 1,
+        "yaw": 0
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "1555f3fa-612e-445f-9874-926104305b6a",
+      "track": "camera",
+      "action": "medium_shot",
+      "start": 4.5,
+      "duration": 1.5,
+      "target": "b5a2d4c8-593a-42d6-877c-e91223cc0001",
+      "ease": "linear",
+      "params": {
+        "height": 1.5,
+        "distance": 4
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "wardrobe": {
+        "outer": {
+          "item": "armor",
+          "color": "#6a829e"
+        }
+      },
+      "id": "b969972e-33a9-4d34-97c6-a977807e55b5",
+      "track": "b5a2d4c8-593a-42d6-877c-e91223cc0001",
+      "action": "wardrobe",
+      "start": 6,
+      "duration": 0.15,
+      "text": "armor",
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "6ca86807-594b-4a38-8103-3fc0a98a8351",
+      "track": "b5a2d4c8-593a-42d6-877c-e91223cc0001",
+      "action": "battle_stance",
+      "start": 6,
+      "duration": 2,
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "9dac5d41-b52f-4b63-b2fb-25696102d396",
+      "track": "camera",
+      "action": "orbit",
+      "start": 6,
+      "duration": 2,
+      "target": "b5a2d4c8-593a-42d6-877c-e91223cc0001",
+      "ease": "linear",
+      "params": {
+        "height": 1.2,
+        "distance": 3.6,
+        "angle": -20
+      },
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "wardrobe": {
+        "weapon": {
+          "item": "chi_sword",
+          "color": "#44fff5"
+        }
+      },
+      "id": "90106364-2305-46ec-8a92-1646074097d5",
+      "track": "b5a2d4c8-593a-42d6-877c-e91223cc0001",
+      "action": "wardrobe",
+      "start": 8,
+      "duration": 0.15,
+      "text": "chi sword",
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "da9c6a61-2517-4062-81e0-002b13f06b17",
+      "track": "b5a2d4c8-593a-42d6-877c-e91223cc0001",
+      "action": "weapon_form",
+      "start": 8,
+      "duration": 8,
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "ae43ebe6-6e96-47d5-a796-55dea48c197d",
+      "track": "b5a2d4c8-593a-42d6-877c-e91223cc0001",
+      "action": "angry",
+      "start": 8,
+      "duration": 8,
+      "ease": "linear",
+      "params": {},
+      "disabled": false,
+      "offset": 0
+    },
+    {
+      "id": "18c61c68-48f9-4372-8808-d3a786e456b6",
+      "track": "camera",
+      "action": "hero_shot",
+      "start": 8,
+      "duration": 8,
+      "target": "b5a2d4c8-593a-42d6-877c-e91223cc0001",
+      "ease": "linear",
+      "params": {
+        "height": 1.52,
+        "distance": 5.15,
+        "angle": 0
+      },
+      "disabled": false,
+      "offset": 0
+    }
+  ],
+  "muted": [],
+  "locked": [],
+  "extensions": [],
+  "script": "SCENE \"Tim • Off Duty\"\nWORLD forest SEED 25\nTIME day\nLIGHT 1.32\nSPAWN Tim AT 0 0 0\nSET Tim rig Hero\nAT 0s\n Tim casual DURATION 2.5s\n Tim emotion happy DURATION 4.5s\n CAMERA orbit Tim DISTANCE 3.55 HEIGHT 1.22 ANGLE 21 DURATION 2.5s\nAT 2.5s\n Tim say \"Ready for a walk?\" DURATION 2s\n CAMERA close_up Tim DISTANCE 1.85 HEIGHT 1.72 ANGLE 8 DURATION 2s\nAT 4.5s\n Tim walk forward 1.65 DURATION 1.5s\n CAMERA medium_shot Tim DISTANCE 4 HEIGHT 1.5 DURATION 1.5s\nAT 6s\n Tim equip armor\n Tim battle_stance DURATION 2s\n CAMERA orbit Tim DISTANCE 3.6 HEIGHT 1.2 ANGLE -20 DURATION 2s\nAT 8s\n Tim equip chi sword\n Tim weapon_form DURATION 8s\n Tim emotion angry DURATION 8s\n CAMERA hero_shot Tim DISTANCE 5.15 HEIGHT 1.52 ANGLE 0 DURATION 8s\nEND 16s\n",
+  "memory": {
+    "history": [],
+    "inventory": {},
+    "locations": {},
+    "relationships": [],
+    "events": [],
+    "worldChanges": [],
+    "states": {}
+  },
+  "settings": {
+    "bloom": true,
+    "vignette": true,
+    "saturation": 1,
+    "quality": "Cinematic",
+    "subtitles": true,
+    "bubbles": false,
+    "lipSync": true,
+    "dof": true,
+    "ao": true
+  }
+}

@@ -1,3 +1,4 @@
+import casual from '../../examples/meridian/casual.json'
 import stand from '../../examples/meridian/stand.json'
 import { plan } from '../director/plan'
 import { create } from 'zustand'
@@ -18,6 +19,7 @@ import { compile, ScriptError, type Missing } from '../scripting/compiler'
 import {
   currentLauncher,
   vortexLauncher,
+  casualLauncher,
   standLauncher,
   heroLauncher,
   persist,
@@ -35,16 +37,18 @@ export const danceMovie = () => migrate(dance)
 import meridian from '../../examples/meridian/meridian.json'
 import vortex from '../../examples/meridian/wield.json'
 import aegis from '../../examples/meridian/hero.json'
-const showSword = standLauncher || currentLauncher || vortexLauncher || heroLauncher
-const start = standLauncher
-  ? migrate(stand)
-  : heroLauncher
-    ? migrate(aegis)
-    : vortexLauncher
-      ? migrate(vortex)
-      : showSword
-        ? migrate(meridian)
-        : danceMovie()
+const showSword = casualLauncher || standLauncher || currentLauncher || vortexLauncher || heroLauncher
+const start = casualLauncher
+  ? migrate(casual)
+  : standLauncher
+    ? migrate(stand)
+    : heroLauncher
+      ? migrate(aegis)
+      : vortexLauncher
+        ? migrate(vortex)
+        : showSword
+          ? migrate(meridian)
+          : danceMovie()
 export type Dialog =
   | 'New project'
   | 'Open project'
@@ -208,7 +212,12 @@ export function loadProject(p: Project, t = 0, id = p.entities[0]?.id || 'world'
     cid: '',
     playing: false,
     tab: 'Viewport',
-    preview: p.id === stand.id || p.id === aegis.id || p.id === meridian.id || p.id === vortex.id,
+    preview:
+      p.id === casual.id ||
+      p.id === stand.id ||
+      p.id === aegis.id ||
+      p.id === meridian.id ||
+      p.id === vortex.id,
     mode: 'select',
     source: p.script,
     range: [0, p.duration],

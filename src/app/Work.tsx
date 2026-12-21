@@ -1,3 +1,4 @@
+import casual from '../../examples/meridian/casual.json'
 import stand from '../../examples/meridian/stand.json'
 import aegis from '../../examples/meridian/hero.json'
 import vortex from '../../examples/meridian/wield.json'
@@ -226,6 +227,7 @@ function Open() {
       </Btn>
       <h4>Examples</h4>
       {[
+        migrate(casual),
         migrate(stand),
         migrate(aegis),
         migrate(vortex),

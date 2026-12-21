@@ -98,3 +98,6 @@ Verified with npm test (36 passed), npm run build, npm run test:e2e -- --grep 'L
 
 ## Tim forearms
 Rebuilt tim_hero through Blockbench MCP with continuous cuboid forearms and invisible grip sockets. Verified 36 unit tests, production build, served stand.html and three viewport samples at guard and mid-slash. Browser suite not rerun.
+
+## Off Duty
+Open /casual.html for a separate 16-second example. Hero Tim uses a rebuilt MCP model with turquoise clothing, slimmer shoes and more relaxed expressions. Use Tim casual DURATION 3s for a raised-arm pose. Idle and speaking use planted ankles. Verified 150 ankle samples, six viewport poses, npm test (36), production build, served HTML and the focused Off Duty offline Playwright test. Full browser suite omitted.

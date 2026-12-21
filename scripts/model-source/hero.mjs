@@ -30,6 +30,20 @@ export function hero(armor = false) {
     lip: '773831',
     tongue: 'e37474',
   }
+  if (!armor)
+    Object.assign(colors, {
+      skin: 'db976e',
+      shade: 'c4805f',
+      teal: '12b9b7',
+      seam: '0fa6aa',
+      hem: '15c5bf',
+      denim: '393687',
+      blue: '423f98',
+      iris: '594039',
+      leather: '474153',
+      hide: '353574',
+      lining: '302d39',
+    })
   const { paint, png } = atlas(128),
     groups = [],
     cubes = [],
@@ -51,6 +65,18 @@ export function hero(armor = false) {
     for (let j = 0; j < 18; j++)
       paint(u + ((j * 7 + i) % 14), v + ((j * 11 + i) % 14), 2, 2, tone(0.94 + 0.12 * Math.sin(i + j)))
     if (k === 'skin' || k === 'light' || k === 'shade') paint(u, v, 16, 16, c, 0.013)
+    if (!armor && ['teal', 'denim', 'skin'].includes(k)) {
+      for (let j = 0; j < 16; j++) {
+        const x = (j * 5 + Math.floor(j / 4)) % 8
+        paint(
+          u + x * 2,
+          v + Math.floor(j / 2) * 2,
+          2,
+          2,
+          tone(1 + (k === 'skin' ? 0.048 : 0.102) * Math.sin(j * 4 + i))
+        )
+      }
+    }
   })
   const xyz = (x, y, z) => [-x * 0.16, y * 0.16, -z * 0.16].map((n) => +n.toFixed(5))
   let parent, center
@@ -101,11 +127,11 @@ export function hero(armor = false) {
       b('white', s * 12.75, 21, 22.5, 12.5, 6, 2)
       b('iris', s * 10.9, 21, 24, 6.5, 6, 0.8, 0, 'iris' + s)
       b('black', s * 10.7, 21.35, 24.5, 4.3, 4.9, 0.45, 0, 'pupil' + s)
-      b('ice', s * 9.65, 22.5, 24.86, 1.22, 1.22, 0.3, 0, 'catch' + s)
+      b('ice', s * 9.65, 22.5, 24.86, 1.55, 1.55, 0.3, 0, 'catch' + s)
       b('shade', s * 12.75, 26.6, 25.15, 12.6, 6, 1.25, 0, 'lid' + s)
       b('skin', s * 12.75, 15.3, 25.1, 12.6, 6, 1.2, 0, 'lower' + s)
-      b('hair', s * 10, 25.6, 26.1, 8.4, 3.2, 2, s * 10, 'brow' + s)
-      b('lock', s * 17, 26.5, 26.1, 6.5, 2.8, 2, s * 4, 'tail' + s)
+      b('hair', s * 10, 25.6, 26.1, 8.4, 2.35, 1.5, s * 10, 'brow' + s)
+      b('lock', s * 17, 26.5, 26.1, 6.5, 2.05, 1.5, s * 4, 'tail' + s)
       b('skin', 0, 9.1 + s * 3.5, 25.4, 14.2, 6.2, 1, 0, 'jaw' + s)
       b('lip', s * 3.25, 9.1, 26, 6.8, 1.6, 0.7, 0, 'lip' + s)
       b('shade', s * 25.5, 19, -1, 3, 8, 7)
@@ -117,7 +143,7 @@ export function hero(armor = false) {
     b('hair', 0, 31, -25, 53, 36, 4)
     for (let j = 0; j < 8; j++) {
       const x = -23 + j * 6.5,
-        h = [19, 13, 10, 20, 15, 11, 9, 14][j]
+        h = [14, 11, 9, 15, 12, 9, 8, 11][j]
       b(j % 3 ? 'lock' : 'hair', x, 50 - h / 2, 26, 7, h, 5, ((j % 3) - 1) * 6, 'fringe' + j)
       b(j % 2 ? 'hair' : 'lock', x, 51 + (j % 3), -2, 7, 5 + (j % 4), 50 - (j % 3) * 4)
       b('lock', x, 25 + (j % 3) * 4, -27, 7, 17 + (j % 3) * 4, 3)
@@ -135,24 +161,24 @@ export function hero(armor = false) {
       }
     }
     b('seam', 0, 3, 0, 52, 6, 26)
-    b('lining', 0, 8, 0, 53, 7, 27)
-    b('leather', 0, 8, 0, 53.5, 5, 27.5)
-    b('brass', 0, 8, 14, 12, 8, 2)
-    b('lining', 0, 8, 15, 7, 4, 1)
+    b('teal', 0, 7, 0, 51.4, 10, 25.5)
+    b('hem', 17, 0, 12.8, 14, 7, 1)
+    b('teal', 21, -4, 12.8, 6, 4, 1)
+    b('seam', -10, 27, 12.6, 5, 21, 1)
     for (const [i, s] of sides.entries()) {
       group(i ? 'left_arm' : 'right_arm', 39 * s, 143)
-      b('skin', 0, -35, 0, 22, 82, 22)
-      b('teal', 0, -5, 0, 25, 30, 25)
-      b('hem', 0, -20, 0, 26, 4, 26)
+      b('skin', 0, -35, 0, 24.4, 82, 24.4)
+      b('teal', 0, -5, 0, 24.8, 30, 24.8)
+      b('hem', 0, -20, 0, 25, 4, 25)
       group(i ? 'left_leg' : 'right_leg', 13 * s, 78)
       b('denim', 0, -32, 0, 25.4, 65, 25)
       b('blue', s * 7, -20, 12.5, 4, 21, 0.7)
       b('blue', 0, -34, 12.6, 16, 9, 1)
       group('foot' + i, 13 * s, 13.1)
-      b('leather', 0, 1, 1, 25.7, 23, 28)
-      b('hide', 0, 10, 1, 25.9, 5, 29)
-      b('leather', 0, -5, 5, 25.8, 11, 35)
-      b('lining', 0, -11, 5, 25.9, 4, 36)
+      b('denim', 0, 1, 0, 25.4, 23, 25)
+      b('hide', 0, 10, 1, 25.5, 5, 25.1)
+      b('leather', 0, -6, 1, 25.6, 9, 27)
+      b('lining', 0, -11, 1, 25.7, 4, 27.2)
     }
   } else {
     group('chest', 0, 116)
