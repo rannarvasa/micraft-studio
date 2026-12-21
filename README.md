@@ -75,6 +75,6 @@ Bookmark the launcher address ending in /studio-2.5.html. It opens the sword sho
 
 ## Project downloads
 
-[Offline Studio, sword pack, finishing project and movie exports](https://github.com/rannarvasa/micraft-studio/releases/tag/v2.5.0-vortex)
+[Offline Studio, sword pack, finishing project and movie exports](https://github.com/rannarvasa/micraft-studio/tree/studio-downloads/downloads)
 
 Open [Tim and the Five Blades](examples/meridian/Tim-Meridian.json) with File → Open project → Open JSON or ZIP. Its [BlockScript](examples/meridian/Tim-Meridian.blockscript) is also included.
