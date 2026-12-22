@@ -1,5 +1,5 @@
 import { source } from '../blockbench/models'
-import { canvasOf, paintSkin, parts, type Design } from './skin'
+import { finery, canvasOf, paintSkin, parts, type Design } from './skin'
 
 // Keep the native MCP groups, UVs, IDs and demonstration animation. The
 // upper-left 8×8 area is outside the standard skin UVs and holds detail colors.
@@ -7,6 +7,7 @@ export function exportModel(d: Design, name: string) {
   const m = JSON.parse(source('tim_skin'))
   m.name = name
   const tex = paintSkin(d)
+  const details = [...d.cubes, ...finery(d)]
   for (const part of parts) {
     const group = m.groups.find((g: { name: string }) => g.name === part)
     const node = m.outliner.find((g: { uuid: string }) => g.uuid === group.uuid)
@@ -23,7 +24,7 @@ export function exportModel(d: Design, name: string) {
       }
     }
     shell.visibility = d.outer
-    for (const [i, c] of d.cubes.entries()) {
+    for (const [i, c] of details.entries()) {
       if (c.part !== part) continue
       const detail = structuredClone(base)
       detail.name = 'Detail ' + (i + 1)
@@ -31,8 +32,9 @@ export function exportModel(d: Design, name: string) {
       detail.origin = origin.map((x, j) => x + c.at[j] * (j === 1 ? 1 : -1) * scales[j])
       detail.from = detail.origin.map((x: number, j: number) => x - (c.size[j] * scales[j]) / 2)
       detail.to = detail.origin.map((x: number, j: number) => x + (c.size[j] * scales[j]) / 2)
-      const x = i % 8,
-        y = Math.floor(i / 8)
+      const index = i < d.cubes.length ? i : i - d.cubes.length,
+        x = (index % 8) + (i < d.cubes.length ? 0 : 56),
+        y = Math.floor(index / 8)
       tex[x + y * 64] = c.color
       for (const face of Object.values(detail.faces) as { uv: number[] }[]) face.uv = [x, y, x + 1, y + 1]
       node.children.push(detail.uuid)

@@ -27,3 +27,9 @@ Tim uses the classic four-pixel-wide arm layout documented in [skinview3d](https
 ## Rebuild the supplied asset
 
 With Node 24 and a clean Blockbench desktop connected to the bundled plugin, run `node scripts/model-source/create.mjs tim_skin`. The recipe passes the original 64 × 64 pixels to create_texture and assigns them to twelve UV-mapped cubes via the existing MCP bridge. Review the generated model before replacing examples/blockbench/tim_skin.bbmodel and running npm run build. The packaged studio uses the embedded result and edits pixels locally without a running bridge.
+
+## Clockmaker Tim
+
+Open /clockmaker.html or START_CLOCKMAKER.bat for a separate autosave. In an existing Character Studio project, choose Clothing → Clockmaker Tim. Custom painted pixels and cubes stay in place. Switch off Shirt to remove the waistcoat, chain and watch. Hair → Layered fringe toggles the raised copper sweep. Set Hair motion to zero to freeze just the fringe, or change its length and lift. Raised details and Fabric motion are shared with the clothing.
+
+Use Project to keep the live motion and facial controls. Export Blockbench model to keep the thin hair pieces, chain and watch as editable cubes. A skin PNG only contains painted pixels.

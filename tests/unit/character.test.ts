@@ -1,5 +1,14 @@
 import { it, expect } from 'vitest'
-import { classicStyle, defaults, paintSkin, parts, rect, faces } from '../../src/character/skin'
+import {
+  clockmakerStyle,
+  finery,
+  classicStyle,
+  defaults,
+  paintSkin,
+  parts,
+  rect,
+  faces,
+} from '../../src/character/skin'
 import { builtin } from '../../src/blockbench/models'
 import { blank, entity, migrate } from '../../src/schemas/project'
 it('keeps six textured blocks with correctly paired outer layers', () => {
@@ -61,4 +70,14 @@ it('changes only the clothes and hair while retaining facial features', () => {
   expect(next.browTint).toBe(original.hair)
   expect(next.eyes).toBe(original.eyes)
   expect(builtin('tim_classic').elements).toHaveLength(12)
+})
+it('keeps the MCP clockmaker trim editable and removes it with its outfit or hair', () => {
+  const d = clockmakerStyle(defaults())
+  const m = builtin('tim_clockmaker')
+  expect(m.elements.filter((c) => c.name.startsWith('trim_'))).toHaveLength(finery(d).length)
+  expect(finery(d).some((c) => c.part === 'head')).toBe(true)
+  expect(finery({ ...d, style: 'Bald' }).some((c) => c.part === 'head')).toBe(false)
+  expect(finery({ ...d, shirt: false }).every((c) => c.part === 'head')).toBe(true)
+  expect(finery({ ...d, outer: false })).toEqual([])
+  expect(finery(classicStyle(d))).toEqual([])
 })

@@ -14,6 +14,7 @@ const items = {
   tim_skin: skin(),
   tim_classic: skin(true),
   tim_tailored: skin('tailored'),
+  tim_clockmaker: skin('clockmaker'),
   ...props,
   ...wearables,
   chi_sword: meridian(),
@@ -62,7 +63,8 @@ async function create(name, { size, image, groups, cubes, bones, animation }) {
   if (!p.textures[0].source?.startsWith('data:image/png')) throw Error('Missing pixels')
   if (p.elements.length !== cubes.length) throw Error('Cube mismatch')
   writeFileSync(join(dir, name + '.bbmodel'), model.content, { flag: 'wx' })
-  if (name === 'tim') writeFileSync(join(dir, 'tim.png'), image, { flag: 'wx' })
+  if (name === 'tim' || name === 'tim_clockmaker')
+    writeFileSync(join(dir, name + '.png'), image, { flag: 'wx' })
   console.log(
     name,
     p.elements.length,

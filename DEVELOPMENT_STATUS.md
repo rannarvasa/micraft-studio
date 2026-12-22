@@ -115,3 +115,6 @@ Open /classic.html or choose Clothing → Classic hair & outfit. The MCP skin ha
 
 ## Tailored Tim
 Open /tailored.html or Clothing → Tailored Tim for the MCP texture preset. Verified the 3D appearance in Chromium, 41 unit tests, production build and served launcher. Full browser suite omitted.
+
+## Clockmaker Tim
+Added an isolated /clockmaker.html launcher, a reusable clothing preset, animated copper fringe controls, a sample project and native MCP asset. Blockbench 5.2.4 produced 56 cubes on six bones with a sample animation. Passed the production build, 42 unit tests, both Character Studio browser tests, and a separate Chromium check of offline fringe persistence, reapplying the preset and exporting 56 editable cubes. Inspected idle, wave and happy samples. The full movie suite was started separately and is pending. Windows startup has not been tested. The concept notebook is omitted to keep weapon sockets free. Hair motion is procedural in Studio.

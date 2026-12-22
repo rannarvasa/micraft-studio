@@ -1,6 +1,6 @@
 import * as T from 'three'
 import { subdivide } from '../blockbench/performance'
-import { parts, type Design } from './skin'
+import { finery, parts, type Design } from './skin'
 
 export function fitSkin(d: Design, joints: Map<string, T.Group>) {
   const updates: ((t: number) => void)[] = []
@@ -35,7 +35,7 @@ export function fitSkin(d: Design, joints: Map<string, T.Group>) {
       g.computeVertexNormals()
     })
   }
-  for (const [i, c] of d.cubes.entries()) {
+  for (const [i, c] of [...d.cubes, ...finery(d)].entries()) {
     const parent = joints.get(c.part)!
     const cube = new T.Mesh(
       new T.BoxGeometry(...c.size.map((n) => n * 0.065)),
@@ -43,6 +43,18 @@ export function fitSkin(d: Design, joints: Map<string, T.Group>) {
     )
     cube.name = 'Detail ' + (i + 1)
     cube.position.fromArray(c.at).multiplyScalar(0.065)
+    if (i >= d.cubes.length && c.part === 'head' && d.motion && d.hairMotion) {
+      const { x, y, z } = cube.position
+      const weight = Math.max(0, -x) * d.hairMotion
+      updates.push((t) => {
+        const flutter = Math.sin(t * 3.4 + 2 * x) + 0.35 * Math.sin(t * 6)
+        cube.position.set(
+          x,
+          y + 0.024 * weight * flutter,
+          z + 0.047 * weight * (1 + flutter + Math.abs(parent.rotation.y))
+        )
+      })
+    }
     cube.castShadow = cube.receiveShadow = true
     const lower = parent.children.find((m) => m.name.startsWith('Elbow') || m.name.startsWith('Knee'))
     if (lower && cube.position.y < lower.position.y) {

@@ -7,6 +7,11 @@ const color = z.string().regex(/^#[0-9a-f]{6}$/i)
 const offset = z.number().min(-32).max(32)
 const edge = z.number().min(0.25).max(32)
 export const designSchema = z.object({
+  clockmaker: z.boolean().default(false),
+  locks: z.boolean().default(false),
+  fringeLength: z.number().min(0.5).max(1.15).default(1),
+  hairDepth: z.number().min(0.05).max(0.6).default(0.22),
+  hairMotion: z.number().min(0).max(1).default(0.45),
   tailored: z.boolean().default(false),
   classic: z.boolean().default(false),
   browTint: color.optional(),
@@ -201,6 +206,31 @@ export function paintSkin(d: Design, imported?: string[]) {
                   }
                 }
               }
+              if (d.clockmaker && d.shirt) {
+                layer = ''
+                if (arm) {
+                  if (row < 6)
+                    base = ['#dbc7a5', '#fff2d6', '#f2dfbd', '#dec49f', '#b79b78', '#efdfbe'][row]
+                  if (row === 4 || row === 5) layer = row === 4 ? '#fff0cd' : '#ddc09c'
+                  if (part === 'left_arm' && row >= 8 && row <= 10) {
+                    base = '#47251c'
+                    layer = row === 9 ? '#94522c' : '#69341f'
+                    if (front && (i === 1 || i === 2)) layer = row === 9 ? '#f4d68a' : '#bd792f'
+                  }
+                } else if (!neck) {
+                  const edge = Math.min(i, w - 1 - i)
+                  base = shade(d.top, edge === 0 ? 0.65 : 1)
+                  if (front && row <= 3 && edge >= row) base = '#e7d4ae'
+                  if (front && row < 4 && edge === row) layer = '#fff1d1'
+                  if (front && row >= 4 && row <= 10 && i === 3) base = row % 2 ? '#edb65c' : '#121d26'
+                  if (front && row === 5 && i >= 5 && i <= 6) layer = '#38566a'
+                  if (row === 11) base = '#48271f'
+                  if (front && row === 11 && edge === 3) layer = '#dca048'
+                  if ((front || face === 'Back') && Math.abs((front ? i : 7 - i) + row - 7.5) < 1) {
+                    layer = row === 4 ? '#efb957' : i + row === 7 ? '#7d391e' : '#a9592d'
+                  }
+                }
+              }
               if (d.armor && (body || row < 4) && !neck) {
                 base = shade(d.metal, 0.56)
                 layer = shade(d.metal, row % 4 === 0 ? 1.42 : row % 4 === 3 ? 0.78 : 1)
@@ -222,6 +252,14 @@ export function paintSkin(d: Design, imported?: string[]) {
                 if (d.trousers)
                   base = shade(d.pants, front && outer ? 0.76 : row === 6 ? 0.88 : row === 5 ? 1.14 : 1)
                 if (d.boots && row >= 9) base = shade(d.shoes, row === 9 ? 1.35 : row === 10 ? 1 : 0.53)
+              }
+              if (d.clockmaker && d.boots && row >= 8) {
+                base = shade(d.shoes, [1.25, 0.76, 1.04, 0.42][row - 8])
+                if (row === 8 || row === 9)
+                  layer =
+                    front && i === (part === 'left_leg' ? 2 : 1)
+                      ? '#e6a749'
+                      : shade(d.shoes, row === 8 ? 1.45 : 0.84)
               }
               if (d.armor && row >= 6 && row <= 8) layer = shade(d.metal, row === 6 ? 1.5 : 0.98)
             }
@@ -249,6 +287,8 @@ export function canvasOf(map: string[]) {
 export function classicStyle(d: Design): Design {
   return {
     ...d,
+    clockmaker: false,
+    locks: false,
     tailored: false,
     classic: true,
     browTint: d.browTint ?? d.hair,
@@ -279,4 +319,84 @@ export function tailoredStyle(d: Design): Design {
     pants: '#344772',
     shoes: '#533731',
   }
+}
+
+export function clockmakerStyle(d: Design): Design {
+  return {
+    ...tailoredStyle(d),
+    clockmaker: true,
+    locks: true,
+    animated: true,
+    armor: false,
+    outer: true,
+    relief: 0.32,
+    hair: '#542916',
+    top: '#23394b',
+    pants: '#39353b',
+    shoes: '#613720',
+    eyes: '#168989',
+    skin: '#e3a070',
+  }
+}
+
+// Detail coordinates are in skin pixels, relative to each bone pivot.
+// The second unused corner of the atlas stores the native model's swatches.
+export function finery(d: Design) {
+  const pieces: Design['cubes'] = []
+  function add(part: Part, at: number[], size: number[], color: string) {
+    pieces.push({ part, at, size, color })
+  }
+  if (d.outer && d.locks && d.style !== 'Bald') {
+    const h = d.hairDepth
+    for (let n = 0; n < 9; n++) {
+      const step = Math.floor(n / 2)
+      const y = 8 - (0.45 + step * 0.48) * d.fringeLength
+      const z = 4 + h + 0.045 * n
+      const x = 1.4 - n * 0.64
+      add(
+        'head',
+        [x, y, z],
+        [0.66, 0.87 * d.fringeLength, 0.12],
+        shade(d.hair, [1.55, 1.9, 2.35, 1.85, 1.54, 2.06, 1.9, 1.5, 1.25][n])
+      )
+      add(
+        'head',
+        [x, y + 0.28 * d.fringeLength, z + 0.07],
+        [0.65, 0.16 * d.fringeLength, 0.055],
+        shade(d.hair, n % 3 === 0 ? 2.35 : 2.92)
+      )
+      if (n < 6)
+        add(
+          'head',
+          [x - 1.32, y + 0.26, z - 0.09],
+          [0.65, 0.5, 0.09],
+          shade(d.hair, 1.38 + (n % 3) * 0.22)
+        )
+    }
+    add('head', [3.68, 5.98, 4 + h], [0.56, 2.24, 0.12], shade(d.hair, 1.23))
+  }
+  if (d.outer && d.clockmaker && d.shirt && !d.armor) {
+    const depth = d.relief / 2
+    for (let i = 0; i <= 12; i++) {
+      const u = i / 12
+      add(
+        'body',
+        [0.12 + 3.5 * u, 4.1 - 1.45 * Math.sin(Math.PI * u), 2.1 + depth],
+        [0.32, 0.23, 0.1],
+        i % 2 ? '#e7a444' : '#ffe19b'
+      )
+    }
+    for (let i = 0; i < 2; i++)
+      add(
+        'body',
+        [1.5 + i * 0.57, 7.6, 2.065 + depth],
+        [0.24, 1.12 - i * 0.34, 0.12],
+        i ? '#a36233' : '#e5a741'
+      )
+    add('left_arm', [0, -7.5, 2.1 + depth], [2.35, 2.35, 0.24], '#b7762b')
+    add('left_arm', [0, -7.5, 2.26 + depth], [1.82, 1.82, 0.1], '#ffebbf')
+    add('left_arm', [0, -7.17, 2.35 + depth], [0.17, 0.85, 0.1], '#392016')
+    add('left_arm', [0.3, -7.5, 2.36 + depth], [0.7, 0.16, 0.1], '#392016')
+  }
+  return pieces
 }

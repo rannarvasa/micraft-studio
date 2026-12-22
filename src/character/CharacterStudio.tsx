@@ -39,6 +39,7 @@ import {
   faces,
   rect,
   classicStyle,
+  clockmakerStyle,
   tailoredStyle,
   defaults,
   paintSkin,
@@ -313,12 +314,27 @@ function Controls({
       <>
         {choice('style', 'Cut', ['Sweep', 'Crop', 'Fringe', 'Block cut', 'Bald'])}
         {color('hair', 'Hair color')}
-        <small>Hair is painted directly on the head.</small>
+        {toggle('locks', 'Layered fringe')}
+        {d.locks && (
+          <>
+            {toggle('outer', 'Raised details')}
+            {slider('Fringe length', d.fringeLength, 0.5, 1.15, 0.05, (v) => update({ fringeLength: v }))}
+            {slider('Hair lift', d.hairDepth, 0.05, 0.6, 0.01, (v) => update({ hairDepth: v }))}
+            {toggle('motion', 'Fabric motion')}
+            {slider('Hair motion', d.hairMotion, 0, 1, 0.05, (v) => update({ hairMotion: v }))}
+            <small>
+              Choose a cut with hair and enable raised details. Export the model to keep the fringe.
+            </small>
+          </>
+        )}
       </>
     )
   if (tab === 'Clothing')
     return (
       <>
+        <button className="cs-primary" onClick={() => update(clockmakerStyle(d))}>
+          Clockmaker Tim
+        </button>
         <button className="cs-primary" onClick={() => update(tailoredStyle(d))}>
           Tailored Tim
         </button>

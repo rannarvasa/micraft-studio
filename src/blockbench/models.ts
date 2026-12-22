@@ -198,24 +198,40 @@ export function buildModel(m: Model, unit = 1 / 16, skin?: string, dye?: [string
 export function pixelTim(l: Look) {
   const hero = l.rig === 'Hero'
   const design = !hero ? l.design : undefined
-  const { root, joints } = design
-    ? buildModel(
-        {
-          ...builtin(design.tailored ? 'tim_tailored' : design.classic ? 'tim_classic' : 'tim_skin'),
-          elements: builtin(
-            design.tailored ? 'tim_tailored' : design.classic ? 'tim_classic' : 'tim_skin'
-          ).elements.map((c) =>
-            c.inflate
-              ? { ...c, inflate: Math.max(0.012, design.relief * (c.name.startsWith('head') ? 1 : 0.5)) }
-              : c
-          ),
-        },
-        0.065,
-        l.atlas ? canvasOf(paintSkin(design)).toDataURL() : undefined
-      )
-    : hero
-      ? buildModel(builtin('tim_hero'))
-      : buildModel(builtin('tim'), 0.065, l.atlas)
+  const skinModel =
+    design &&
+    builtin(
+      design.clockmaker
+        ? 'tim_clockmaker'
+        : design.tailored
+          ? 'tim_tailored'
+          : design.classic
+            ? 'tim_classic'
+            : 'tim_skin'
+    )
+  const { root, joints } =
+    design && skinModel
+      ? buildModel(
+          {
+            ...skinModel,
+            // Studio rebuilds the native trim from the live hair and outfit settings.
+            elements: skinModel.elements
+              .filter((c) => !c.name.startsWith('trim_'))
+              .map((c) =>
+                c.inflate
+                  ? {
+                      ...c,
+                      inflate: Math.max(0.012, design.relief * (c.name.startsWith('head') ? 1 : 0.5)),
+                    }
+                  : c
+              ),
+          },
+          0.065,
+          l.atlas ? canvasOf(paintSkin(design)).toDataURL() : undefined
+        )
+      : hero
+        ? buildModel(builtin('tim_hero'))
+        : buildModel(builtin('tim'), 0.065, l.atlas)
   root.userData.hero = hero
   if (hero) {
     const key = new T.PointLight(0xffd6ae, 2.5, 3.6, 1.65),
