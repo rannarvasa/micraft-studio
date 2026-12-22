@@ -5,28 +5,34 @@ import {
   tailoredStyle,
   classicStyle,
   defaults,
-  paintSkin,
+  texture,
+  atelier,
+  editions,
+  swatch,
 } from '../../src/character/skin.ts'
 export function skin(classic = false) {
-  const model = player(),
-    { paint, png } = atlas(64)
-  const design =
-    classic === 'clockmaker'
+  const model = player()
+  const design = Object.hasOwn(editions, classic)
+    ? atelier(defaults(), classic)
+    : classic === 'clockmaker'
       ? clockmakerStyle(defaults())
       : classic === 'tailored'
         ? tailoredStyle(defaults())
         : classic
           ? classicStyle(defaults())
           : defaults()
-  paintSkin(design).forEach((c, i) => {
-    if (c) paint(i % 64, Math.floor(i / 64), 1, 1, c.slice(1))
+  const s = design.density,
+    n = s * 64,
+    { paint, png } = atlas(n)
+  model.size = n
+  texture(design).forEach((c, i) => {
+    if (c) paint(i % n, Math.floor(i / n), 1, 1, c.slice(1))
   })
   for (const cube of model.cubes)
     if (cube.inflate) cube.inflate = design.relief * (cube.parent === 'head' ? 1 : 0.5)
   for (const [i, c] of finery(design).entries()) {
-    const x = 56 + (i % 8),
-      y = Math.floor(i / 8)
-    paint(x, y, 1, 1, c.color.slice(1))
+    const [x, y] = swatch(i)
+    paint(x * s, y * s, s, s, c.color.slice(1))
     const pivot = model.groups.find((g) => g.name === c.part).origin
     const origin = pivot.map((v, j) => v + c.at[j] * (j === 1 ? 1 : -1))
     const extent = (sign) => origin.map((v, j) => v + (sign * c.size[j]) / 2)
@@ -43,5 +49,8 @@ export function skin(classic = false) {
       faces,
     })
   }
+  if (s > 1)
+    for (const cube of model.cubes)
+      for (const f of Object.values(cube.faces)) f.uv = f.uv.map((u) => u * s)
   return { ...model, image: png() }
 }

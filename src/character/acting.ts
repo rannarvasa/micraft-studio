@@ -1,5 +1,5 @@
 import * as T from 'three'
-import { canvasOf, paintSkin, type Design } from './skin'
+import { texture, canvasOf, paintSkin, type Design } from './skin'
 import { ramp } from '../engine/animation/wield'
 import { groups } from '../extensions/catalog'
 
@@ -38,7 +38,8 @@ export function insetFace(head: T.Group, d: Design) {
     if (x === 3 || x === 4) blank[13 * 64 + 8 + x] = full[13 * 64 + 8 + x]
   }
   for (const [k, c] of Object.entries(d.pixels)) blank[+k] = c === 'erase' ? '' : c
-  const atlas = canvasOf(blank)
+  const atlas = canvasOf(texture(d, blank)),
+    q = d.density * 8
   function surface(z: number) {
     const canvas = document.createElement('canvas')
     canvas.width = canvas.height = 192
@@ -55,7 +56,7 @@ export function insetFace(head: T.Group, d: Design) {
     )
     plane.position.set(0, 0.26, z)
     head.add(plane)
-    ctx.drawImage(atlas, 8, 8, 8, 8, 0, 0, 96, 96)
+    ctx.drawImage(atlas, q, q, q, q, 0, 0, 96, 96)
     return { ctx, tex }
   }
   const front = surface(0.26).ctx
@@ -67,9 +68,9 @@ export function insetFace(head: T.Group, d: Design) {
     const auto = 1 - ramp(Math.abs(((t + 1.6) % 3.65) - 2.8), 0.015, 0.098)
     const close = Math.max(auto, blink * weight)
     const wave = Math.sin(t * 3.6)
-    g.drawImage(atlas, 8, 8, 8, 8, 0, 0, 96, 96)
+    g.drawImage(atlas, q, q, q, q, 0, 0, 96, 96)
     for (const s of [-1, 1]) {
-      const x = 48 + s * 22,
+      const x = 48 + s * (22 + d.eyeGap),
         y = 51 + sad * 1.4 - joy * 1.5
       const width = d.gaze === 'Round' ? 17 : 21
       const open =
@@ -90,8 +91,9 @@ export function insetFace(head: T.Group, d: Design) {
                 3 * angry -
                 2 * sad
             ) *
-            (1 - close)
-      const pupil = x - s * 1.4 + 2 * Math.tanh(head.rotation.y * 4) + 0.65 * wave + ask * 2
+            (1 - close) *
+            d.eyeHeight
+      const pupil = x + d.gazeX - s * 1.4 + 2 * Math.tanh(head.rotation.y * 4) + 0.65 * wave + ask * 2
       g.save()
       g.beginPath()
       g.roundRect(x - width / 2, y - open / 2, width, Math.max(1.25, open), d.gaze === 'Round' ? 7 : 1)
@@ -102,8 +104,22 @@ export function insetFace(head: T.Group, d: Design) {
         const cy = y + sad * 2 + tired * 2 - ask
         g.fillStyle = d.eyes
         g.fillRect(pupil - 5, cy - 8, 10, 16)
-        g.fillStyle = '#111125aa'
-        g.fillRect(pupil - 3, cy - 6, 6, 11)
+        if (d.iris !== 'Natural') {
+          g.fillRect(pupil - 6, cy - 12, 12, 24)
+          g.fillStyle = '#160c3280'
+          g.fillRect(pupil - 6, cy - 11, 12, 8)
+          g.fillStyle = '#fff7b956'
+          g.fillRect(pupil - 6, cy + 3, 12, 5)
+          g.fillStyle = '#171326'
+          const w = d.iris === 'Slit' ? 1.2 : 2.75
+          g.fillRect(pupil - w, cy - 7, 2 * w, 11)
+          g.fillStyle = d.iris === 'Crystal' ? '#94ffff' : '#ffea96'
+          for (const sign of [-1, 1]) g.fillRect(pupil + sign * 4 - 0.6, cy + 1, 1.2, 4)
+          g.fillRect(pupil - 2, cy + 5, 4, 1.5)
+        } else {
+          g.fillStyle = '#111125aa'
+          g.fillRect(pupil - 3, cy - 6, 6, 11)
+        }
         g.fillStyle = '#22122042'
         g.fillRect(x - 12, y - open / 2, 24, 2)
         g.fillStyle = '#ffffff'

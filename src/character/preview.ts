@@ -7,11 +7,16 @@ import { clip, type Entity, type Project } from '../schemas/project'
 import { evaluate } from '../timeline/evaluate'
 import { dress } from '../wardrobe/dress'
 import { type Change, type Wear } from '../wardrobe/catalog'
-import { parts, type Part } from './skin'
+import { parts, faces, rect, type Face, type Part } from './skin'
 
 export const motions = ['idle', 'walk', 'run', 'wave', 'dance', 'battle_stance', 'weapon_form']
 export const span = (motion: string) => (motion === 'weapon_form' ? 8 : 4)
-export function preview(canvas: HTMLCanvasElement, select: (p: Part) => void) {
+export type Stamp = (p: Part, face: Face, u: number, v: number) => void
+export function preview(
+  canvas: HTMLCanvasElement,
+  select: (p: Part) => void,
+  brush: { current: Stamp | null }
+) {
   const renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: true })
   const scene = new T.Scene(),
     cam = new T.PerspectiveCamera(31, 1, 0.02, 70)
@@ -33,7 +38,15 @@ export function preview(canvas: HTMLCanvasElement, select: (p: Part) => void) {
     back = new T.DirectionalLight('#a3baff', 2.1)
   key.position.set(-3, 5, 4)
   back.position.set(3, 4, -4)
-  scene.add(key, back, new T.HemisphereLight('#e9f6ff', '#bcaecc', 1.62))
+  const fill = new T.HemisphereLight('#e9f6ff', '#bcaecc', 1.62)
+  scene.add(key, back, fill)
+  let spin = false
+  const lights = {
+    Studio: ['#fff1df', '#a3baff', 2.35, 2.1, 1.62],
+    Sunset: ['#ffce98', '#ff873c', 2.9, 4.6, 1.33],
+    Moonlight: ['#a5dbff', '#9974ff', 2.15, 5.6, 0.93],
+    Neon: ['#f9b7ef', '#36ffe7', 2.5, 5.2, 1.2],
+  } as const
   const grid = new T.GridHelper(24, 96, 0x7694b9, 0x627898)
   grid.material.transparent = true
   grid.material.opacity = 0.22
@@ -75,7 +88,28 @@ export function preview(canvas: HTMLCanvasElement, select: (p: Part) => void) {
       new T.Vector2(((e.clientX - b.left) / b.width) * 2 - 1, 1 - ((e.clientY - b.top) / b.height) * 2),
       cam
     )
-    for (const hit of ray.intersectObject(root, true)) {
+    const hits = ray.intersectObject(root, true)
+    if (brush.current) {
+      // The overlay encloses the animated face, including recessed eye openings.
+      for (const hit of hits) {
+        if (!hit.uv || !hit.object.name.endsWith('_overlay')) continue
+        const part = hit.object.name.slice(0, -8) as Part
+        if (!parts.includes(part)) continue
+        const x = hit.uv.x * 64,
+          y = (1 - hit.uv.y) * 64
+        for (const face of faces) {
+          const [u, v, w, h] = rect(part, face, true)
+          if (x >= u && x < u + w && y >= v && y < v + h) {
+            select(part)
+            brush.current(part, face, x - u, y - v)
+            return
+          }
+        }
+      }
+      return
+    }
+    for (const hit of hits) {
+      if (hit.object.name === 'Aura') continue
       let n: T.Object3D | null = hit.object
       while (n) {
         if (parts.includes(n.name as Part)) {
@@ -90,6 +124,32 @@ export function preview(canvas: HTMLCanvasElement, select: (p: Part) => void) {
   controls.addEventListener('change', () => (dirty = true))
   return {
     view,
+    lighting(preset: keyof typeof lights) {
+      const [a, b, k, r, f] = lights[preset]
+      key.color.set(a)
+      back.color.set(b)
+      key.intensity = k
+      back.intensity = r
+      fill.intensity = f
+      dirty = true
+    },
+    rotate(enabled: boolean) {
+      spin = enabled
+      dirty = true
+      if (!spin) view()
+    },
+    still(save: (b: Blob) => void) {
+      const gridState = grid.visible,
+        boneState = bones.visible
+      grid.visible = ring.visible = bones.visible = false
+      renderer.render(scene, cam)
+      canvas.toBlob((b) => {
+        if (b) save(b)
+      })
+      grid.visible = ring.visible = gridState
+      bones.visible = boneState
+      dirty = true
+    },
     setup(actor: Entity, p: Project, outfit: Change, motion: string, strength: number) {
       if (root) dispose(root)
       for (const child of [...bones.children]) dispose(child)
@@ -163,7 +223,8 @@ export function preview(canvas: HTMLCanvasElement, select: (p: Part) => void) {
       dirty = false
       last = t
       bones.visible = show
-      grid.visible = floor
+      grid.visible = ring.visible = floor
+      if (spin) view(t * 90)
       draw(t)
       renderer.render(scene, cam)
     },

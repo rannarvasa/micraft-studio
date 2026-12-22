@@ -7,6 +7,25 @@ const color = z.string().regex(/^#[0-9a-f]{6}$/i)
 const offset = z.number().min(-32).max(32)
 const edge = z.number().min(0.25).max(32)
 export const designSchema = z.object({
+  edition: z.enum(['Original', 'Foundry', 'Tide', 'Eclipse']).default('Original'),
+  density: z.union([z.literal(1), z.literal(2), z.literal(4), z.literal(8)]).default(1),
+  ink: z.record(z.string().regex(/^[0-9]{1,6}$/), z.union([color, z.literal('erase')])).default({}),
+  accent: color.default('#ffc16b'),
+  highlight: color.default('#ffa457'),
+  sideLocks: z.boolean().default(false),
+  flipHair: z.boolean().default(false),
+  lapels: z.boolean().default(false),
+  goggles: z.boolean().default(false),
+  mantle: z.boolean().default(false),
+  bracer: z.boolean().default(false),
+  eyeHeight: z.number().min(0.65).max(1.55).default(1),
+  eyeGap: z.number().min(-3).max(3).default(0),
+  gazeX: z.number().min(-4).max(4).default(0),
+  iris: z.enum(['Natural', 'Crystal', 'Sunburst', 'Slit']).default('Natural'),
+  aura: z.enum(['Off', 'Fireflies', 'Frost', 'Spiral', 'Starfall']).default('Off'),
+  auraColor: color.default('#ffbc54'),
+  power: z.number().min(0).max(2).default(1),
+  finish: z.enum(['Matte', 'Alloy', 'Luminous']).default('Matte'),
   clockmaker: z.boolean().default(false),
   locks: z.boolean().default(false),
   fringeLength: z.number().min(0.5).max(1.15).default(1),
@@ -273,12 +292,12 @@ export function paintSkin(d: Design, imported?: string[]) {
 }
 export function canvasOf(map: string[]) {
   const canvas = document.createElement('canvas')
-  canvas.width = canvas.height = 64
+  canvas.width = canvas.height = Math.sqrt(map.length) || 64
   const ctx = canvas.getContext('2d')!
   map.forEach((v, i) => {
     if (v) {
       ctx.fillStyle = v
-      ctx.fillRect(i % 64, Math.floor(i / 64), 1, 1)
+      ctx.fillRect(i % canvas.width, Math.floor(i / canvas.width), 1, 1)
     }
   })
   return canvas
@@ -287,6 +306,19 @@ export function canvasOf(map: string[]) {
 export function classicStyle(d: Design): Design {
   return {
     ...d,
+    edition: 'Original',
+    sideLocks: false,
+    flipHair: false,
+    lapels: false,
+    goggles: false,
+    mantle: false,
+    bracer: false,
+    iris: 'Natural',
+    eyeHeight: 1,
+    eyeGap: 0,
+    gazeX: 0,
+    aura: 'Off',
+    finish: 'Matte',
     clockmaker: false,
     locks: false,
     tailored: false,
@@ -375,6 +407,101 @@ export function finery(d: Design) {
     }
     add('head', [3.68, 5.98, 4 + h], [0.56, 2.24, 0.12], shade(d.hair, 1.23))
   }
+  if (d.outer && d.style !== 'Bald' && d.sideLocks) {
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 8; i++) {
+        const h = [3.6, 4.25, 3.8, 3.4, 4, 4.3, 4.75, 5.24][i]
+        const x = side * (4.04 + d.hairDepth * 0.42 + (i % 3) * 0.034)
+        add(
+          'head',
+          [x, 8 - h / 2, 3.5 - i],
+          [0.11, h, 1.02],
+          shade(d.hair, [1.21, 1.4, 0.96, 1.07, 1.15, 0.91, 0.87, 0.79][i])
+        )
+        add(
+          'head',
+          [x + side * 0.064, 8 - h * 0.69, 3.68 - i],
+          [0.035, 0.61 + (i % 3) * 0.32, 0.33],
+          shade(d.hair, 1.72)
+        )
+      }
+      for (let i = 0; i < 4; i++)
+        add(
+          'head',
+          [side * (0.52 + i), 5.84 + 0.11 * i, -4.09],
+          [1.05, 4.2 - i * 0.22, 0.16],
+          shade(d.hair, 1 + (i % 2) * 0.26)
+        )
+    }
+    if (d.locks)
+      for (let n = 0; n < 8; n++) {
+        const x = 0.72 - 0.62 * n
+        const y = 7.85 - (0.55 + Math.floor(n / 2) * 0.46) * d.fringeLength
+        const z = 4 + d.hairDepth + 0.18 + 0.047 * n
+        add('head', [x, y, z], [0.64, 0.72 * d.fringeLength, 0.095], shade(d.hair, 1.18 + 0.13 * (n % 4)))
+        add(
+          'head',
+          [x, y + 0.23 * d.fringeLength, z + 0.058],
+          [0.64, 0.12, 0.04],
+          shade(d.highlight, 0.72 + (n % 3) * 0.11)
+        )
+      }
+  }
+  if (d.flipHair) for (const piece of pieces) piece.at[0] *= -1
+  if (d.outer && d.goggles) {
+    add('head', [0, 7.42, 0], [8.45, 0.54, 8.45], '#47251c')
+    for (const s of [-1, 1]) {
+      add('head', [s * 1.25, 7.48, 4.7], [2.14, 1.8, 0.37], '#43241d')
+      add('head', [s * 1.25, 7.48, 4.94], [1.85, 1.65, 0.23], d.accent)
+      add('head', [s * 1.25, 7.48, 5.08], [1.46, 1.26, 0.12], '#153344')
+      add('head', [s * 1.25, 7.29, 5.15], [1.18, 0.54, 0.05], d.eyes)
+      add('head', [s * 1.25 - 0.32, 7.77, 5.16], [0.43, 0.22, 0.08], '#d9fcff')
+      add('head', [s * 3.18, 7.48, 4.46], [1.83, 0.52, 0.56], '#59321e')
+    }
+    add('head', [0, 7.46, 4.86], [0.67, 0.29, 0.3], d.accent)
+  }
+  if (d.outer && d.shirt && !d.armor) {
+    const z = 2.18 + d.relief / 2
+    for (const s of [-1, 1]) {
+      if (d.lapels) {
+        for (let j = 0; j < 5; j++) {
+          const x = s * (2.45 - j * 0.46),
+            y = 11.53 - j * 0.72
+          add('body', [x, y, z], [1.15, 0.83, 0.25], shade(d.top, 1.47 - j * 0.09))
+          add(
+            'body',
+            [x - s * 0.46, y, z + 0.16],
+            [0.16, 0.79, 0.09],
+            j === 2 ? d.accent : shade(d.top, 2.08)
+          )
+        }
+        add('body', [s * 2, 0.48, z - 0.11], [3.65, 1.17, 0.22], shade(d.top, 0.78))
+        add('body', [s * 2, -0.09, z], [3.6, 0.14, 0.09], d.accent)
+        add('body', [s * 2.44, 9.9, z + 0.21], [0.36, 0.36, 0.14], d.accent)
+      }
+      if (d.mantle) {
+        const arm = s < 0 ? 'right_arm' : 'left_arm'
+        add(arm, [0, 1.69, 0], [4.62, 1.06, 4.64], shade(d.top, 1.4))
+        add(arm, [0, 1.18, 0], [4.71, 0.2, 4.72], d.accent)
+        add(arm, [0, 0.72, 0], [4.44, 0.72, 4.46], d.top)
+        add(arm, [s * 1.36, 1.7, 2.38], [0.46, 0.42, 0.15], d.accent)
+      }
+    }
+    if (d.bracer) {
+      add('right_arm', [0, -6.88, 0], [4.29, 3.86, 4.29], '#462922')
+      for (const y of [-5.22, -8.54]) add('right_arm', [0, y, 0], [4.43, 0.36, 4.43], d.accent)
+      add('right_arm', [0, -6.88, 2.23], [2.12, 2.12, 0.3], d.accent)
+      add('right_arm', [0, -6.88, 2.47], [1.6, 1.6, 0.24], shade(d.top, 0.64))
+      add('right_arm', [0, -6.88, 2.64], [0.95, 0.95, 0.18], d.auraColor)
+      for (let i = 0; i < 4; i++)
+        add(
+          'right_arm',
+          [Math.cos((i * Math.PI) / 2) * 1.19, -6.88 + Math.sin((i * Math.PI) / 2) * 1.19, 2.36],
+          [0.38, 0.38, 0.3],
+          d.accent
+        )
+    }
+  }
   if (d.outer && d.clockmaker && d.shirt && !d.armor) {
     const depth = d.relief / 2
     for (let i = 0; i <= 12; i++) {
@@ -399,4 +526,125 @@ export function finery(d: Design) {
     add('left_arm', [0.3, -7.5, 2.36 + depth], [0.7, 0.16, 0.1], '#392016')
   }
   return pieces
+}
+
+export const editions = {
+  Foundry: ['#953e1c', '#ffbb51', '#372e32', '#ffbb52', '#d77b20', '#ff9c3b', '#d78253'],
+  Tide: ['#15344d', '#62f9eb', '#124b60', '#75f9ed', '#11bcbf', '#46eaff', '#ad6847'],
+  Eclipse: ['#382343', '#fa92d5', '#271e43', '#eca75f', '#b868eb', '#d38bff', '#905244'],
+}
+export function atelier(d: Design, edition: keyof typeof editions): Design {
+  const [hair, highlight, top, accent, eyes, auraColor, skin] = editions[edition]
+  return {
+    ...clockmakerStyle(d),
+    edition,
+    hair,
+    highlight,
+    top,
+    accent,
+    eyes,
+    auraColor,
+    skin,
+    density: d.density === 1 ? 4 : d.density,
+    sideLocks: true,
+    lapels: true,
+    goggles: edition === 'Eclipse',
+    bracer: true,
+    mantle: edition === 'Tide',
+    eyeHeight: 1.36,
+    iris: edition === 'Foundry' ? 'Sunburst' : edition === 'Tide' ? 'Crystal' : 'Slit',
+    aura: edition === 'Foundry' ? 'Fireflies' : edition === 'Tide' ? 'Frost' : 'Spiral',
+    finish: edition === 'Foundry' ? 'Alloy' : 'Luminous',
+    pants: edition === 'Foundry' ? '#383137' : '#232339',
+    flipHair: edition === 'Tide',
+    browTint: shade(hair, 0.5),
+  }
+}
+
+// UV layout stays in classic units. Each cell holds a grid of separately editable texels.
+export function texture(d: Design, base = paintSkin(d)) {
+  const s = d.density,
+    n = 64 * s
+  if (s === 1) return base
+  const out = Array<string>(n * n).fill('')
+  const cache = new Map<string, string>()
+  const tint = (col: string, f: number) => {
+    const key = col + f
+    if (!cache.has(key)) cache.set(key, shade(col, f / 100))
+    return cache.get(key)!
+  }
+  for (let k = 0; k < 4096; k++) {
+    const col = base[k]
+    if (!col) continue
+    const x = k % 64,
+      y = k >> 6
+    const hair =
+      y < 16 && x < 32 && d.style !== 'Bald' && (y < 8 || y < 10 || ((x < 8 || x >= 16) && y < 13))
+    for (let b = 0; b < s; b++)
+      for (let a = 0; a < s; a++) {
+        const i = x * s + a,
+          j = y * s + b
+        let value = col
+        if (d.edition !== 'Original' && !d.pixels[k]) {
+          const grain = ((Math.floor((i * 2) / s) * 13 + Math.floor((j * 2) / s) * 7) % 9) - 4
+          let light = 100 + grain
+          if (hair) {
+            light += ((Math.floor((i * 2) / s) + Math.floor(j / (s * 3))) % 5) * 6 - 12
+            if (a === 0 && (x + y) % 3 === 0) light += 18
+          } else if (y >= 16) {
+            if (b === 0 && base[k - 64] !== col) light += 7
+            if (b === s - 1 && base[k + 64] !== col) light -= 10
+            if (y >= 20 && y <= 31 && x >= 20 && x < 28) {
+              if (a === 0 && x === 23) light -= 29
+              if (y === 31 && (i % s === 0 || i % s === s - 1)) light -= 25
+            }
+          }
+          value = tint(col, light)
+        }
+        out[j * n + i] = value
+      }
+  }
+  for (const [k, c] of Object.entries(d.ink)) if (+k < n * n) out[+k] = c === 'erase' ? '' : c
+  return out
+}
+export function swatch(i: number) {
+  if (i >= 192) throw Error('No free detail colors')
+  return [(i < 64 ? 56 : i < 128 ? 24 : 32) + (i % 8), Math.floor(i / 8) % 8]
+}
+export function extrude(
+  part: Part,
+  face: Face,
+  i: number,
+  j: number,
+  step: number,
+  depth: number,
+  color: string
+): Design['cubes'][number] {
+  const [, , , , w, h, z] = tiles[parts.indexOf(part)]
+  const [, , a, b] = rect(part, face)
+  const u = i - a / 2,
+    v = b / 2 - j
+  const y = part === 'head' ? 4 : part === 'body' ? 6 : part.endsWith('leg') ? -6 : -4
+  const front = (z + depth) / 2,
+    side = (w + depth) / 2,
+    cap = (h + depth) / 2
+  const at = {
+    Front: [u, y + v, front],
+    Back: [-u, y + v, -front],
+    Left: [side, y + v, -u],
+    Right: [-side, y + v, u],
+    Top: [u, y + cap, -v],
+    Bottom: [u, y - cap, v],
+  }[face]
+  return {
+    part,
+    at,
+    size:
+      face === 'Front' || face === 'Back'
+        ? [step, step, depth]
+        : face === 'Right' || face === 'Left'
+          ? [depth, step, step]
+          : [step, depth, step],
+    color,
+  }
 }

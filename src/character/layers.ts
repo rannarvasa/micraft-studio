@@ -1,9 +1,12 @@
+import { aura } from './aura'
 import * as T from 'three'
 import { subdivide } from '../blockbench/performance'
 import { finery, parts, type Design } from './skin'
 
 export function fitSkin(d: Design, joints: Map<string, T.Group>) {
   const updates: ((t: number) => void)[] = []
+  const fx = aura(d, joints.get('body')!)
+  if (fx) updates.push(fx)
   for (const part of parts) {
     const group = joints.get(part)!
     const [sx, sy, sz] = d.scales[part] ?? [1, 1, 1]
@@ -39,13 +42,25 @@ export function fitSkin(d: Design, joints: Map<string, T.Group>) {
     const parent = joints.get(c.part)!
     const cube = new T.Mesh(
       new T.BoxGeometry(...c.size.map((n) => n * 0.065)),
-      new T.MeshLambertMaterial({ color: c.color })
+      d.finish === 'Matte'
+        ? new T.MeshLambertMaterial({ color: c.color })
+        : new T.MeshPhongMaterial({
+            color: c.color,
+            shininess: 36,
+            specular: d.finish === 'Alloy' ? 0x826645 : 0x333333,
+            emissive:
+              d.finish === 'Luminous' && [d.accent, d.eyes, d.auraColor, d.highlight].includes(c.color)
+                ? c.color
+                : 0,
+            emissiveIntensity: 0.55 * d.power,
+          })
     )
     cube.name = 'Detail ' + (i + 1)
     cube.position.fromArray(c.at).multiplyScalar(0.065)
     if (i >= d.cubes.length && c.part === 'head' && d.motion && d.hairMotion) {
       const { x, y, z } = cube.position
-      const weight = Math.max(0, -x) * d.hairMotion
+      const weight =
+        Math.max(0, d.flipHair ? x : -x) * d.hairMotion * (z > 0.26 && y < 0.49 && c.size[0] < 1 ? 1 : 0)
       updates.push((t) => {
         const flutter = Math.sin(t * 3.4 + 2 * x) + 0.35 * Math.sin(t * 6)
         cube.position.set(

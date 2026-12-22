@@ -27,6 +27,8 @@ import {
   ChevronRight,
   Film,
   Footprints,
+  Sparkles,
+  Palette,
 } from 'lucide-react'
 import { useS, edit, patch, history, addEntity, save, updateEntity, inform } from '../stores/studio'
 import { entity, clip } from '../schemas/project'
@@ -42,15 +44,22 @@ import {
   clockmakerStyle,
   tailoredStyle,
   defaults,
-  paintSkin,
+  texture,
+  editions,
+  atelier,
+  extrude,
+  designSchema,
   canvasOf,
   type Design,
   type Face,
   type Part,
 } from './skin'
-import { preview, motions, span } from './preview'
+import { preview, motions, span, type Stamp } from './preview'
 import './character.css'
+import { atelierLauncher } from '../storage/files'
 const tabs = [
+  ['Design', Palette],
+  ['Effects', Sparkles],
   ['Body', UserRound],
   ['Face', Smile],
   ['Hair', Scissors],
@@ -63,13 +72,20 @@ const tabs = [
 type Tab = (typeof tabs)[number][0]
 const title = (v: string) => v.replaceAll('_', ' ').replace(/^./, (m) => m.toUpperCase())
 type Update = (v: Partial<Design>) => void
-function Painter({ d, part, update }: { d: Design; part: Part; update: Update }) {
+type BrushRef = { current: Stamp | null }
+function Painter({ d, part, update, brush }: { d: Design; part: Part; update: Update; brush: BrushRef }) {
   const [face, F] = useState<Face>('Front'),
     [layer, L] = useState(false),
     [color, C] = useState('#ffae50'),
+    [direct, setDirect] = useState(false),
+    [mirror, setMirror] = useState(false),
+    [depth, setDepth] = useState(0.5),
     [tool, T] = useState('Brush')
-  const [x, y, w, h] = rect(part, face, layer)
-  const map = paintSkin(d),
+  const s = d.density,
+    n = 64 * s,
+    field = s === 1 ? 'pixels' : 'ink'
+  const [x, y, w, h] = rect(part, face, layer).map((v) => v * s)
+  const map = texture(d),
     canvas = useRef<HTMLCanvasElement>(null),
     stroke = useRef<Design['pixels']>({})
   useEffect(() => {
@@ -84,33 +100,87 @@ function Painter({ d, part, update }: { d: Design; part: Part; update: Update })
     const i = Math.floor(((e.clientX - b.left) / b.width) * w),
       j = Math.floor(((e.clientY - b.top) / b.height) * h)
     if (i < 0 || j < 0 || i >= w || j >= h) return
-    const k = x + i + (y + j) * 64
+    mark(part, face, i, j, c)
+  }
+  useEffect(() => {
+    if (direct)
+      brush.current = (p, f, u, v) => {
+        F(f)
+        mark(p, f, Math.floor(u * s), Math.floor(v * s))
+      }
+    return () => {
+      brush.current = null
+    }
+  })
+  function mark(part: Part, face: Face, i: number, j: number, c?: HTMLCanvasElement) {
+    const [x, y, w, h] = rect(part, face, layer).map((v) => v * s)
+    const k = x + i + (y + j) * n
+    const cols = mirror ? [...new Set([i, w - 1 - i])] : [i]
+    if (tool === 'Raise') {
+      if (d.cubes.length + cols.length > 64) return inform('Maximum 64 attached cubes')
+      update({
+        cubes: [
+          ...d.cubes,
+          ...cols.map((col) =>
+            extrude(
+              part,
+              face,
+              (col + 0.5) / s,
+              (j + 0.5) / s,
+              Math.max(0.25, 1 / s),
+              depth + (layer ? d.relief : 0),
+              map[x + col + (y + j) * n] || color
+            )
+          ),
+        ],
+      })
+      return
+    }
     if (tool === 'Pick') {
       if (map[k]) C(map[k])
       return
     }
     if (tool === 'Fill') {
-      const pixels = { ...d.pixels }
-      for (let a = 0; a < w; a++) for (let b = 0; b < h; b++) pixels[x + a + (y + b) * 64] = color
-      update({ pixels })
+      const pixels = { ...d[field] }
+      for (let a = 0; a < w; a++) for (let b = 0; b < h; b++) pixels[x + a + (y + b) * n] = color
+      update({ [field]: pixels })
+      return
+    }
+    if (!c) {
+      const pixels = { ...d[field] }
+      for (const col of cols) pixels[x + col + (y + j) * n] = tool === 'Erase' ? 'erase' : color
+      update({ [field]: pixels })
       return
     }
     const ctx = c.getContext('2d')!
-    if (tool === 'Erase') {
-      stroke.current[k] = 'erase'
-      ctx.clearRect(i, j, 1, 1)
-    } else {
-      stroke.current[k] = color
-      ctx.fillStyle = color
-      ctx.fillRect(i, j, 1, 1)
+    for (const col of cols) {
+      const k = x + col + (y + j) * n
+      if (tool === 'Erase') {
+        stroke.current[k] = 'erase'
+        ctx.clearRect(col, j, 1, 1)
+      } else {
+        stroke.current[k] = color
+        ctx.fillStyle = color
+        ctx.fillRect(col, j, 1, 1)
+      }
     }
   }
   function finish() {
-    if (Object.keys(stroke.current).length) update({ pixels: { ...d.pixels, ...stroke.current } })
+    if (Object.keys(stroke.current).length) update({ [field]: { ...d[field], ...stroke.current } })
     stroke.current = {}
   }
   return (
     <>
+      <label>
+        Paint on model
+        <input type="checkbox" checked={direct} onChange={(e) => setDirect(e.target.checked)} />
+      </label>
+      {direct && (
+        <small>
+          Click the character to use the selected tool on the skin under its accessories. Drag to orbit.
+          Pause for precise edits.
+        </small>
+      )}
       <label>
         Face
         <select value={face} onChange={(e) => F(e.target.value as Face)}>
@@ -165,7 +235,7 @@ function Painter({ d, part, update }: { d: Design; part: Part; update: Update })
         <input aria-label="Brush color" type="color" value={color} onChange={(e) => C(e.target.value)} />
       </label>
       <div className="cs-options">
-        {['Brush', 'Erase', 'Pick', 'Fill'].map((n) => (
+        {['Brush', 'Erase', 'Pick', 'Fill', 'Raise'].map((n) => (
           <button key={n} aria-pressed={tool === n} onClick={() => T(n)}>
             {n}
           </button>
@@ -173,13 +243,37 @@ function Painter({ d, part, update }: { d: Design; part: Part; update: Update })
       </div>
       <button
         onClick={() => {
-          const pixels = { ...d.pixels }
-          for (let i = 0; i < w; i++) for (let j = 0; j < h; j++) delete pixels[x + i + (y + j) * 64]
-          update({ pixels })
+          const pixels = { ...d[field] }
+          for (let i = 0; i < w; i++) for (let j = 0; j < h; j++) delete pixels[x + i + (y + j) * n]
+          update({ [field]: pixels })
         }}
       >
         Reset face
       </button>
+      <label>
+        Mirror stroke
+        <input type="checkbox" checked={mirror} onChange={(e) => setMirror(e.target.checked)} />
+      </label>
+      {tool === 'Raise' && (
+        <>
+          <label>
+            Extrusion depth <output>{depth} px</output>
+          </label>
+          <input
+            type="range"
+            aria-label="Extrusion depth"
+            min={0.25}
+            max={3}
+            step={0.25}
+            value={depth}
+            onChange={(e) => setDepth(+e.target.value)}
+          />
+          <small>
+            Tap a pixel to attach a matching cube. Minimum width ¼ skin pixel. Edit or delete it in Cubes.{' '}
+            {64 - d.cubes.length} slots left.
+          </small>
+        </>
+      )}
       <small>Paint overrides presets. Reset this face to reveal its original pixels.</small>
     </>
   )
@@ -190,7 +284,9 @@ function Controls({
   update,
   part,
   select,
+  brush,
 }: {
+  brush: BrushRef
   tab: Tab
   d: Design
   update: Update
@@ -288,11 +384,94 @@ function Controls({
       </button>
     </>
   )
+  const resolution = (
+    <label>
+      Texture size
+      <select
+        value={d.density}
+        onChange={(e) => {
+          const density = +e.target.value as Design['density']
+          const ink: Design['ink'] = {}
+          const pixels = { ...d.pixels }
+          if (Object.keys(d.ink).length) {
+            const old = d.density * 64,
+              n = density * 64
+            for (let i = 0; i < n * n; i++) {
+              const value =
+                d.ink[Math.floor(((i % n) * old) / n) + old * Math.floor((Math.floor(i / n) * old) / n)]
+              if (value) (density === 1 ? pixels : ink)[i] = value
+            }
+          }
+          update({ density, ink, pixels })
+        }}
+      >
+        {[1, 2, 4, 8].map((s) => (
+          <option value={s} key={s}>
+            {64 * s} × {64 * s}
+          </option>
+        ))}
+      </select>
+    </label>
+  )
+  if (tab === 'Design')
+    return (
+      <>
+        <div className="cs-kicker">TIM &nbsp; / &nbsp; ATELIER</div>
+        {(Object.keys(editions) as (keyof typeof editions)[]).map((name, i) => (
+          <button
+            key={name}
+            className="cs-look"
+            aria-pressed={d.edition === name}
+            onClick={() => update(atelier(d, name))}
+          >
+            <span className="cs-gems">
+              {editions[name].slice(0, 4).map((c) => (
+                <i key={c} style={{ background: c }} />
+              ))}
+            </span>
+            <span>
+              <strong>{name}</strong>
+              <small>{['Copper • workshop', 'Lagoon • sentry', 'Amethyst • night pilot'][i]}</small>
+            </span>
+            {d.edition === name && <Check size={15} />}
+          </button>
+        ))}
+        {resolution}
+        <small>Lowering resolution can discard painted detail. Undo restores it.</small>
+        <h4>Detachable details</h4>
+        {toggle('outer', 'Raised details')}
+        {toggle('goggles', 'Pilot goggles')}
+        {toggle('lapels', 'Stepped lapels')}
+        {toggle('mantle', 'Shoulder plates')}
+        {toggle('bracer', 'Mechanical bracer')}
+        {color('accent', 'Trim')}
+        <small>
+          Lapels, plates and bracer use the shirt layer. Disable skin armor to see them. Clothing includes
+          Tim’s original looks.
+        </small>
+      </>
+    )
+  if (tab === 'Effects')
+    return (
+      <>
+        <h4>Movie effects</h4>
+        {choice('aura', 'Particles', ['Off', 'Fireflies', 'Frost', 'Spiral', 'Starfall'])}
+        {color('auraColor', 'Particle tint')}
+        {slider('Intensity', d.power, 0, 2, 0.05, (v) => update({ power: v }))}
+        {choice('finish', 'Detail finish', ['Matte', 'Alloy', 'Luminous'])}
+        {color('accent', 'Trim')}
+        <small>
+          Scrub to inspect particles. Studio projects preserve motion and material effects. PNG and
+          Blockbench exports keep static colors.
+        </small>
+      </>
+    )
   if (tab === 'Paint')
     return (
       <>
         {picker(part, select)}
-        <Painter d={d} part={part} update={update} />
+        {resolution}
+        <Painter brush={brush} d={d} part={part} update={update} />
       </>
     )
   if (tab === 'Face')
@@ -301,6 +480,10 @@ function Controls({
         {toggle('animated', 'Animated face')}
         {choice('gaze', 'Eyes', ['Classic', 'Wide', 'Focused', 'Round', 'Sleepy', 'Sparkle', 'Closed'])}
         {color('eyes', 'Iris')}
+        {choice('iris', 'Iris pattern', ['Natural', 'Crystal', 'Sunburst', 'Slit'])}
+        {slider('Eye height', d.eyeHeight, 0.65, 1.55, 0.05, (v) => update({ eyeHeight: v }))}
+        {slider('Eye spacing', d.eyeGap, -3, 3, 0.25, (v) => update({ eyeGap: v }))}
+        {slider('Look direction', d.gazeX, -4, 4, 0.25, (v) => update({ gazeX: v }))}
         {choice('brow', 'Brows', ['Soft', 'Bold', 'Raised', 'Arched', 'Fine', 'None'])}
         {choice('nose', 'Nose', ['Subtle', 'Square', 'None'])}
         {choice('mouth', 'Mouth', ['Smile', 'Straight', 'Open', 'Smirk', 'Grin', 'Pout', 'None'])}
@@ -314,6 +497,9 @@ function Controls({
       <>
         {choice('style', 'Cut', ['Sweep', 'Crop', 'Fringe', 'Block cut', 'Bald'])}
         {color('hair', 'Hair color')}
+        {toggle('sideLocks', 'Temple and back layers')}
+        {toggle('flipHair', 'Reverse sweep')}
+        {color('highlight', 'Fringe highlight')}
         {toggle('locks', 'Layered fringe')}
         {d.locks && (
           <>
@@ -403,6 +589,26 @@ function Controls({
                 onChange={(e) => changeCube({ color: e.target.value })}
               />
             </label>
+            <button
+              disabled={d.cubes.length >= 64}
+              onClick={() => {
+                I(d.cubes.length)
+                update({
+                  cubes: [
+                    ...d.cubes,
+                    {
+                      ...cube,
+                      at: [-cube.at[0], cube.at[1], cube.at[2]],
+                      part: cube.part.replace(/left|right/, (m) =>
+                        m === 'left' ? 'right' : 'left'
+                      ) as Part,
+                    },
+                  ],
+                })
+              }}
+            >
+              Mirror duplicate
+            </button>
             <h4>Size in pixels</h4>
             {vector(cube.size, ['Width', 'Height', 'Depth'], 0.25, 16, (size) => changeCube({ size }))}
             <h4>Position from pivot</h4>
@@ -435,7 +641,16 @@ function Controls({
       </div>
       <button
         onClick={() =>
-          update({ shirt: false, trousers: false, boots: false, armor: false, style: 'Bald', pixels: {} })
+          update({
+            shirt: false,
+            trousers: false,
+            boots: false,
+            armor: false,
+            style: 'Bald',
+            goggles: false,
+            pixels: {},
+            ink: {},
+          })
         }
       >
         Base skin · shorts only
@@ -453,14 +668,18 @@ export function CharacterStudio() {
   const { p, id, t, status, toast, error } = useS(),
     cast = p.entities.filter((e) => e.look && e.kind === 'character'),
     actor = cast.find((e) => e.id === id) ?? cast[0]
-  const [tab, B] = useState<Tab>('Body'),
+  const [tab, B] = useState<Tab>(atelierLauncher ? 'Design' : 'Body'),
     [part, S] = useState<Part>('head'),
+    [light, setLight] = useState<'Studio' | 'Sunset' | 'Moonlight' | 'Neon'>('Studio'),
+    [spin, setSpin] = useState(false),
     [bones, H] = useState(false),
+    [section, setSection] = useState('Full look'),
     [floor, G] = useState(true),
     [strength, setStrength] = useState(1),
     [target, setTarget] = useState(''),
     [motion, M] = useState('idle'),
     [playing, P] = useState(true)
+  const brush = useRef<Stamp | null>(null)
   const canvas = useRef<HTMLCanvasElement>(null),
     stage = useRef<ReturnType<typeof preview> | null>(null),
     time = useRef(0),
@@ -474,7 +693,7 @@ export function CharacterStudio() {
     if (locked) return inform('Unlock the character in the movie editor first')
     const design = { ...(d ?? defaults()), ...v }
     updateEntity(actor.id, {
-      look: { ...actor.look!, rig: 'Pixel', design, atlas: canvasOf(paintSkin(design)).toDataURL() },
+      look: { ...actor.look!, rig: 'Pixel', design, atlas: canvasOf(texture(design)).toDataURL() },
     })
   }
   function add() {
@@ -491,7 +710,7 @@ export function CharacterStudio() {
     if (!canvas.current) return
     let view: ReturnType<typeof preview>
     try {
-      view = preview(canvas.current, S)
+      view = preview(canvas.current, S, brush)
     } catch {
       inform('Enable WebGL 2 in Chrome or Edge for 3D preview.')
       return
@@ -502,6 +721,12 @@ export function CharacterStudio() {
       view.dispose()
     }
   }, [!!actor])
+  useEffect(() => {
+    stage.current?.lighting(light)
+  }, [light, !!actor])
+  useEffect(() => {
+    stage.current?.rotate(spin)
+  }, [spin, !!actor])
   useEffect(() => {
     if (actor) stage.current?.setup(actor, p, outfit, motion, strength)
   }, [actor, p, t, motion, strength])
@@ -526,16 +751,19 @@ export function CharacterStudio() {
     try {
       if (file.type !== 'image/png' || file.size > 1500000) throw Error()
       const img = await createImageBitmap(file)
-      if (img.width !== 64 || img.height !== 64) {
+      const n = img.width,
+        density = (n / 64) as Design['density']
+      if (![64, 128, 256, 512].includes(n) || img.height !== n) {
         img.close()
         throw Error()
       }
       const c = canvasOf([]),
         ctx = c.getContext('2d')!
+      c.width = c.height = n
       ctx.drawImage(img, 0, 0)
       img.close()
-      const rgba = ctx.getImageData(0, 0, 64, 64).data,
-        base = paintSkin({ ...(d ?? defaults()), pixels: {} }),
+      const rgba = ctx.getImageData(0, 0, n, n).data,
+        base = texture({ ...(d ?? defaults()), density, ink: {}, pixels: {} }),
         pixels: Design['pixels'] = {}
       base.forEach((b, i) => {
         const col =
@@ -547,11 +775,16 @@ export function CharacterStudio() {
                 .join('')
         if (col !== b) pixels[i] = col || 'erase'
       })
-      update({ pixels, animated: false })
+      update({
+        density,
+        pixels: density === 1 ? pixels : {},
+        ink: density === 1 ? {} : pixels,
+        animated: false,
+      })
       B('Paint')
       inform('Imported as paint. Reset faces to use presets.')
     } catch {
-      inform('Choose a 64 × 64 PNG skin.')
+      inform('Choose a square 64, 128, 256 or 512 pixel PNG skin.')
     }
   }
   const icon = 16
@@ -611,6 +844,7 @@ export function CharacterStudio() {
                 aria-pressed={tab === n}
                 onClick={() => {
                   B(n)
+                  if (n !== 'Effects') setSpin(false)
                   H(n === 'Rig')
                   if (n === 'Face' && !emotions.includes(motion)) choose('sad')
                   if (n === 'Hair' || n === 'Face') {
@@ -625,7 +859,9 @@ export function CharacterStudio() {
               </button>
             ))}
             <div className="cs-files">
-              <h4>64 × 64 skin</h4>
+              <h4>
+                {64 * (d?.density ?? 1)} × {64 * (d?.density ?? 1)} skin
+              </h4>
               <label>
                 <Upload size={15} />
                 Import PNG
@@ -643,16 +879,14 @@ export function CharacterStudio() {
               <button
                 disabled={!enabled}
                 title="Exports base and outer pixels only"
-                onClick={() =>
-                  canvasOf(paintSkin(d!)).toBlob((b) => b && download(actor.name + '.png', b))
-                }
+                onClick={() => canvasOf(texture(d!)).toBlob((b) => b && download(actor.name + '.png', b))}
               >
                 <Download size={15} />
                 Export PNG
               </button>
             </div>
           </nav>
-          <div className="cs-stage">
+          <div className="cs-stage" data-light={light}>
             <canvas ref={canvas} aria-label="Live character preview" />
             <div className="cs-actions">
               <button aria-pressed={bones} onClick={() => H(!bones)}>
@@ -763,8 +997,10 @@ export function CharacterStudio() {
                   </>
                 ) : (
                   <>
-                    {Object.keys(d!.pixels).length > 0 && (
-                      <button onClick={() => update({ pixels: {} })}>Clear paint overrides</button>
+                    {Object.keys(d!.pixels).length + Object.keys(d!.ink).length > 0 && (
+                      <button onClick={() => update({ pixels: {}, ink: {} })}>
+                        Clear paint overrides
+                      </button>
                     )}
                     {tab === 'Face' && d!.animated && (
                       <>
@@ -824,7 +1060,137 @@ export function CharacterStudio() {
                         <h4>Facial features</h4>
                       </>
                     )}
-                    <Controls key={actor.id} tab={tab} d={d!} update={update} part={part} select={S} />
+                    {tab === 'Effects' && (
+                      <>
+                        <h4>Preview lighting</h4>
+                        <div className="cs-emotions">
+                          {(['Studio', 'Sunset', 'Moonlight', 'Neon'] as const).map((n) => (
+                            <button key={n} aria-pressed={light === n} onClick={() => setLight(n)}>
+                              {n}
+                            </button>
+                          ))}
+                        </div>
+                        <label>
+                          Turntable
+                          <input
+                            type="checkbox"
+                            checked={spin}
+                            onChange={(e) => {
+                              setSpin(e.target.checked)
+                              if (e.target.checked) P(true)
+                            }}
+                          />
+                        </label>
+                        <button
+                          onClick={() =>
+                            stage.current?.still((b) => download(actor.name + '-portrait.png', b))
+                          }
+                        >
+                          Save transparent portrait
+                        </button>
+                        <small>
+                          Lighting and turntable affect only this preview. Pause to frame a portrait.
+                        </small>
+                      </>
+                    )}
+                    <Controls
+                      brush={brush}
+                      key={actor.id}
+                      tab={tab}
+                      d={d!}
+                      update={update}
+                      part={part}
+                      select={S}
+                    />
+                    {tab === 'Design' && (
+                      <>
+                        <button onClick={() => download(actor.name + '.look.json', d!)}>
+                          Save reusable look
+                        </button>
+                        <label>
+                          Transfer
+                          <select value={section} onChange={(e) => setSection(e.target.value)}>
+                            {['Full look', 'Hair only', 'Face only', 'Clothing only', 'Effects only'].map(
+                              (n) => (
+                                <option key={n}>{n}</option>
+                              )
+                            )}
+                          </select>
+                        </label>
+                        <label className="cs-load">
+                          Apply look from file
+                          <input
+                            type="file"
+                            accept=".json"
+                            hidden
+                            onChange={async (e) => {
+                              const file = e.target.files?.[0]
+                              e.target.value = ''
+                              if (!file) return
+                              try {
+                                if (file.size > 12e6) throw Error()
+                                const data = JSON.parse(await file.text())
+                                if (!data?.skin || !data?.style || !data?.cubes) throw Error()
+                                const look = designSchema.parse(data)
+                                const sets: Record<string, (keyof Design)[]> = {
+                                  'Hair only': [
+                                    'hair',
+                                    'style',
+                                    'locks',
+                                    'sideLocks',
+                                    'flipHair',
+                                    'highlight',
+                                    'fringeLength',
+                                    'hairDepth',
+                                    'hairMotion',
+                                  ],
+                                  'Face only': [
+                                    'animated',
+                                    'eyes',
+                                    'browTint',
+                                    'gaze',
+                                    'brow',
+                                    'mouth',
+                                    'nose',
+                                    'eyeHeight',
+                                    'eyeGap',
+                                    'gazeX',
+                                    'iris',
+                                  ],
+                                  'Clothing only': [
+                                    'tailored',
+                                    'classic',
+                                    'clockmaker',
+                                    'shirt',
+                                    'trousers',
+                                    'boots',
+                                    'top',
+                                    'pants',
+                                    'shoes',
+                                    'metal',
+                                    'armor',
+                                    'accent',
+                                    'lapels',
+                                    'bracer',
+                                    'mantle',
+                                    'goggles',
+                                    'relief',
+                                  ],
+                                  'Effects only': ['finish', 'aura', 'auraColor', 'power'],
+                                }
+                                update(
+                                  section === 'Full look'
+                                    ? look
+                                    : Object.fromEntries(sets[section].map((key) => [key, look[key]]))
+                                )
+                              } catch {
+                                inform('Select a Character Studio .look.json file.')
+                              }
+                            }}
+                          />
+                        </label>
+                      </>
+                    )}
                     <button onClick={() => update(defaults())}>
                       <RotateCcw size={14} />
                       Reset character design

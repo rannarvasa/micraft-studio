@@ -15,6 +15,9 @@ const items = {
   tim_classic: skin(true),
   tim_tailored: skin('tailored'),
   tim_clockmaker: skin('clockmaker'),
+  tim_foundry: skin('Foundry'),
+  tim_tide: skin('Tide'),
+  tim_eclipse: skin('Eclipse'),
   ...props,
   ...wearables,
   chi_sword: meridian(),
@@ -23,6 +26,7 @@ const items = {
 }
 const key = process.argv[2]
 if (
+  key !== 'atelier' &&
   key !== 'faces' &&
   key !== 'heroes' &&
   key !== 'wardrobe' &&
@@ -30,11 +34,12 @@ if (
   !Object.hasOwn(items, key)
 ) {
   console.log(
-    'Usage: node scripts/model-source/create.mjs ' + ['all', 'wardrobe', ...Object.keys(items)].join('|')
+    'Usage: node scripts/model-source/create.mjs ' +
+      ['all', 'atelier', 'wardrobe', ...Object.keys(items)].join('|')
   )
   process.exit(key ? 1 : 0)
 }
-const mcp = await startMCP()
+const mcp = await startMCP(Number(process.env.BB_BRIDGE_PORT || 8188))
 const call = (name, args = {}) => mcp.call(name, args)
 let dir
 async function create(name, { size, image, groups, cubes, bones, animation }) {
@@ -63,7 +68,11 @@ async function create(name, { size, image, groups, cubes, bones, animation }) {
   if (!p.textures[0].source?.startsWith('data:image/png')) throw Error('Missing pixels')
   if (p.elements.length !== cubes.length) throw Error('Cube mismatch')
   writeFileSync(join(dir, name + '.bbmodel'), model.content, { flag: 'wx' })
-  if (name === 'tim' || name === 'tim_clockmaker')
+  if (
+    name === 'tim' ||
+    name === 'tim_clockmaker' ||
+    ['tim_foundry', 'tim_tide', 'tim_eclipse'].includes(name)
+  )
     writeFileSync(join(dir, name + '.png'), image, { flag: 'wx' })
   console.log(
     name,
@@ -91,6 +100,7 @@ try {
   for (const [name, recipe] of Object.entries(items))
     if (
       key === 'all' ||
+      (key === 'atelier' && ['tim_foundry', 'tim_tide', 'tim_eclipse'].includes(name)) ||
       (key === 'faces' && ['tim', 'tim_skin', 'tim_hero'].includes(name)) ||
       key === name ||
       (key === 'heroes' && ['tim_hero', 'wear_aegis'].includes(name)) ||

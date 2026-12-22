@@ -1,5 +1,7 @@
 # Micraft Studio
 
+**[Character Studio · Atelier](docs/CHARACTER_STUDIO.md#atelier)** opens at /atelier.html or with START_ATELIER.bat. Try Foundry, Tide or Eclipse. The editable presets and sample project are in examples/atelier.
+
 [Character Studio](docs/CHARACTER_STUDIO.md) opens at /character.html or from the Character button in the movie toolbar.
 
 **[Tim • Aegis Rising](docs/MERIDIAN.md#tim--aegis-rising)** opens from File → Open project or /aegis.html. Choose the Hero rig to use the rebuilt Tim and Aegis armor.

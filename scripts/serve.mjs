@@ -40,11 +40,13 @@ server.listen(port, host, () => {
   const url =
     'http://127.0.0.1:' +
     port +
-    (process.argv.includes('--clockmaker')
-      ? '/clockmaker.html'
-      : process.argv.includes('--character')
-        ? '/character.html'
-        : '/studio-2.5.html')
+    (process.argv.includes('--atelier')
+      ? '/atelier.html'
+      : process.argv.includes('--clockmaker')
+        ? '/clockmaker.html'
+        : process.argv.includes('--character')
+          ? '/character.html'
+          : '/studio-2.5.html')
   console.log('Blockstory Studio is ready at ' + url)
   if (process.argv.includes('--open') && process.platform === 'win32')
     spawn('cmd.exe', ['/c', 'start', '', url], { stdio: 'ignore', windowsHide: true })

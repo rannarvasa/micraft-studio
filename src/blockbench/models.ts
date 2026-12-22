@@ -1,5 +1,5 @@
 import { insetFace } from '../character/acting'
-import { canvasOf, paintSkin } from '../character/skin'
+import { canvasOf, texture } from '../character/skin'
 import { fitSkin } from '../character/layers'
 import { acting } from './hero'
 import { articulate, face } from './performance'
@@ -201,13 +201,15 @@ export function pixelTim(l: Look) {
   const skinModel =
     design &&
     builtin(
-      design.clockmaker
-        ? 'tim_clockmaker'
-        : design.tailored
-          ? 'tim_tailored'
-          : design.classic
-            ? 'tim_classic'
-            : 'tim_skin'
+      design.edition !== 'Original'
+        ? 'tim_' + design.edition.toLowerCase()
+        : design.clockmaker
+          ? 'tim_clockmaker'
+          : design.tailored
+            ? 'tim_tailored'
+            : design.classic
+              ? 'tim_classic'
+              : 'tim_skin'
     )
   const { root, joints } =
     design && skinModel
@@ -227,7 +229,7 @@ export function pixelTim(l: Look) {
               ),
           },
           0.065,
-          l.atlas ? canvasOf(paintSkin(design)).toDataURL() : undefined
+          l.atlas || design.density !== 1 ? canvasOf(texture(design)).toDataURL() : undefined
         )
       : hero
         ? buildModel(builtin('tim_hero'))

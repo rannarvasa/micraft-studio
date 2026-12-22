@@ -425,3 +425,55 @@
   font-size: 12px;
   padding: 7px 1px;
 }
+.cs .cs-look {
+  padding: 10px;
+  justify-content: flex-start;
+  gap: 13px;
+  text-align: left;
+}
+.cs-look strong {
+  display: block;
+  font-size: 15px;
+}
+.cs-look small {
+  display: block;
+  margin-top: 2px;
+}
+.cs-look svg {
+  margin-left: auto;
+}
+.cs-gems {
+  display: grid;
+  grid-template-columns: repeat(2, 19px);
+  border-radius: 6px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.cs-gems i {
+  height: 19px;
+}
+.cs-kicker {
+  color: var(--teal);
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+.cs-options {
+  flex-wrap: wrap;
+}
+.cs-stage[data-light='Sunset'] {
+  background: radial-gradient(ellipse at 30% 25%, #c6895a, #623d44 53%, #271d32);
+}
+.cs-stage[data-light='Moonlight'] {
+  background: radial-gradient(ellipse at 70% 25%, #525385, #202749 53%, #101728);
+}
+.cs-stage[data-light='Neon'] {
+  background: radial-gradient(ellipse at 80% 20%, #1e6a73, #212343 53%, #351b39);
+}
+.cs .cs-load {
+  cursor: pointer;
+  border: 1px dashed #567089;
+  border-radius: 8px;
+  padding: 9px;
+  justify-content: center;
+}

@@ -118,3 +118,9 @@ Open /tailored.html or Clothing → Tailored Tim for the MCP texture preset. Ver
 
 ## Clockmaker Tim
 Added an isolated /clockmaker.html launcher, a reusable clothing preset, animated copper fringe controls, a sample project and native MCP asset. Blockbench 5.2.4 produced 56 cubes on six bones with a sample animation. Passed the production build, 42 unit tests, both Character Studio browser tests, and a separate Chromium check of offline fringe persistence, reapplying the preset and exporting 56 editable cubes. Inspected idle, wave and happy samples. The full movie suite was started separately and is pending. Windows startup has not been tested. The concept notebook is omitted to keep weapon sockets free. Hair motion is procedural in Studio.
+
+## Character Studio · Atelier
+
+Foundry, Tide and Eclipse were authored through the bundled MCP bridge with Blockbench 5.2.4. Native files have 148, 156 and 162 cubes respectively, with 256 px textures, six bones and one demonstration animation each. The /atelier.html launcher uses a separate local session. See docs/CHARACTER_STUDIO.md for the painting, effects and look transfer workflow.
+
+Verified a clean production build, 45 unit tests, and 16 existing browser tests including offline recovery, wardrobe, sword and shield removal, and WebM decoding. The optional live desktop pull test was skipped. A separate Atelier Chromium test passed after correcting the Transfer selector. It covers direct painting, mirrored extrusion, a 512 px Blockbench export and effects-only transfer through an offline reload. Inspected all three character previews, a face sample and a transparent portrait. Verified ZIP integrity and the served launcher against the clean build. Windows execution remains untested. Raised parts have no automatic collision fitting. Keep the project to retain live expressions, particle effects and motion.
