@@ -12,6 +12,7 @@ import { setTimeout as delay } from 'node:timers/promises'
 const items = {
   tim: player(),
   tim_skin: skin(),
+  tim_classic: skin(true),
   ...props,
   ...wearables,
   chi_sword: meridian(),

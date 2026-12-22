@@ -201,8 +201,8 @@ export function pixelTim(l: Look) {
   const { root, joints } = design
     ? buildModel(
         {
-          ...builtin('tim_skin'),
-          elements: builtin('tim_skin').elements.map((c) =>
+          ...builtin(design.classic ? 'tim_classic' : 'tim_skin'),
+          elements: builtin(design.classic ? 'tim_classic' : 'tim_skin').elements.map((c) =>
             c.inflate
               ? { ...c, inflate: Math.max(0.012, design.relief * (c.name.startsWith('head') ? 1 : 0.5)) }
               : c

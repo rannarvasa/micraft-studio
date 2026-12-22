@@ -7,6 +7,8 @@ const color = z.string().regex(/^#[0-9a-f]{6}$/i)
 const offset = z.number().min(-32).max(32)
 const edge = z.number().min(0.25).max(32)
 export const designSchema = z.object({
+  classic: z.boolean().default(false),
+  browTint: color.optional(),
   animated: z.boolean().default(true),
   skin: color.default('#cc855b'),
   hair: color.default('#39231f'),
@@ -15,7 +17,7 @@ export const designSchema = z.object({
   pants: color.default('#323b73'),
   shoes: color.default('#58372a'),
   metal: color.default('#547798'),
-  style: z.enum(['Sweep', 'Crop', 'Fringe', 'Bald']).default('Sweep'),
+  style: z.enum(['Sweep', 'Crop', 'Fringe', 'Block cut', 'Bald']).default('Sweep'),
   gaze: z.enum(['Classic', 'Wide', 'Focused', 'Round', 'Sleepy', 'Sparkle', 'Closed']).default('Classic'),
   brow: z.enum(['Soft', 'Bold', 'Raised', 'Arched', 'Fine', 'None']).default('Soft'),
   mouth: z.enum(['Smile', 'Straight', 'Open', 'Smirk', 'Grin', 'Pout', 'None']).default('Smile'),
@@ -94,7 +96,7 @@ export function paintSkin(d: Design, imported?: string[]) {
             const row = face === 'Top' ? 0 : face === 'Bottom' ? (head ? 7 : 11) : j
             let base = d.skin,
               layer = ''
-            const variation =
+            let variation =
               1 + 0.055 * Math.sin(i * 51 + Math.floor(j / 2) * 11) + 0.025 * Math.sin(j * 17)
             if (head) {
               const cut = front
@@ -102,25 +104,31 @@ export function paintSkin(d: Design, imported?: string[]) {
                     Sweep: [4, 3, 2, 2, 3, 2, 2, 4],
                     Crop: [3, 2, 2, 2, 2, 2, 2, 3],
                     Fringe: [4, 3, 3, 2, 2, 2, 3, 4],
+                    'Block cut': [3, 2, 2, 2, 2, 2, 2, 3],
                     Bald: [],
                   }[d.style][i]
                 : face === 'Back'
                   ? 7
-                  : 5
+                  : d.style === 'Block cut'
+                    ? (face === 'Left' ? i < 3 : i > 4)
+                      ? 3
+                      : 5
+                    : 5
               if (d.style !== 'Bald' && row < cut) {
                 base = d.hair
+                if (d.style === 'Block cut') variation = 1 + (variation - 1) * 0.5
               }
               if (front) {
                 const eye = i === 1 || i === 2 || i === 5 || i === 6,
                   inner = i === 2 || i === 5
                 if (eye && j === (d.brow === 'Raised' ? 2 : 3) && d.brow !== 'None') {
-                  base = shade(d.hair, d.brow === 'Soft' ? 1.6 : 0.78)
+                  base = shade(d.browTint ?? d.hair, d.brow === 'Soft' ? 1.6 : 0.78)
                   layer = ''
                 }
                 if (eye && (j === 4 || (j === 5 && d.gaze === 'Wide')))
                   base =
                     d.gaze === 'Closed'
-                      ? d.hair
+                      ? (d.browTint ?? d.hair)
                       : inner
                         ? d.eyes
                         : d.gaze === 'Focused'
@@ -139,9 +147,15 @@ export function paintSkin(d: Design, imported?: string[]) {
               const neck =
                 body && front && ((row === 0 && i > 1 && i < 6) || (row === 1 && i >= 3 && i <= 4))
               if (d.shirt && (body || row < 4) && !neck) {
-                base = shade(d.top, row === 11 ? 0.72 : 1)
-                if (row === (body ? 10 : 3) || (body && front && row === 2 && i >= 3 && i <= 4))
-                  layer = shade(d.top, 1.25)
+                if (d.classic) {
+                  variation = 1 + (variation - 1) * 0.35
+                  base = shade(d.top, arm && row === 3 ? 0.92 : 1)
+                  if (body && row === 11 && front && i < 6 && d.trousers) base = d.pants
+                } else {
+                  base = shade(d.top, row === 11 ? 0.72 : 1)
+                  if (row === (body ? 10 : 3) || (body && front && row === 2 && i >= 3 && i <= 4))
+                    layer = shade(d.top, 1.25)
+                }
               }
               if (d.armor && (body || row < 4) && !neck) {
                 base = shade(d.metal, 0.56)
@@ -151,7 +165,11 @@ export function paintSkin(d: Design, imported?: string[]) {
               }
             } else if (leg) {
               base = d.trousers ? d.pants : row < 4 ? '#293244' : d.skin
-              if (d.boots && row >= 9) {
+              if (d.classic) {
+                if (d.trousers) base = shade(d.pants, row === 6 && front && i < 3 ? 0.88 : 1)
+                if (d.shirt && row === 0 && part === 'left_leg' && front && i === 3) base = d.top
+                if (d.boots && row >= 10) base = shade(d.shoes, row === 11 ? 0.55 : 1)
+              } else if (d.boots && row >= 9) {
                 base = shade(d.shoes, row === 11 ? 0.52 : 1)
                 if (row === 9) layer = shade(d.shoes, 1.35)
               }
@@ -176,4 +194,20 @@ export function canvasOf(map: string[]) {
     }
   })
   return canvas
+}
+
+export function classicStyle(d: Design): Design {
+  return {
+    ...d,
+    classic: true,
+    browTint: d.browTint ?? d.hair,
+    style: 'Block cut',
+    hair: '#482813',
+    top: '#11bfc3',
+    pants: '#393da1',
+    shoes: '#384357',
+    shirt: true,
+    trousers: true,
+    boots: true,
+  }
 }

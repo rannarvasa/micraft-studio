@@ -1,5 +1,5 @@
-import { defaults } from '../character/skin'
-import { characterLauncher } from '../storage/files'
+import { classicStyle, defaults } from '../character/skin'
+import { classicLauncher, characterLauncher } from '../storage/files'
 import { blank, entity } from '../schemas/project'
 import stand from '../../examples/meridian/stand.json'
 import { plan } from '../director/plan'
@@ -42,7 +42,7 @@ const showSword = standLauncher || currentLauncher || vortexLauncher || heroLaun
 function characterProject() {
   const p = blank('Tim • Character Studio')
   const tim = entity('tim', 'Tim')
-  tim.look!.design = defaults()
+  tim.look!.design = classicLauncher ? classicStyle(defaults()) : defaults()
   p.entities.push(tim)
   p.world.preset = 'forest'
   p.world.time = 'day'

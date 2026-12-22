@@ -121,7 +121,7 @@ export function insetFace(head: T.Group, d: Design) {
           40 + (d.brow === 'Raised' ? -3 : 0) - shock * 3 - joy + angry * 2 - s * ask * 3 + 0.45 * wave
         )
         g.rotate(s * (0.29 * sad + 0.18 * shock - 0.32 * angry + 0.13 * ask + 0.1 * tired))
-        g.strokeStyle = d.hair
+        g.strokeStyle = d.browTint ?? d.hair
         g.lineWidth = d.brow === 'Bold' ? 5 : d.brow === 'Fine' ? 1.6 : 3.3
         g.beginPath()
         g.moveTo(-11, 0)

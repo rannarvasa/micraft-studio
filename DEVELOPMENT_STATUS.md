@@ -109,3 +109,6 @@ Verified npm test (39), tsc --noEmit, npm run build, served character.html and f
 
 ## Reusable facial acting
 Rebuilt the three supplied Tim assets via Blockbench MCP with flat hair. Character Studio uses a recessed live face and nine timed expressions. Verified 40 unit tests, production build and served HTML. Chromium passed offline editing and transfer to a second actor with independent eyes. The transfer test was rerun after correcting its label selector. Checked sad, happy and angry preview frames. Full movie suite and Windows execution omitted. Studio performance data lives in the project, separate from static skin exports.
+
+## Classic style
+Open /classic.html or choose Clothing → Classic hair & outfit. The MCP skin has a flat brown haircut, turquoise shirt, blue-violet trousers and dark shoes. Verified 41 unit tests, build, preview HTML and Chromium appearance. Full browser suite not rerun.

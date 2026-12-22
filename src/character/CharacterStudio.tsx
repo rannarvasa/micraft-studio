@@ -38,6 +38,7 @@ import {
   parts,
   faces,
   rect,
+  classicStyle,
   defaults,
   paintSkin,
   canvasOf,
@@ -309,7 +310,7 @@ function Controls({
   if (tab === 'Hair')
     return (
       <>
-        {choice('style', 'Cut', ['Sweep', 'Crop', 'Fringe', 'Bald'])}
+        {choice('style', 'Cut', ['Sweep', 'Crop', 'Fringe', 'Block cut', 'Bald'])}
         {color('hair', 'Hair color')}
         <small>Hair is painted directly on the head.</small>
       </>
@@ -317,6 +318,10 @@ function Controls({
   if (tab === 'Clothing')
     return (
       <>
+        <button className="cs-primary" onClick={() => update(classicStyle(d))}>
+          Classic hair &amp; outfit
+        </button>
+        {toggle('classic', 'Classic hem and shoes')}
         {toggle('shirt', 'Shirt')}
         {color('top', 'Fabric')}
         {toggle('trousers', 'Trousers')}

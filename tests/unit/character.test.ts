@@ -1,5 +1,5 @@
 import { it, expect } from 'vitest'
-import { defaults, paintSkin, parts, rect, faces } from '../../src/character/skin'
+import { classicStyle, defaults, paintSkin, parts, rect, faces } from '../../src/character/skin'
 import { builtin } from '../../src/blockbench/models'
 import { blank, entity, migrate } from '../../src/schemas/project'
 it('keeps six textured blocks with correctly paired outer layers', () => {
@@ -50,4 +50,15 @@ it('blinks, emotes, and releases predictably without a hair shell', () => {
   expect(performanceAt('sad', 0.5, 0.7).sad).toBe(0.7)
   expect(performanceAt('happy', 0.55).joy).toBe(1)
   expect(performanceAt('sad', 1).sad).toBe(0)
+})
+it('changes only the clothes and hair while retaining facial features', () => {
+  const original = defaults(),
+    next = classicStyle(original)
+  const a = paintSkin(original),
+    b = paintSkin(next)
+  for (let y = 11; y <= 15; y++)
+    expect(a.slice(64 * y + 9, 64 * y + 15)).toEqual(b.slice(64 * y + 9, 64 * y + 15))
+  expect(next.browTint).toBe(original.hair)
+  expect(next.eyes).toBe(original.eyes)
+  expect(builtin('tim_classic').elements).toHaveLength(12)
 })
