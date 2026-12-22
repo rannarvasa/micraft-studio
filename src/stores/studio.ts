@@ -1,3 +1,5 @@
+import silver from '../../examples/silver/Last-Silver.json?raw'
+import { silverLauncher } from '../storage/files'
 import { atelier, clockmakerStyle, tailoredStyle, classicStyle, defaults } from '../character/skin'
 import {
   atelierLauncher,
@@ -62,17 +64,19 @@ function characterProject() {
   p.world.time = 'day'
   return p
 }
-const start = characterLauncher
-  ? characterProject()
-  : standLauncher
-    ? migrate(stand)
-    : heroLauncher
-      ? migrate(aegis)
-      : vortexLauncher
-        ? migrate(vortex)
-        : showSword
-          ? migrate(meridian)
-          : danceMovie()
+const start = silverLauncher
+  ? migrate(JSON.parse(silver))
+  : characterLauncher
+    ? characterProject()
+    : standLauncher
+      ? migrate(stand)
+      : heroLauncher
+        ? migrate(aegis)
+        : vortexLauncher
+          ? migrate(vortex)
+          : showSword
+            ? migrate(meridian)
+            : danceMovie()
 export type Dialog =
   | 'New project'
   | 'Open project'
@@ -141,7 +145,7 @@ export const useS = create<Studio>(() => ({
   id: start.entities[0].id,
   cid: '',
   mode: 'select',
-  preview: showSword,
+  preview: silverLauncher || showSword,
   ortho: false,
   grid: false,
   axes: false,
@@ -238,7 +242,12 @@ export function loadProject(p: Project, t = 0, id = p.entities[0]?.id || 'world'
     cid: '',
     playing: false,
     tab: 'Viewport',
-    preview: p.id === stand.id || p.id === aegis.id || p.id === meridian.id || p.id === vortex.id,
+    preview:
+      (p.id === start.id && silverLauncher) ||
+      p.id === stand.id ||
+      p.id === aegis.id ||
+      p.id === meridian.id ||
+      p.id === vortex.id,
     mode: 'select',
     source: p.script,
     range: [0, p.duration],

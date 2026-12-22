@@ -15,7 +15,7 @@ export const groups = {
   Movement: words(
     'idle walk run sprint jump double_jump fall land turn_left turn_right walk_backward crouch crawl climb swim'
   ),
-  Interaction: words('sit stand drink wave point pickup drop push pull carry open close look_at reach'),
+  Interaction: words('wince chew offer laugh sit stand drink wave point pickup drop push pull carry open close look_at reach'),
   Chi: Object.keys(chiCues),
   Combat: words('punch kick dodge battle_stance weapon_form sword_swing block knockback defeat'),
   Emotion: words('happy sad angry scared surprised confused curious excited tired'),

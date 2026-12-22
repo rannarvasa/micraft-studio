@@ -81,37 +81,40 @@ export const characterLauncher =
   tailoredLauncher ||
   classicLauncher ||
   globalThis.location?.pathname === '/character.html'
-const sessionKey = atelierLauncher
-  ? 'session:atelier'
-  : clockLauncher
-    ? 'session:clockmaker'
-    : tailoredLauncher
-      ? 'session:tailored'
-      : classicLauncher
-        ? 'session:classic'
-        : characterLauncher
-          ? 'session:character'
-          : standLauncher
-            ? 'session:stand'
-            : heroLauncher
-              ? 'session:aegis'
-              : vortexLauncher
-                ? 'session:vortex'
-                : currentLauncher
-                  ? 'session:2.5'
-                  : globalThis.location?.pathname.endsWith('/studio-2.4.2.html')
-                    ? 'session:2.3'
-                    : globalThis.location?.pathname.endsWith('/studio-2.4.html')
+export const silverLauncher = globalThis.location?.pathname === '/silver.html'
+const sessionKey = silverLauncher
+  ? 'session:silver'
+  : atelierLauncher
+    ? 'session:atelier'
+    : clockLauncher
+      ? 'session:clockmaker'
+      : tailoredLauncher
+        ? 'session:tailored'
+        : classicLauncher
+          ? 'session:classic'
+          : characterLauncher
+            ? 'session:character'
+            : standLauncher
+              ? 'session:stand'
+              : heroLauncher
+                ? 'session:aegis'
+                : vortexLauncher
+                  ? 'session:vortex'
+                  : currentLauncher
+                    ? 'session:2.5'
+                    : globalThis.location?.pathname.endsWith('/studio-2.4.2.html')
                       ? 'session:2.3'
-                      : globalThis.location?.pathname.endsWith('/studio-2.3.1.html')
+                      : globalThis.location?.pathname.endsWith('/studio-2.4.html')
                         ? 'session:2.3'
-                        : globalThis.location?.pathname.endsWith('/studio-2.3.html')
+                        : globalThis.location?.pathname.endsWith('/studio-2.3.1.html')
                           ? 'session:2.3'
-                          : globalThis.location?.pathname.endsWith('/studio-2.1.html')
-                            ? 'session:2.1'
-                            : globalThis.location?.pathname.endsWith('/studio-2.2.html')
-                              ? 'session:2.2'
-                              : 'session'
+                          : globalThis.location?.pathname.endsWith('/studio-2.3.html')
+                            ? 'session:2.3'
+                            : globalThis.location?.pathname.endsWith('/studio-2.1.html')
+                              ? 'session:2.1'
+                              : globalThis.location?.pathname.endsWith('/studio-2.2.html')
+                                ? 'session:2.2'
+                                : 'session'
 export const persist = (data: Session) => set(sessionKey, data)
 export const restore = async () => {
   const raw = await get<Session>(sessionKey)

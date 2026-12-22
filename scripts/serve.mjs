@@ -1,3 +1,4 @@
+import { forge } from './forge.mjs'
 import { handleBridge } from './blockbench.mjs'
 import { createServer } from 'node:http'
 import { createReadStream, statSync, existsSync } from 'node:fs'
@@ -21,6 +22,28 @@ const mimes = {
 const server = createServer((req, res) => {
   try {
     const path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname)
+    if (path.startsWith('/api/forge/')) {
+      if (
+        req.method !== 'POST' ||
+        req.headers['x-studio'] !== 'forge' ||
+        req.headers['sec-fetch-site'] === 'cross-site'
+      ) {
+        res.writeHead(403)
+        res.end()
+        return
+      }
+      const [, , , name, style, resolution = '32'] = path.split('/')
+      forge(name, style, Number(resolution))
+        .then((data) => {
+          res.writeHead(200, { 'Content-Type': 'application/json' })
+          res.end(JSON.stringify(data))
+        })
+        .catch(() => {
+          res.writeHead(400)
+          res.end()
+        })
+      return
+    }
     if (path.startsWith('/api/blockbench/'))
       return void handleBridge(req, res, host, port, path.slice('/api/blockbench/'.length))
     const file = resolve(base, '.' + (path === '/' ? '/index.html' : path))
@@ -40,13 +63,15 @@ server.listen(port, host, () => {
   const url =
     'http://127.0.0.1:' +
     port +
-    (process.argv.includes('--atelier')
-      ? '/atelier.html'
-      : process.argv.includes('--clockmaker')
-        ? '/clockmaker.html'
-        : process.argv.includes('--character')
-          ? '/character.html'
-          : '/studio-2.5.html')
+    (process.argv.includes('--silver')
+      ? '/silver.html'
+      : process.argv.includes('--atelier')
+        ? '/atelier.html'
+        : process.argv.includes('--clockmaker')
+          ? '/clockmaker.html'
+          : process.argv.includes('--character')
+            ? '/character.html'
+            : '/studio-2.5.html')
   console.log('Blockstory Studio is ready at ' + url)
   if (process.argv.includes('--open') && process.platform === 'win32')
     spawn('cmd.exe', ['/c', 'start', '', url], { stdio: 'ignore', windowsHide: true })

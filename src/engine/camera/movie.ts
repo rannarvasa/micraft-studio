@@ -86,7 +86,7 @@ export function direct(
   camera.position.copy(origin).add(new T.Vector3(dist * Math.sin(theta), h, dist * Math.cos(theta)))
   const path = p.extensions.find((e) => e.id === 'camera.' + a)?.points
   if (path) camera.position.copy(new T.CatmullRomCurve3(path.map((v) => new T.Vector3(...v))).getPoint(u))
-  center.y += y
+  center.y += q.aimHeight ?? y
   if (a === 'cut' && st) {
     camera.position.copy(origin)
     camera.rotation.set(st.rot[0] * rad, st.rot[1] * rad, st.rot[2] * rad, 'YXZ')

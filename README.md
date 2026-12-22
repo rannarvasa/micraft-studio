@@ -83,3 +83,9 @@ Bookmark the launcher address ending in /studio-2.5.html. It opens the sword sho
 [Offline Studio, sword pack, finishing project and movie exports](https://github.com/rannarvasa/micraft-studio/tree/studio-downloads/downloads)
 
 Open [Tim and the Five Blades](examples/meridian/Tim-Meridian.json) with File → Open project → Open JSON or ZIP. Its [BlockScript](examples/meridian/Tim-Meridian.blockscript) is also included.
+
+## Chapter One · The Last Silver
+
+On Windows, extract the complete release and run START_SILVER.bat with Node 24. From a source checkout, run `npm ci`, `npm run build` and `node scripts/serve.mjs --open --silver`. Use Wardrobe → Voxelcraft MCP to create local models.
+
+[Production guide and 30 answers](docs/SILVER.md) · [Timed script](examples/silver/Screenplay.md) · [Editable project](examples/silver/Last-Silver.json)

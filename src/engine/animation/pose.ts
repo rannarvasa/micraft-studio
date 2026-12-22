@@ -108,6 +108,29 @@ export function animate(r: Rig, k: State, f: Frame, p: Project, t: number, held 
       head.rotation.x -=
         w * clamp(Math.atan2(dy, Math.hypot(dest[0] - k.pos[0], dest[2] - k.pos[2])), -0.45, 0.42)
     }
+    if (a === 'wince') {
+      chest.rotation.x += 0.65 * pulse
+      arm.rotation.x = -1.08 * w
+      elbow.rotation.x = -1.65 * w
+      head.rotation.z = 0.08 * sin(24 * dt) * w
+    }
+    if (a === 'chew') {
+      arm.rotation.x = -1.18 * w
+      elbow.rotation.x = -1.88 * w
+      other.rotation.x = -1.1 * w
+      head.rotation.x += 0.1 * sin(dt * 13) * w
+    }
+    if (a === 'offer') {
+      chest.rotation.x += 0.32 * pulse
+      arm.rotation.x = -1.36 * w
+      elbow.rotation.x = -0.32 * w
+      head.rotation.x = 0.21 * w
+    }
+    if (a === 'laugh') {
+      head.rotation.x -= 0.28 * w
+      chest.rotation.x += 0.13 * sin(dt * 13) * w
+      talk = true
+    }
     if (a === 'drink') {
       arm.rotation.x = -1.37 * w
       arm.rotation.z = 0.52 * w

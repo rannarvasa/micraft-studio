@@ -1,3 +1,4 @@
+import { Forge } from './Forge'
 import { ChiButtons } from '../components/common'
 import { download } from '../storage/files'
 import { source } from '../blockbench/models'
@@ -399,6 +400,7 @@ export function Wardrobe() {
           </button>
         </div>
       ))}
+      <Forge equip={importItem} />
       <strong>Import Blockbench wearable</strong>
       <select
         aria-label="Accessory position"
