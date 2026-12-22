@@ -1,3 +1,5 @@
+import { insetFace } from '../character/acting'
+import { canvasOf, paintSkin } from '../character/skin'
 import { fitSkin } from '../character/layers'
 import { acting } from './hero'
 import { articulate, face } from './performance'
@@ -207,7 +209,7 @@ export function pixelTim(l: Look) {
           ),
         },
         0.065,
-        l.atlas
+        l.atlas ? canvasOf(paintSkin(design)).toDataURL() : undefined
       )
     : hero
       ? buildModel(builtin('tim_hero'))
@@ -262,9 +264,12 @@ export function pixelTim(l: Look) {
     arms.push({ arm, elbow, hand, grip })
     legs.push({ leg, knee, foot })
   }
+  const faceRig = design?.animated ? insetFace(head, design) : undefined
+  root.userData.animatedFace = !!faceRig
   const flex = design ? fitSkin(design, joints) : undefined
   const act = hero ? acting(head, body, chest) : undefined
-  root.userData.perform = (t: number, e: string, form?: number, talk = false) => {
+  root.userData.perform = (t: number, e: string, form?: number, talk = false, u = 0.5, strength = 1) => {
+    faceRig?.(t, e, u, strength, talk)
     flex?.(t)
     act?.(t, e, form, talk)
     updates.forEach((fn) => fn())

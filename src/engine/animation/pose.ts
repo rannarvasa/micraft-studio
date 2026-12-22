@@ -1,3 +1,4 @@
+import { performanceAt, emotions } from '../../character/acting'
 import { wield, ramp, battleStance } from './wield'
 import { lengthOf } from '../physics/motion'
 import { groove, strideLeg } from './choreography'
@@ -36,6 +37,7 @@ export function animate(r: Rig, k: State, f: Frame, p: Project, t: number, held 
       beat = dt * 7 * (c.params.speed || 1)
     const { arm, elbow } = arms[0],
       other = arms[1].arm
+    if (r.root.userData.animatedFace && emotions.includes(a)) continue
     if (locomotion.includes(a)) {
       const fast = a === 'run' || a === 'sprint',
         dist = c.route ? lengthOf(c.route) : c.to ? Math.hypot(...c.to) : 0
@@ -216,11 +218,38 @@ export function animate(r: Rig, k: State, f: Frame, p: Project, t: number, held 
   const guard = k.pose.findLast((c) => c.action === 'battle_stance')
   if (guard && !form) battleStance(r, t - guard.start + guard.offset)
   const e = k.expression
-  if (e === 'curious' || e === 'confused') {
+  const cue = k.pose.findLast((c) => emotions.includes(c.action))
+  const u = cue ? phase(cue, t) : 0.5,
+    strength = clamp(cue?.params.intensity ?? 1)
+  if (r.root.userData.animatedFace) {
+    const { sad, joy, angry, ask, tired, shock } = performanceAt(e, u, strength)
+    const sob = sad * Math.sin(26 * u) * ramp(u, 0.25, 0.53)
+    head.rotation.x +=
+      sad * (0.18 + 0.12 * ramp(u, 0.3, 0.7)) +
+      0.21 * tired -
+      0.14 * shock -
+      0.07 * joy +
+      0.09 * angry +
+      0.025 * sob
+    head.rotation.z += ask * 0.19 - sad * 0.075 + joy * 0.05 * sin(8 * t)
+    if (
+      !form &&
+      !held &&
+      !k.pose.some((c) => locomotion.includes(c.action) || ['dance', 'battle_stance'].includes(c.action))
+    ) {
+      torso.rotation.x += 0.13 * sad + 0.1 * tired + 0.08 * angry - 0.08 * shock
+      chest.rotation.x += 0.02 * sob - 0.04 * joy * Math.sin(10 * t)
+      arms.forEach(({ arm, elbow }, i) => {
+        arm.position.y += 0.014 * sob - 0.035 * sad + 0.036 * shock + 0.018 * joy
+        arm.rotation.z += (i ? 1 : -1) * (0.29 * joy + 0.43 * shock + 0.16 * angry)
+        elbow.rotation.x -= 0.4 * shock + 0.32 * joy + 0.38 * angry + (i ? 0 : 0.53) * sad
+      })
+    }
+  } else if (e === 'curious' || e === 'confused') {
     head.rotation.z = 0.112
     head.rotation.x -= 0.064
   }
-  if (e === 'tired' || e === 'sad') head.rotation.x += 0.19
+  if (!r.root.userData.animatedFace && (e === 'tired' || e === 'sad')) head.rotation.x += 0.19
   brows.forEach((b, i) => {
     b.rotation.z =
       (i ? 1 : -1) * (e === 'angry' ? 0.36 : e === 'sad' ? -0.32 : e === 'curious' ? 0.11 : 0.014)
@@ -243,5 +272,12 @@ export function animate(r: Rig, k: State, f: Frame, p: Project, t: number, held 
         : 1,
     1
   )
-  r.root.userData.perform?.(t, e, form ? phase(form, t) : undefined, talk && p.settings.lipSync, held)
+  r.root.userData.perform?.(
+    t,
+    e,
+    form ? phase(form, t) : undefined,
+    talk && p.settings.lipSync,
+    u,
+    strength
+  )
 }

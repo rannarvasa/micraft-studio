@@ -10,7 +10,7 @@ export function fitSkin(d: Design, joints: Map<string, T.Group>) {
     group.scale.set(sx, sy, sz)
     const layer = group.getObjectByName(part + '_overlay') as T.Mesh
     layer.visible = d.outer
-    if (!d.motion || !d.outer || !['head', 'body'].includes(part)) continue
+    if (!d.motion || !d.outer || part !== 'body') continue
     const g = subdivide(layer, 8, 12),
       p = g.attributes.position,
       rest = p.clone()

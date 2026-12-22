@@ -12,11 +12,17 @@ Open Character in the movie toolbar, visit /character.html or run START_CHARACTE
 6. Cubes attaches up to 64 solid-color boxes. Size and position use skin pixels relative to the part pivot. Positive Y points up and positive Z points forward. Details below a knee or elbow follow the lower joint in Studio.
 7. Rig shows joints and plays an in-place sample. Pause and drag the sample slider to inspect a pose. Add to movie inserts a clip at the movie playhead. Equip a sword before previewing Weapon form. Click Movie to return to the timeline.
 
+## Facial performances
+
+Choose Face to preview Sad. Try other performances or scrub the sample bar. The layered Tim rig combines a recessed animated texture with automatic blinking, brow angles, mouth shapes and head and shoulder movement. Intensity controls the performance. Choose Apply to, then add the four-second clip at the movie playhead. An existing emotion starting there on that character is replaced. Select another actor to change their own style. The clip carries emotion and intensity only. Legacy rigs interpret emotions with their own features.
+
+Animated face can be switched off for painted faces. Imported PNGs start with it off. Hairstyles stay flat. PNG and Blockbench exports retain the static pixel face. Use Project for the complete Studio animation.
+
 ## Files and compatibility
 
 Save stores the project locally. Project downloads a portable copy with wardrobe clips, design parameters, geometry and animations. Export PNG includes the base and outer pixels, without geometry or timeline. Export Blockbench model embeds the current pixels, dimensions and extra cubes on the six native groups. The native model retains its demonstration animation. Studio joint bending, fabric deformation and wardrobe clips live in the project.
 
-Tim uses the classic four-pixel-wide arm layout documented in [skinview3d](https://github.com/bs-community/skinview3d/blob/master/src/model.ts). Both legs are 4 × 12 × 4. Boots and hands use pixels at the ends of the limbs. The head measures 8 × 8 × 8 and the torso 8 × 12 × 4. The separate outer shell is expanded by half a pixel on the head and a quarter pixel elsewhere by default. Motion deforms the head and torso shells procedurally. It does not simulate collisions. Large scale changes can separate joints or intersect rigid equipment.
+Tim uses the classic four-pixel-wide arm layout documented in [skinview3d](https://github.com/bs-community/skinview3d/blob/master/src/model.ts). Both legs are 4 × 12 × 4. Boots and hands use pixels at the ends of the limbs. The head measures 8 × 8 × 8 and the torso 8 × 12 × 4. The separate outer shell is expanded by half a pixel on the head and a quarter pixel elsewhere by default. Tim’s hair is painted directly on the head. Motion deforms the tunic only. The optional outer head UV remains available for custom paint. It does not simulate collisions. Large scale changes can separate joints or intersect rigid equipment.
 
 ## Rebuild the supplied asset
 

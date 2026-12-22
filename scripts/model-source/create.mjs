@@ -19,7 +19,13 @@ const items = {
   wear_aegis: hero(true),
 }
 const key = process.argv[2]
-if (key !== 'heroes' && key !== 'wardrobe' && key !== 'all' && !Object.hasOwn(items, key)) {
+if (
+  key !== 'faces' &&
+  key !== 'heroes' &&
+  key !== 'wardrobe' &&
+  key !== 'all' &&
+  !Object.hasOwn(items, key)
+) {
   console.log(
     'Usage: node scripts/model-source/create.mjs ' + ['all', 'wardrobe', ...Object.keys(items)].join('|')
   )
@@ -81,6 +87,7 @@ try {
   for (const [name, recipe] of Object.entries(items))
     if (
       key === 'all' ||
+      (key === 'faces' && ['tim', 'tim_skin', 'tim_hero'].includes(name)) ||
       key === name ||
       (key === 'heroes' && ['tim_hero', 'wear_aegis'].includes(name)) ||
       (key === 'wardrobe' && (name.startsWith('wear_') || name === 'chi_sword'))

@@ -46,3 +46,19 @@ test('Character Studio edits, offline persistence and movie transfer', async ({ 
   await expect(p.getByRole('button', { name: 'Equip sword', exact: true })).toBeVisible()
   expect(errors).toEqual([])
 })
+
+test('transfer a sad performance without replacing the other face', async ({ page: p }) => {
+  await p.goto('/character.html')
+  await p.getByTitle('Add character').click()
+  await p.locator('nav button').filter({ hasText: 'Face' }).click()
+  await p.getByLabel('Eyes').selectOption('Round')
+  await p.getByLabel('Apply to').selectOption({ index: 0 })
+  await p.getByRole('button', { name: 'Add Sad at 0.00 s' }).click()
+  const [file] = await Promise.all([
+    p.waitForEvent('download'),
+    p.getByRole('button', { name: 'Project', exact: true }).click(),
+  ])
+  const project = JSON.parse(readFileSync(await file.path(), 'utf8'))
+  expect(project.clips[0]).toMatchObject({ action: 'sad', track: project.entities[0].id, duration: 4 })
+  expect(project.entities.map((a: any) => a.look.design.gaze)).toEqual(['Classic', 'Round'])
+})

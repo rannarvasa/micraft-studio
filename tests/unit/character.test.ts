@@ -38,3 +38,16 @@ it('round trips paint, armor and attached geometry while preserving legacy rigs'
   expect(paintSkin(d)[778]).toBe('#aa1155')
   expect(migrate(JSON.parse(JSON.stringify(p))).entities[0].look?.design).toEqual(d)
 })
+import { performanceAt } from '../../src/character/acting'
+it('blinks, emotes, and releases predictably without a hair shell', () => {
+  const map = paintSkin(defaults())
+  for (const face of faces) {
+    const [x, y, w, h] = rect('head', face, true)
+    for (let i = 0; i < w; i++) for (let j = 0; j < h; j++) expect(map[x + i + 64 * (y + j)]).toBe('')
+  }
+  expect(performanceAt('sad', 0).sad).toBe(0)
+  expect(performanceAt('sad', 0.34).blink).toBe(1)
+  expect(performanceAt('sad', 0.5, 0.7).sad).toBe(0.7)
+  expect(performanceAt('happy', 0.55).joy).toBe(1)
+  expect(performanceAt('sad', 1).sad).toBe(0)
+})

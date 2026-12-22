@@ -106,3 +106,6 @@ Rebuilt tim_hero with Blockbench MCP. Eight pixel columns across the fringe and 
 Open /character.html or START_CHARACTER.bat. Tim's six base and six overlay cubes and embedded PNG were generated with Blockbench MCP. Desktop edits use local paint and optional 3D attachments. See docs/CHARACTER_STUDIO.md.
 
 Verified npm test (39), tsc --noEmit, npm run build, served character.html and four Chromium tests via npm run test:e2e -- --grep 'Character Studio edits|offline Blockbench assets|wardrobe offline outfit|Aegis project'. Inspected the idle and animated skeleton views. The full movie export suite and native Windows launch were not run. Extreme scales can cause gaps and wardrobe intersections. The PNG path supports classic 64 × 64 skins. Motion is procedural.
+
+## Reusable facial acting
+Rebuilt the three supplied Tim assets via Blockbench MCP with flat hair. Character Studio uses a recessed live face and nine timed expressions. Verified 40 unit tests, production build and served HTML. Chromium passed offline editing and transfer to a second actor with independent eyes. The transfer test was rerun after correcting its label selector. Checked sad, happy and angry preview frames. Full movie suite and Windows execution omitted. Studio performance data lives in the project, separate from static skin exports.

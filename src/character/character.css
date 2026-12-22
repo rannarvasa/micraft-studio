@@ -416,3 +416,12 @@
     padding: 3px;
   }
 }
+.cs-emotions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+.cs-emotions button {
+  font-size: 12px;
+  padding: 7px 1px;
+}

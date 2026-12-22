@@ -90,7 +90,7 @@ export function preview(canvas: HTMLCanvasElement, select: (p: Part) => void) {
   controls.addEventListener('change', () => (dirty = true))
   return {
     view,
-    setup(actor: Entity, p: Project, outfit: Change, motion: string) {
+    setup(actor: Entity, p: Project, outfit: Change, motion: string, strength: number) {
       if (root) dispose(root)
       for (const child of [...bones.children]) dispose(child)
       const rig = tim(actor.look!)
@@ -106,7 +106,7 @@ export function preview(canvas: HTMLCanvasElement, select: (p: Part) => void) {
         entities: [actor],
         muted: [],
         duration: span(motion),
-        clips: [clip(actor.id, motion, 0, span(motion))],
+        clips: [clip(actor.id, motion, 0, span(motion), { params: { intensity: strength } })],
       }
       const pairs: T.Object3D[][] = [
         [rig.pelvis, rig.chest],

@@ -7,6 +7,7 @@ const color = z.string().regex(/^#[0-9a-f]{6}$/i)
 const offset = z.number().min(-32).max(32)
 const edge = z.number().min(0.25).max(32)
 export const designSchema = z.object({
+  animated: z.boolean().default(true),
   skin: color.default('#cc855b'),
   hair: color.default('#39231f'),
   eyes: color.default('#286980'),
@@ -15,9 +16,9 @@ export const designSchema = z.object({
   shoes: color.default('#58372a'),
   metal: color.default('#547798'),
   style: z.enum(['Sweep', 'Crop', 'Fringe', 'Bald']).default('Sweep'),
-  gaze: z.enum(['Classic', 'Wide', 'Focused', 'Closed']).default('Classic'),
-  brow: z.enum(['Soft', 'Bold', 'Raised', 'None']).default('Soft'),
-  mouth: z.enum(['Smile', 'Straight', 'Open', 'None']).default('Smile'),
+  gaze: z.enum(['Classic', 'Wide', 'Focused', 'Round', 'Sleepy', 'Sparkle', 'Closed']).default('Classic'),
+  brow: z.enum(['Soft', 'Bold', 'Raised', 'Arched', 'Fine', 'None']).default('Soft'),
+  mouth: z.enum(['Smile', 'Straight', 'Open', 'Smirk', 'Grin', 'Pout', 'None']).default('Smile'),
   nose: z.enum(['Subtle', 'Square', 'None']).default('Subtle'),
   shirt: z.boolean().default(true),
   trousers: z.boolean().default(true),
@@ -108,7 +109,6 @@ export function paintSkin(d: Design, imported?: string[]) {
                   : 5
               if (d.style !== 'Bald' && row < cut) {
                 base = d.hair
-                if (row === 0 || row === cut - 1 || (!front && i % 3 === 0)) layer = shade(d.hair, 1.17)
               }
               if (front) {
                 const eye = i === 1 || i === 2 || i === 5 || i === 6,

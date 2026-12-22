@@ -1,3 +1,4 @@
+import { emotions } from './acting'
 import { useEffect, useRef, useState, type PointerEvent as ReactPointer } from 'react'
 import {
   ArrowLeft,
@@ -294,12 +295,15 @@ function Controls({
   if (tab === 'Face')
     return (
       <>
-        {choice('gaze', 'Eyes', ['Classic', 'Wide', 'Focused', 'Closed'])}
+        {toggle('animated', 'Animated face')}
+        {choice('gaze', 'Eyes', ['Classic', 'Wide', 'Focused', 'Round', 'Sleepy', 'Sparkle', 'Closed'])}
         {color('eyes', 'Iris')}
-        {choice('brow', 'Brows', ['Soft', 'Bold', 'Raised', 'None'])}
+        {choice('brow', 'Brows', ['Soft', 'Bold', 'Raised', 'Arched', 'Fine', 'None'])}
         {choice('nose', 'Nose', ['Subtle', 'Square', 'None'])}
-        {choice('mouth', 'Mouth', ['Smile', 'Straight', 'Open', 'None'])}
-        <small>For custom expressions, edit individual head pixels in Paint.</small>
+        {choice('mouth', 'Mouth', ['Smile', 'Straight', 'Open', 'Smirk', 'Grin', 'Pout', 'None'])}
+        <small>
+          Turn off Animated face to use painted facial pixels. Live expressions stay in Studio.
+        </small>
       </>
     )
   if (tab === 'Hair')
@@ -307,13 +311,7 @@ function Controls({
       <>
         {choice('style', 'Cut', ['Sweep', 'Crop', 'Fringe', 'Bald'])}
         {color('hair', 'Hair color')}
-        <h4>Shared outer layer</h4>
-        {toggle('outer', 'Show outer layer')}
-        {toggle('motion', 'Fabric motion')}
-        {slider('Depth in pixels', d.relief, 0, 1, 0.05, (v) => update({ relief: v }))}
-        <small>
-          Hair is painted on the head. A second transparent cube adds raised locks and follows movement.
-        </small>
+        <small>Hair is painted directly on the head.</small>
       </>
     )
   if (tab === 'Clothing')
@@ -330,6 +328,7 @@ function Controls({
         {color('metal', 'Metal')}
         {toggle('outer', 'Raised details')}
         {toggle('motion', 'Fabric motion')}
+        {slider('Clothing depth', d.relief, 0, 1, 0.05, (v) => update({ relief: v }))}
         <small>Use Wardrobe for detachable 3D armor and weapons.</small>
       </>
     )
@@ -433,6 +432,8 @@ export function CharacterStudio() {
     [part, S] = useState<Part>('head'),
     [bones, H] = useState(false),
     [floor, G] = useState(true),
+    [strength, setStrength] = useState(1),
+    [target, setTarget] = useState(''),
     [motion, M] = useState('idle'),
     [playing, P] = useState(true)
   const canvas = useRef<HTMLCanvasElement>(null),
@@ -477,8 +478,8 @@ export function CharacterStudio() {
     }
   }, [!!actor])
   useEffect(() => {
-    if (actor) stage.current?.setup(actor, p, outfit, motion)
-  }, [actor, p, t, motion])
+    if (actor) stage.current?.setup(actor, p, outfit, motion, strength)
+  }, [actor, p, t, motion, strength])
   useEffect(() => {
     let frame = 0,
       last = performance.now()
@@ -521,7 +522,7 @@ export function CharacterStudio() {
                 .join('')
         if (col !== b) pixels[i] = col || 'erase'
       })
-      update({ pixels })
+      update({ pixels, animated: false })
       B('Paint')
       inform('Imported as paint. Reset faces to use presets.')
     } catch {
@@ -585,7 +586,8 @@ export function CharacterStudio() {
                 aria-pressed={tab === n}
                 onClick={() => {
                   B(n)
-                  if (n === 'Rig') H(true)
+                  H(n === 'Rig')
+                  if (n === 'Face' && !emotions.includes(motion)) choose('sad')
                   if (n === 'Hair' || n === 'Face') {
                     S('head')
                     stage.current?.view(0, true)
@@ -656,7 +658,7 @@ export function CharacterStudio() {
                 value={motion}
                 onChange={(e) => choose(e.target.value)}
               >
-                {motions.map((m) => (
+                {[...motions, ...emotions].map((m) => (
                   <option key={m} value={m}>
                     {title(m)}
                   </option>
@@ -705,7 +707,9 @@ export function CharacterStudio() {
                   disabled={locked}
                   onClick={() => {
                     edit((q) => {
-                      q.clips.push(clip(actor.id, motion, t, span(motion)))
+                      q.clips.push(
+                        clip(actor.id, motion, t, span(motion), { params: { intensity: strength } })
+                      )
                       q.duration = Math.max(q.duration, t + span(motion))
                     })
                     inform('Added ' + title(motion) + ' to movie')
@@ -736,6 +740,64 @@ export function CharacterStudio() {
                   <>
                     {Object.keys(d!.pixels).length > 0 && (
                       <button onClick={() => update({ pixels: {} })}>Clear paint overrides</button>
+                    )}
+                    {tab === 'Face' && d!.animated && (
+                      <>
+                        <h4>Performances</h4>
+                        <div className="cs-emotions">
+                          {emotions.map((n) => (
+                            <button key={n} aria-pressed={motion === n} onClick={() => choose(n)}>
+                              {title(n)}
+                            </button>
+                          ))}
+                        </div>
+                        <label>
+                          Intensity<output>{Math.round(strength * 100)}%</output>
+                        </label>
+                        <input
+                          type="range"
+                          aria-label="Emotion intensity"
+                          min={0}
+                          max={1}
+                          step={0.05}
+                          value={strength}
+                          onChange={(e) => setStrength(+e.target.value)}
+                        />
+                        <label>
+                          Apply to
+                          <select value={target || actor.id} onChange={(e) => setTarget(e.target.value)}>
+                            {cast.map((a) => (
+                              <option key={a.id} value={a.id}>
+                                {a.name}
+                              </option>
+                            ))}
+                          </select>
+                        </label>
+                        <button
+                          className="cs-primary"
+                          disabled={!emotions.includes(motion) || p.locked.includes(target || actor.id)}
+                          onClick={() => {
+                            const track = target || actor.id
+                            edit((q) => {
+                              const look = q.entities.find((a) => a.id === track)?.look
+                              if (!look) throw Error('Choose a character')
+                              if (look.design) look.design.animated = true
+                              q.clips = q.clips.filter(
+                                (c) =>
+                                  !(c.track === track && c.start === t && emotions.includes(c.action))
+                              )
+                              q.clips.push(
+                                clip(track, motion, t, span(motion), { params: { intensity: strength } })
+                              )
+                              q.duration = Math.max(q.duration, t + span(motion))
+                            })
+                            inform('Emotion added to movie')
+                          }}
+                        >
+                          Add {title(motion)} at {t.toFixed(2)} s
+                        </button>
+                        <h4>Facial features</h4>
+                      </>
                     )}
                     <Controls key={actor.id} tab={tab} d={d!} update={update} part={part} select={S} />
                     <button onClick={() => update(defaults())}>

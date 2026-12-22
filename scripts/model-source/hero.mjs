@@ -111,7 +111,7 @@ export function hero(armor = false) {
       b('shade', s * 25.5, 19, -1, 3, 8, 7)
     }
     // Eight columns across the head and tunic, with a thin outer skin.
-    const pixel = 51 / 8
+
     const hair = ['281919', '362220', '402822', '301e1c', '4b3027']
     const cloth = ['104e61', '115469', '12596b', '104b60', '145d6e']
     for (let x = 0; x < 8; x++)
@@ -124,16 +124,21 @@ export function hero(armor = false) {
       for (const face of Object.values(cubes.at(-1).faces))
         face.uv = [u + 0.01, v + 0.01, u + cols - 0.01, v + rows - 0.01]
     }
-    panel('crown', 0, 50.6, 0, 53, 1.4, 53, 0, 64, 8, 8)
-    for (const side of sides) {
-      panel('temple' + side, side * 26.1, 38, 0, 1.1, 25.5, 51, 0, 64, 8, 4)
-    }
-    for (let j = 0; j < 8; j++) {
-      const x = (j - 3.5) * pixel
-      const rows = [4, 3, 2, 3, 2, 2, 3, 4][j]
-      panel('fringe' + j, x, 51 - (rows * pixel) / 2, 26.65, pixel, rows * pixel, 1.2, j, 64, 1, rows)
-      const back = j === 0 || j === 7 ? 5 : 6
-      panel('nape' + j, x, 51 - (back * pixel) / 2, -25.8, pixel, back * pixel, 1.2, j, 64, 1, back)
+    // Bake the haircut into the existing head faces.
+    for (let i = 0; i < 8; i++)
+      for (let j = 0; j < 8; j++) {
+        const color = hair[(i * 3 + j) % 5]
+        paint(8 + i, 64 + j, 1, 1, j < [3, 3, 2, 3, 2, 2, 3, 3][i] ? color : colors.skin)
+        paint(16 + i, 64 + j, 1, 1, j < 5 ? color : colors.skin)
+        paint(24 + i, 64 + j, 1, 1, j < 6 ? color : colors.skin)
+      }
+    const [skull, forehead] = cubes
+    for (const c of [skull, forehead]) c.faces.up.uv = [0, 64, 8, 72]
+    forehead.faces.north.uv = [8, 64, 16, 68]
+    skull.faces.south.uv = [24, 64, 32, 72]
+    for (const side of ['west', 'east']) {
+      skull.faces[side].uv = [16, 64, 24, 72]
+      forehead.faces[side].uv = [16, 64, 17, 68]
     }
     group('body', 0, 78)
     b('teal', 0, 36, 0, 51, 71, 25)
