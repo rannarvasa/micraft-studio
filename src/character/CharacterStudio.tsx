@@ -39,6 +39,7 @@ import {
   faces,
   rect,
   classicStyle,
+  tailoredStyle,
   defaults,
   paintSkin,
   canvasOf,
@@ -318,6 +319,9 @@ function Controls({
   if (tab === 'Clothing')
     return (
       <>
+        <button className="cs-primary" onClick={() => update(tailoredStyle(d))}>
+          Tailored Tim
+        </button>
         <button className="cs-primary" onClick={() => update(classicStyle(d))}>
           Classic hair &amp; outfit
         </button>

@@ -7,6 +7,7 @@ const color = z.string().regex(/^#[0-9a-f]{6}$/i)
 const offset = z.number().min(-32).max(32)
 const edge = z.number().min(0.25).max(32)
 export const designSchema = z.object({
+  tailored: z.boolean().default(false),
   classic: z.boolean().default(false),
   browTint: color.optional(),
   animated: z.boolean().default(true),
@@ -118,6 +119,24 @@ export function paintSkin(d: Design, imported?: string[]) {
                 base = d.hair
                 if (d.style === 'Block cut') variation = 1 + (variation - 1) * 0.5
               }
+              if (d.tailored) {
+                if (base === d.hair) {
+                  const streak = [0.78, 1.14, 1.42, 1.12, 0.84, 1.23, 1.04, 0.7][
+                    (i + Math.floor(row / 2)) % 8
+                  ]
+                  variation = streak * (row === 0 ? 1.13 : row >= 3 ? 0.72 : 1)
+                } else if (face !== 'Top') {
+                  const edge = front ? Math.min(i, 7 - i) : 0
+                  const jaw = row === 7 || (row === 6 && edge < 2) || (row === 5 && edge === 0)
+                  variation = jaw
+                    ? (row === 7 ? 0.68 : 0.79) + 0.04 * ((i + j) % 2)
+                    : edge === 0
+                      ? 0.89
+                      : row === 5
+                        ? 1.045
+                        : 1
+                }
+              }
               if (front) {
                 const eye = i === 1 || i === 2 || i === 5 || i === 6,
                   inner = i === 2 || i === 5
@@ -157,6 +176,31 @@ export function paintSkin(d: Design, imported?: string[]) {
                     layer = shade(d.top, 1.25)
                 }
               }
+              if (d.tailored && d.shirt) {
+                if (neck) {
+                  base = shade(d.skin, row === 0 ? 0.69 : 0.9)
+                } else if (arm && row < 4) {
+                  base = shade(d.top, [1.24, 1.07, 0.89, 0.52][row])
+                  if (row === 3) layer = shade(d.top, 0.66)
+                } else if (body) {
+                  const edge = Math.min(i, w - 1 - i)
+                  const seam =
+                    front &&
+                    ((row === 0 && edge === 1) || (row === 1 && edge === 2) || (row === 2 && edge === 3))
+                  variation =
+                    (edge === 0 ? 0.78 : row >= 9 ? 0.84 : row < 5 ? 1.09 : 1) +
+                    0.055 * Math.cos(i * 3 + row * 0.78)
+                  if (seam) base = shade(d.top, 0.49)
+                  if (front && i === 3 && row >= 3 && row <= 5)
+                    base = row % 2 ? '#e0b36b' : shade(d.top, 0.62)
+                  if (front && i === 4 && row >= 3 && row <= 5) base = shade(d.top, 0.78)
+                  if (front && row === 4 && i >= 5 && i < 7) base = shade(d.top, 0.73)
+                  if (row === 11 && d.trousers) {
+                    base = '#57362b'
+                    if (front && edge === 3) base = '#d7a655'
+                  }
+                }
+              }
               if (d.armor && (body || row < 4) && !neck) {
                 base = shade(d.metal, 0.56)
                 layer = shade(d.metal, row % 4 === 0 ? 1.42 : row % 4 === 3 ? 0.78 : 1)
@@ -172,6 +216,12 @@ export function paintSkin(d: Design, imported?: string[]) {
               } else if (d.boots && row >= 9) {
                 base = shade(d.shoes, row === 11 ? 0.52 : 1)
                 if (row === 9) layer = shade(d.shoes, 1.35)
+              }
+              if (d.tailored) {
+                const outer = part === 'left_leg' ? i === 3 : i === 0
+                if (d.trousers)
+                  base = shade(d.pants, front && outer ? 0.76 : row === 6 ? 0.88 : row === 5 ? 1.14 : 1)
+                if (d.boots && row >= 9) base = shade(d.shoes, row === 9 ? 1.35 : row === 10 ? 1 : 0.53)
               }
               if (d.armor && row >= 6 && row <= 8) layer = shade(d.metal, row === 6 ? 1.5 : 0.98)
             }
@@ -199,6 +249,7 @@ export function canvasOf(map: string[]) {
 export function classicStyle(d: Design): Design {
   return {
     ...d,
+    tailored: false,
     classic: true,
     browTint: d.browTint ?? d.hair,
     style: 'Block cut',
@@ -209,5 +260,23 @@ export function classicStyle(d: Design): Design {
     shirt: true,
     trousers: true,
     boots: true,
+  }
+}
+
+export function tailoredStyle(d: Design): Design {
+  return {
+    ...classicStyle(d),
+    tailored: true,
+    style: 'Sweep',
+    hair: '#45251b',
+    browTint: '#321c18',
+    brow: 'Bold',
+    skin: '#db976a',
+    eyes: '#288888',
+    gaze: 'Sparkle',
+    mouth: 'Smirk',
+    top: '#109a9c',
+    pants: '#344772',
+    shoes: '#533731',
   }
 }

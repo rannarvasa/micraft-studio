@@ -13,6 +13,7 @@ const items = {
   tim: player(),
   tim_skin: skin(),
   tim_classic: skin(true),
+  tim_tailored: skin('tailored'),
   ...props,
   ...wearables,
   chi_sword: meridian(),

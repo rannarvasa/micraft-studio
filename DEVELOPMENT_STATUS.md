@@ -112,3 +112,6 @@ Rebuilt the three supplied Tim assets via Blockbench MCP with flat hair. Charact
 
 ## Classic style
 Open /classic.html or choose Clothing → Classic hair & outfit. The MCP skin has a flat brown haircut, turquoise shirt, blue-violet trousers and dark shoes. Verified 41 unit tests, build, preview HTML and Chromium appearance. Full browser suite not rerun.
+
+## Tailored Tim
+Open /tailored.html or Clothing → Tailored Tim for the MCP texture preset. Verified the 3D appearance in Chromium, 41 unit tests, production build and served launcher. Full browser suite omitted.
